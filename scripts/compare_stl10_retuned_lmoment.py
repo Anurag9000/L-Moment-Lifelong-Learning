@@ -238,6 +238,9 @@ def main() -> int:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    completed_candidates = sum(row["lmoment_candidates_completed"] for row in rows)
+    failed_candidates = sum(row["lmoment_candidates_failed"] for row in rows)
+    lmoment_rounds = sum(row["lmoment_rounds"] for row in rows)
     summary = {
         "status": "complete",
         "tracks": len(rows),
@@ -301,9 +304,6 @@ def main() -> int:
     }
     config_path = ROOT / "configs/stl10_independent_tuned_26_hyperparameters.json"
     config_path.write_text(json.dumps(selected_config, indent=2, allow_nan=False) + "\n")
-    completed_candidates = sum(row["lmoment_candidates_completed"] for row in rows)
-    failed_candidates = sum(row["lmoment_candidates_failed"] for row in rows)
-    lmoment_rounds = sum(row["lmoment_rounds"] for row in rows)
     lines = [
         "# Independent STL-10 tuning: L-moments vs ordinary statistics",
         "",

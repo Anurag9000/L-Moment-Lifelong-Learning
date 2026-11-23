@@ -1,0 +1,384 @@
+{
+  "dataset": "stl10",
+  "protocol": {
+    "dataset": "stl10",
+    "batch_size": 64,
+    "screen_train_per_class": 100,
+    "seed": 0,
+    "train_per_class": 400,
+    "val_per_class": 100,
+    "test_per_class": 800,
+    "epochs": 10,
+    "ssl_epochs": 10,
+    "gcd_epochs_base": 10,
+    "gcd_epochs_session": 10,
+    "gcd_supervised_weight": 1.0,
+    "gcd_pseudo_weight": 1.0,
+    "gcd_consistency_weight": 0.1,
+    "gcd_preservation_weight": 0.05,
+    "feature_dim": 768,
+    "extraction_microbatch": 4,
+    "pca_whiten": false,
+    "l2_normalize": true,
+    "validation_only": false,
+    "lr": 0.001,
+    "memory_bytes": 65536,
+    "statistical_projections": 16,
+    "min_support": 8,
+    "discovery_radius": 0.6,
+    "candidate_radius_factor": 2.0,
+    "drift_window": 16,
+    "loss_quantile": 0.95,
+    "split_penalty": 0.05,
+    "split_shape_floor": 1e-06,
+    "growth_width": 16,
+    "growth_trial_steps": 25,
+    "growth_parameter_penalty": 0.0,
+    "distribution_shrinkage": 5.0,
+    "distribution_min_scale": 0.02,
+    "radius_factor": 1.5,
+    "max_discovered_classes": 50,
+    "training_steps": 50,
+    "replay_ratio": 0.5,
+    "hierarchy_parents": 3,
+    "feature_ssl_anchor_weight": 0.5,
+    "feature_ssl_shape_weight": 0.1,
+    "device": "cuda",
+    "download": false,
+    "save_features": false,
+    "variant": "lmoment",
+    "backbone": "facebook/dinov2-base",
+    "backbone_revision": "fed69336d31be0ed1883be4cd5ea0456fa3fdbac",
+    "max_rounds": 30
+  },
+  "provenance": {
+    "baseline_selection_source_commit": "17116038e29da3d63f1000173ded74663c609728",
+    "baseline_heldout_source_commits": [
+      "d66bcdf603ab94ceaed1cc88ffe448c794ff2b9f"
+    ],
+    "baseline_tuning_status": "complete; 1,612 completed candidates, 6 failed candidates, 26 selections and confirmations",
+    "lmoment_selection_source_commit": "d66bcdf603ab94ceaed1cc88ffe448c794ff2b9f",
+    "lmoment_tuning_status": "complete; selected configurations and full-data validation confirmations recorded in tuning_manifest.json",
+    "heldout_evaluation": "One selected test evaluation per track; test partition not used for selection."
+  },
+  "selected_hyperparameters": {
+    "ordinary_statistics_baseline": {
+      "A-E01": {
+        "distribution_shrinkage": 0.0,
+        "feature_dim": 64,
+        "l2_normalize": true,
+        "pca_whiten": true
+      },
+      "A-E02": {
+        "candidate_radius_factor": 1.5,
+        "feature_dim": 768,
+        "l2_normalize": true,
+        "max_discovered_classes": 10,
+        "min_support": 16,
+        "pca_whiten": false,
+        "radius_factor": 1.0
+      },
+      "A-E03-GCD": {
+        "feature_dim": 64,
+        "gcd_epochs_base": 20,
+        "gcd_supervised_weight": 2.0,
+        "l2_normalize": false,
+        "pca_whiten": false
+      },
+      "A-E03-NCD": {
+        "feature_dim": 768,
+        "gcd_pseudo_weight": 2.0,
+        "gcd_supervised_weight": 0.25,
+        "l2_normalize": true,
+        "pca_whiten": false
+      },
+      "A-E04": {
+        "feature_dim": 768,
+        "l2_normalize": false,
+        "pca_whiten": false
+      },
+      "A-E05": {
+        "feature_dim": 128,
+        "l2_normalize": false,
+        "pca_whiten": false
+      },
+      "A-E06": {
+        "feature_dim": 64,
+        "l2_normalize": true,
+        "pca_whiten": false
+      },
+      "A-E07": {
+        "distribution_min_scale": 0.1,
+        "distribution_shrinkage": 25.0,
+        "feature_dim": 64,
+        "l2_normalize": true,
+        "pca_whiten": false
+      },
+      "A-E08": {
+        "feature_dim": 64,
+        "l2_normalize": true,
+        "pca_whiten": false
+      },
+      "A-E09": {
+        "feature_dim": 64,
+        "l2_normalize": true,
+        "pca_whiten": true
+      },
+      "A-E10": {
+        "feature_dim": 64,
+        "l2_normalize": true,
+        "pca_whiten": false
+      },
+      "A-E11": {
+        "feature_dim": 768,
+        "l2_normalize": true,
+        "pca_whiten": false
+      },
+      "O-E01": {
+        "feature_dim": 64,
+        "l2_normalize": false,
+        "pca_whiten": false
+      },
+      "O-E02": {
+        "candidate_radius_factor": 3.0,
+        "feature_dim": 768,
+        "l2_normalize": true,
+        "pca_whiten": false
+      },
+      "O-E03": {
+        "batch_size": 128,
+        "feature_dim": 768,
+        "l2_normalize": true,
+        "lr": 0.01,
+        "pca_whiten": false,
+        "training_steps": 25
+      },
+      "O-E04": {
+        "feature_dim": 64,
+        "l2_normalize": true,
+        "lr": 0.01,
+        "memory_bytes": 131072,
+        "pca_whiten": false,
+        "training_steps": 200
+      },
+      "O-E05": {
+        "feature_dim": 256,
+        "l2_normalize": true,
+        "pca_whiten": false
+      },
+      "O-E06": {
+        "feature_dim": 64,
+        "l2_normalize": true,
+        "pca_whiten": false
+      },
+      "O-E07": {
+        "feature_dim": 64,
+        "l2_normalize": true,
+        "pca_whiten": false
+      },
+      "O-E08": {
+        "feature_dim": 64,
+        "l2_normalize": false,
+        "pca_whiten": false
+      },
+      "O-E09": {
+        "distribution_shrinkage": 0.0,
+        "feature_dim": 64,
+        "l2_normalize": true,
+        "pca_whiten": true
+      },
+      "O-E10": {
+        "batch_size": 128,
+        "feature_dim": 768,
+        "l2_normalize": true,
+        "lr": 0.01,
+        "memory_bytes": 262144,
+        "pca_whiten": false
+      },
+      "O-E11": {
+        "batch_size": 16,
+        "feature_dim": 512,
+        "l2_normalize": false,
+        "lr": 0.03,
+        "pca_whiten": false
+      },
+      "O-E12": {
+        "feature_dim": 768,
+        "l2_normalize": false,
+        "pca_whiten": false,
+        "training_steps": 25
+      },
+      "O-E13": {
+        "feature_dim": 768,
+        "l2_normalize": true,
+        "pca_whiten": false
+      },
+      "O-E14": {
+        "discovery_radius": 0.9,
+        "feature_dim": 768,
+        "l2_normalize": true,
+        "memory_bytes": 131072,
+        "min_support": 32,
+        "pca_whiten": false,
+        "training_steps": 100
+      }
+    },
+    "lmoment": {
+      "O-E01": {
+        "feature_dim": 64,
+        "pca_whiten": false,
+        "l2_normalize": false
+      },
+      "O-E02": {
+        "feature_dim": 768,
+        "pca_whiten": false,
+        "l2_normalize": true,
+        "min_support": 16
+      },
+      "O-E03": {
+        "feature_dim": 768,
+        "pca_whiten": false,
+        "l2_normalize": true,
+        "lr": 0.01,
+        "training_steps": 25,
+        "batch_size": 128
+      },
+      "O-E04": {
+        "feature_dim": 64,
+        "pca_whiten": false,
+        "l2_normalize": true,
+        "lr": 0.01,
+        "training_steps": 200,
+        "memory_bytes": 131072
+      },
+      "O-E05": {
+        "feature_dim": 768,
+        "pca_whiten": false,
+        "l2_normalize": true
+      },
+      "O-E06": {
+        "feature_dim": 64,
+        "pca_whiten": false,
+        "l2_normalize": true
+      },
+      "O-E07": {
+        "feature_dim": 64,
+        "pca_whiten": false,
+        "l2_normalize": true
+      },
+      "O-E08": {
+        "feature_dim": 256,
+        "pca_whiten": false,
+        "l2_normalize": true
+      },
+      "O-E09": {
+        "feature_dim": 64,
+        "pca_whiten": true,
+        "l2_normalize": true,
+        "distribution_shrinkage": 0.0
+      },
+      "O-E10": {
+        "feature_dim": 768,
+        "pca_whiten": false,
+        "l2_normalize": true,
+        "lr": 0.01,
+        "memory_bytes": 131072
+      },
+      "O-E11": {
+        "feature_dim": 512,
+        "pca_whiten": false,
+        "l2_normalize": false,
+        "lr": 0.03,
+        "batch_size": 16
+      },
+      "O-E12": {
+        "feature_dim": 768,
+        "pca_whiten": false,
+        "l2_normalize": false
+      },
+      "O-E13": {
+        "feature_dim": 768,
+        "pca_whiten": false,
+        "l2_normalize": true
+      },
+      "O-E14": {
+        "feature_dim": 768,
+        "pca_whiten": false,
+        "l2_normalize": true,
+        "lr": 0.01,
+        "batch_size": 16,
+        "replay_ratio": 0.65
+      },
+      "A-E01": {
+        "feature_dim": 64,
+        "pca_whiten": true,
+        "l2_normalize": true,
+        "distribution_shrinkage": 0.0
+      },
+      "A-E02": {
+        "feature_dim": 128,
+        "pca_whiten": false,
+        "l2_normalize": false
+      },
+      "A-E03-GCD": {
+        "feature_dim": 64,
+        "pca_whiten": false,
+        "l2_normalize": false,
+        "gcd_epochs_base": 5,
+        "gcd_epochs_session": 20,
+        "gcd_pseudo_weight": 0.5
+      },
+      "A-E04": {
+        "feature_dim": 768,
+        "pca_whiten": false,
+        "l2_normalize": false
+      },
+      "A-E05": {
+        "feature_dim": 128,
+        "pca_whiten": false,
+        "l2_normalize": false,
+        "min_support": 16
+      },
+      "A-E06": {
+        "feature_dim": 64,
+        "pca_whiten": false,
+        "l2_normalize": true
+      },
+      "A-E07": {
+        "feature_dim": 64,
+        "pca_whiten": false,
+        "l2_normalize": true,
+        "distribution_shrinkage": 25.0,
+        "distribution_min_scale": 0.1
+      },
+      "A-E08": {
+        "feature_dim": 64,
+        "pca_whiten": false,
+        "l2_normalize": true
+      },
+      "A-E09": {
+        "feature_dim": 64,
+        "pca_whiten": true,
+        "l2_normalize": true,
+        "distribution_shrinkage": 0.0
+      },
+      "A-E10": {
+        "feature_dim": 128,
+        "pca_whiten": false,
+        "l2_normalize": true
+      },
+      "A-E11": {
+        "feature_dim": 768,
+        "pca_whiten": false,
+        "l2_normalize": true
+      },
+      "A-E03-NCD": {
+        "feature_dim": 768,
+        "pca_whiten": false,
+        "l2_normalize": true,
+        "gcd_supervised_weight": 0.25,
+        "gcd_pseudo_weight": 2.0
+      }
+    }
+  }
+}
