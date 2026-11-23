@@ -198,6 +198,7 @@ def main() -> int:
         if b_split != l_split:
             raise ValueError(f"Train/validation/test split differs for {track_id}")
         delta = l_score - b_score
+        score_ratio = l_score / b_score if b_score > 0 else None
         winner = ("tie" if math.isclose(delta, 0.0, rel_tol=0.0, abs_tol=TOLERANCE)
                   else "lmoment" if delta > 0 else "ordinary_statistics_baseline")
         wins[winner] += 1
@@ -212,6 +213,7 @@ def main() -> int:
             "lmoment_validation_score": selected.get("score"),
             "lmoment_test_score": l_score,
             "lmoment_minus_baseline": delta,
+            "lmoment_to_baseline_ratio": score_ratio,
             "winner": winner,
             "baseline_config": json.dumps(baseline_configs[track_id], sort_keys=True,
                                           separators=(",", ":")),
@@ -319,20 +321,22 @@ def main() -> int:
         "",
         "## Held-out test comparison",
         "",
-        "Scores use each track's registered objective. Higher is better. Objectives differ by track, so scores and deltas should not be averaged across tracks.",
+        "Scores use each track's registered objective. Higher is better. The ratio is L-moment score divided by ordinary-statistics score; 1.0 means parity. Ratios are omitted when the baseline score is nonpositive. Objectives differ by track, so scores, deltas, and ratios should not be averaged across tracks.",
         "",
-        "| Track | Objective | Ordinary statistics | L-moments | L-moments − baseline | Winner | L candidates | L candidates with CUDA allocation | Refinement rounds | Test CUDA peak MiB (ordinary / L) |",
-        "|---|---|---:|---:|---:|---|---:|---:|---:|---:|",
+        "| Track | Objective | Ordinary statistics | L-moments | L-moments − baseline | L / baseline | Winner | L candidates | L candidates with CUDA allocation | Refinement rounds | Test CUDA peak MiB (ordinary / L) |",
+        "|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|",
     ]
     for row in rows:
         baseline_cuda_mib = row["ordinary_statistics_test_cuda_peak_allocated_bytes"]
         lmoment_cuda_mib = row["lmoment_test_cuda_peak_allocated_bytes"]
         baseline_cuda_mib = "n/a" if baseline_cuda_mib is None else f"{baseline_cuda_mib / 1048576:.1f}"
         lmoment_cuda_mib = "n/a" if lmoment_cuda_mib is None else f"{lmoment_cuda_mib / 1048576:.1f}"
+        score_ratio = row["lmoment_to_baseline_ratio"]
+        score_ratio = "n/a" if score_ratio is None else f"{score_ratio:.4f}x"
         lines.append(
             f"| {row['track']} | {row['objective']} | {row['ordinary_statistics_baseline_test_score']:.6f} "
             f"| {row['lmoment_test_score']:.6f} | {row['lmoment_minus_baseline']:+.6f} "
-            f"| {row['winner']} | {row['lmoment_candidates_completed']} "
+            f"| {score_ratio} | {row['winner']} | {row['lmoment_candidates_completed']} "
             f"| {row['lmoment_candidates_with_cuda_allocation']}/{row['lmoment_candidates_with_cuda_measurement']} "
             f"| {max(0, row['lmoment_rounds'] - 1)} | {baseline_cuda_mib} / {lmoment_cuda_mib} |"
         )
@@ -341,6 +345,8 @@ def main() -> int:
         "## Result summary",
         "",
         f"- Higher held-out objective: L-moments {wins['lmoment']} tracks; ordinary statistics {wins['ordinary_statistics_baseline']} tracks; ties {wins['tie']}.",
+        "- On the direct GCD track A-E03-GCD, balanced old/novel accuracy is 0.951375 vs 0.862125 (difference +0.089250; ratio 1.1035x). On A-E03-NCD, final-session novel accuracy is 0.990750 for both methods (1.0000x). A-E04 balanced old/novel accuracy also ties at 0.978125. Thus the direct GCD result favors L-moments in this seed, while NCD shows no gain.",
+        "- Discovery-oriented clustering objectives also vary by track: L-moments improve O-E02 scoring ARI (1.000000 vs 0.734229; 1.3620x), A-E02 covered-ARI-times-coverage (0.464946 vs 0.238382; 1.9504x), and A-E05 covered-ARI-times-coverage (0.491899 vs 0.408480; 1.2042x). These are distinct registered metrics, so the ratios describe only within-track score scaling, not a pooled effect.",
         "- This is a single-seed result on one dataset and a finite validation search. The selected settings are the best observed within the declared search budget, not global hyperparameter optima.",
         "- The independently tuned baseline's historical search report is in repository history at commit `bbb0c38f`; the selected baseline settings and current held-out scores are retained in the artifacts below.",
         "",
