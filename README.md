@@ -71,6 +71,8 @@ tracks 60 candidate methods across 10 domains. Nine have synthetic pilot
 adapters; the other 51 are planned and do not imply implementation. The pilot
 results and applicability decisions are recorded in
 [`docs/evidence/cross-family-lm-v1/REPORT.md`](docs/evidence/cross-family-lm-v1/REPORT.md).
+New adapters can use the shared `lmoment_lifelong.benchmark_protocol` record
+contract for stable data/config hashes and variant activation metadata.
 
 ## CIFAR-10 reference-experiment runners (E01--E14)
 

@@ -2,7 +2,6 @@ import importlib.util
 import json
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 _BUILDER = ROOT / "experiments/build_algorithm_catalog_v1.py"
 _SPEC = importlib.util.spec_from_file_location("build_algorithm_catalog_v1", _BUILDER)

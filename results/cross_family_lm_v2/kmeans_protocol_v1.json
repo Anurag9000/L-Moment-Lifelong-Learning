@@ -1,0 +1,533 @@
+{
+  "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+  "experiment_id": "cross_family_kmeans_protocol_v1",
+  "limitations": [
+    "synthetic make_blobs data only",
+    "one algorithm in one task family",
+    "three seeds; no tuning or confirmatory inference",
+    "generic moment feature adaptation, not a canonical KMeans variant"
+  ],
+  "records": [
+    {
+      "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+      "algorithm_id": "CL-01",
+      "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+      "data_sha256": "b44c6eef87e1d924f970b3d4fb78cecce327f9dbe11c2451a11c046315b7053e",
+      "evaluator_data_sha256": "d89868aeeb150ff223b9df1eb78cad08a5e2ca9b6d2e92ef5f11b2082fcf25fc",
+      "experiment_id": "cross_family_kmeans_protocol_v1",
+      "method": "KMeans",
+      "observations": [
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified sklearn KMeans"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "b44c6eef87e1d924f970b3d4fb78cecce327f9dbe11c2451a11c046315b7053e",
+          "evaluator_data_sha256": "d89868aeeb150ff223b9df1eb78cad08a5e2ca9b6d2e92ef5f11b2082fcf25fc",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged reference estimator",
+          "method": "KMeans",
+          "metrics": {
+            "ari": 1.0,
+            "coverage": 1.0
+          },
+          "output_sha256": "a314ade120809fba3f3f700fcec269a44e9f158366fa31587d497d2121eab942",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "4354251dacfce61f79c51d146b915d80c2a8482eddfb0af21e4eb7dad77edc4a",
+          "seed": 0,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted order-five L-moment power features"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "b44c6eef87e1d924f970b3d4fb78cecce327f9dbe11c2451a11c046315b7053e",
+          "evaluator_data_sha256": "d89868aeeb150ff223b9df1eb78cad08a5e2ca9b6d2e92ef5f11b2082fcf25fc",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 1.0,
+            "coverage": 1.0
+          },
+          "output_sha256": "bf85ebd31d731ad6b7ffdac1369efeefe71b891afd769110c81d59251661a68d",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "f4fb7dcacd0ab229756cd267bdf05b8c629e92f985e7d3bc4c1d72f1b01e84a6",
+          "seed": 0,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted order-ten L-moment power features"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "b44c6eef87e1d924f970b3d4fb78cecce327f9dbe11c2451a11c046315b7053e",
+          "evaluator_data_sha256": "d89868aeeb150ff223b9df1eb78cad08a5e2ca9b6d2e92ef5f11b2082fcf25fc",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 0.0,
+            "coverage": 1.0
+          },
+          "output_sha256": "802e13cea0e8176b3e95235865e7c60e5ff90eae586dfc3933a1958e2516369c",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "c29af2ecc77bb218d63ae155050a045a45a2cbb725b51f7581968fd0bf6c856b",
+          "seed": 0,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary order-five moment weights"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "b44c6eef87e1d924f970b3d4fb78cecce327f9dbe11c2451a11c046315b7053e",
+          "evaluator_data_sha256": "d89868aeeb150ff223b9df1eb78cad08a5e2ca9b6d2e92ef5f11b2082fcf25fc",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 0.34249033132650214,
+            "coverage": 1.0
+          },
+          "output_sha256": "04161f92a3eeeb07b22078150b594046ba2a9c9af5ae123db7e48304e97a5627",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "6c53c7d9d0a90164a76f2b378efa66805f678286ff663570139e3d1f6649bda7",
+          "seed": 0,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary order-ten moment weights"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "b44c6eef87e1d924f970b3d4fb78cecce327f9dbe11c2451a11c046315b7053e",
+          "evaluator_data_sha256": "d89868aeeb150ff223b9df1eb78cad08a5e2ca9b6d2e92ef5f11b2082fcf25fc",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 0.0,
+            "coverage": 1.0
+          },
+          "output_sha256": "802e13cea0e8176b3e95235865e7c60e5ff90eae586dfc3933a1958e2516369c",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "38cc5f063cc886a5332b84b90977ad7d9737c628df55b3f474d3cbc7a6d5b7e0",
+          "seed": 0,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized power features"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "b44c6eef87e1d924f970b3d4fb78cecce327f9dbe11c2451a11c046315b7053e",
+          "evaluator_data_sha256": "d89868aeeb150ff223b9df1eb78cad08a5e2ca9b6d2e92ef5f11b2082fcf25fc",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 0.34249033132650214,
+            "coverage": 1.0
+          },
+          "output_sha256": "2107a3fc5c08c335e50972bda53d346d9d77e565b9e24601599dcf0f853e2063",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "196fac37094b33596bb6692407a6f572532306884b05a74653860268cbac9879",
+          "seed": 0,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 0,
+      "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab"
+    },
+    {
+      "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+      "algorithm_id": "CL-01",
+      "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+      "data_sha256": "19883858df5c27715411042f33189c92dbbf5bf5059e538d5fb2b399e3a4c60c",
+      "evaluator_data_sha256": "ae61d22cfcd2c67cad55cc2438eed1cb664e8e3ba35dd5deff5055c41c71b7e8",
+      "experiment_id": "cross_family_kmeans_protocol_v1",
+      "method": "KMeans",
+      "observations": [
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified sklearn KMeans"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "19883858df5c27715411042f33189c92dbbf5bf5059e538d5fb2b399e3a4c60c",
+          "evaluator_data_sha256": "ae61d22cfcd2c67cad55cc2438eed1cb664e8e3ba35dd5deff5055c41c71b7e8",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged reference estimator",
+          "method": "KMeans",
+          "metrics": {
+            "ari": 1.0,
+            "coverage": 1.0
+          },
+          "output_sha256": "b9975d5752e5c67b4ea42e96899c3d38eaed3eba7b7598e3b78d1c15910bfe87",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "01d2274989c56e6699d42f0b0e83c97b3f985bb451f06ef9419486bec4539f16",
+          "seed": 1,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted order-five L-moment power features"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "19883858df5c27715411042f33189c92dbbf5bf5059e538d5fb2b399e3a4c60c",
+          "evaluator_data_sha256": "ae61d22cfcd2c67cad55cc2438eed1cb664e8e3ba35dd5deff5055c41c71b7e8",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 1.0,
+            "coverage": 1.0
+          },
+          "output_sha256": "b9975d5752e5c67b4ea42e96899c3d38eaed3eba7b7598e3b78d1c15910bfe87",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "980634d62ac7ca3a3989c30de6898151b4d2a757647087ef22051d5f210c3df9",
+          "seed": 1,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted order-ten L-moment power features"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "19883858df5c27715411042f33189c92dbbf5bf5059e538d5fb2b399e3a4c60c",
+          "evaluator_data_sha256": "ae61d22cfcd2c67cad55cc2438eed1cb664e8e3ba35dd5deff5055c41c71b7e8",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 7.052347814741876e-05,
+            "coverage": 1.0
+          },
+          "output_sha256": "81b3b0eefa5a610ed1ea1478775b9a9890dbb5e253c378eb0c4dc0912ec5a3fd",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "71e4430bf1abbf9868a52974cf0cd93f2dc3891d4832cf8d7d1e906a23b9911f",
+          "seed": 1,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary order-five moment weights"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "19883858df5c27715411042f33189c92dbbf5bf5059e538d5fb2b399e3a4c60c",
+          "evaluator_data_sha256": "ae61d22cfcd2c67cad55cc2438eed1cb664e8e3ba35dd5deff5055c41c71b7e8",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 0.596233326529125,
+            "coverage": 1.0
+          },
+          "output_sha256": "b11bb7f0d29a7bc58bb1cb067b22d2d296fdf07227f37ef041763d5ba8e4b91c",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "65fa875161f1cd8c404a68f336e013faf905e6ff0bc100d710bf37a0bc14ddba",
+          "seed": 1,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary order-ten moment weights"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "19883858df5c27715411042f33189c92dbbf5bf5059e538d5fb2b399e3a4c60c",
+          "evaluator_data_sha256": "ae61d22cfcd2c67cad55cc2438eed1cb664e8e3ba35dd5deff5055c41c71b7e8",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 7.052347814741876e-05,
+            "coverage": 1.0
+          },
+          "output_sha256": "358d9eccc3edfe85018f9f5f0a2cc8e851854c4ac3ae0ba426b39b844b45f49c",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "26eee4e2bbdcccb96d581df78e15706d6ee8bb817c5b4d4494101c742db6c2e4",
+          "seed": 1,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized power features"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "19883858df5c27715411042f33189c92dbbf5bf5059e538d5fb2b399e3a4c60c",
+          "evaluator_data_sha256": "ae61d22cfcd2c67cad55cc2438eed1cb664e8e3ba35dd5deff5055c41c71b7e8",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 0.2836203412321832,
+            "coverage": 1.0
+          },
+          "output_sha256": "1532af5ac701d0d8436e3b421b27532fb472bd906d79c0a1b620d31a95af4544",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "e6d5583040e39fa6c150db0bef832950bdcb25f864fc2bd09386a53d2a27acb2",
+          "seed": 1,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 1,
+      "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab"
+    },
+    {
+      "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+      "algorithm_id": "CL-01",
+      "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+      "data_sha256": "c946a3a7498a8732f1766c553f442788eeed53cb130962456f85a5de555ce1a7",
+      "evaluator_data_sha256": "6ac9884710b67465a1c1b2352f6a1070f41783ba57db436e67e485cd51d35aef",
+      "experiment_id": "cross_family_kmeans_protocol_v1",
+      "method": "KMeans",
+      "observations": [
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified sklearn KMeans"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "c946a3a7498a8732f1766c553f442788eeed53cb130962456f85a5de555ce1a7",
+          "evaluator_data_sha256": "6ac9884710b67465a1c1b2352f6a1070f41783ba57db436e67e485cd51d35aef",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged reference estimator",
+          "method": "KMeans",
+          "metrics": {
+            "ari": 1.0,
+            "coverage": 1.0
+          },
+          "output_sha256": "d9f520f6b0ba22c4bb40d475405befdd629d61399dfb0df000016416995eca65",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "d21d25dfd943470789411deed174c7535e836811b4d15823f4b6c21d043b7cbd",
+          "seed": 2,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted order-five L-moment power features"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "c946a3a7498a8732f1766c553f442788eeed53cb130962456f85a5de555ce1a7",
+          "evaluator_data_sha256": "6ac9884710b67465a1c1b2352f6a1070f41783ba57db436e67e485cd51d35aef",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 1.0,
+            "coverage": 1.0
+          },
+          "output_sha256": "d9f520f6b0ba22c4bb40d475405befdd629d61399dfb0df000016416995eca65",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "2407e9d4e890544baa00f66908d07754efb134db8cde82658ebfbfb7cd2eef6d",
+          "seed": 2,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted order-ten L-moment power features"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "c946a3a7498a8732f1766c553f442788eeed53cb130962456f85a5de555ce1a7",
+          "evaluator_data_sha256": "6ac9884710b67465a1c1b2352f6a1070f41783ba57db436e67e485cd51d35aef",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 0.4968421052631579,
+            "coverage": 1.0
+          },
+          "output_sha256": "759d5ea0e8b0ce31bc45aa7784dd15c964c3f6a8422099dc4330f8807ac60f38",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "e2e1f4c8d5c7565b8454740064085e323a643fbe4af95f9f8d608b440dee90e0",
+          "seed": 2,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary order-five moment weights"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "c946a3a7498a8732f1766c553f442788eeed53cb130962456f85a5de555ce1a7",
+          "evaluator_data_sha256": "6ac9884710b67465a1c1b2352f6a1070f41783ba57db436e67e485cd51d35aef",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 0.6101060118863402,
+            "coverage": 1.0
+          },
+          "output_sha256": "36bfbdca9d3a6b76a34c35094983e6672734faf38680b211151e38d8a32aa717",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "03819433b65fec7714979fce40f7da5cc0e9bcbf10610fb1c0115cc7562d03b1",
+          "seed": 2,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary order-ten moment weights"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "c946a3a7498a8732f1766c553f442788eeed53cb130962456f85a5de555ce1a7",
+          "evaluator_data_sha256": "6ac9884710b67465a1c1b2352f6a1070f41783ba57db436e67e485cd51d35aef",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 0.0,
+            "coverage": 1.0
+          },
+          "output_sha256": "91e66f3e647b557c8107b6d346f2b02bd9b70f5aa161103c84f4d49bba415689",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "430474170377d1c9e595d99c650d10b9c16c11baae00460ad68dab87b0bd7c08",
+          "seed": 2,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+          "algorithm_id": "CL-01",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized power features"
+          },
+          "configuration_sha256": "c917d39296ef42d026b399eb7726fa88736b4a8bfdfacb7dc322162b5af4bd65",
+          "data_sha256": "c946a3a7498a8732f1766c553f442788eeed53cb130962456f85a5de555ce1a7",
+          "evaluator_data_sha256": "6ac9884710b67465a1c1b2352f6a1070f41783ba57db436e67e485cd51d35aef",
+          "experiment_id": "cross_family_kmeans_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMeans",
+          "metrics": {
+            "ari": 0.587273141963442,
+            "coverage": 1.0
+          },
+          "output_sha256": "6750633690dc344507210e7a0dc2432ed8d29b3af3e77e8572f4ecb7eb69f36b",
+          "reference_implementation": "sklearn.cluster.KMeans",
+          "run_id": "3afed2005d97633285e37c1bcb719b248e79841f563952e84027fc0a527d869d",
+          "seed": 2,
+          "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 2,
+      "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab"
+    }
+  ],
+  "schema": 1,
+  "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+  "status": "synthetic_adapter_pilot_not_confirmatory",
+  "variants": [
+    "ORIGINAL",
+    "LM5",
+    "LM10",
+    "MOM5",
+    "MOM10",
+    "NAIVE"
+  ]
+}

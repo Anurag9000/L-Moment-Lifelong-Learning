@@ -59,3 +59,21 @@ The catalog therefore does not force every method to run every variant.
 
 The catalog can grow additively. A planned row is not evidence of an adapter,
 test, smoke run, full execution, or empirical result.
+
+## Shared adapter record contract
+
+`lmoment_lifelong.benchmark_protocol.run_adapter` now provides the common
+execution/result envelope. It content-hashes nested NumPy inputs (dtype, shape,
+and bytes), hashes the canonical configuration, derives stable variant run
+IDs, records source revision and per-variant applicability, requires finite
+metrics and explicit mechanism activation/reasons, and emits a reasoned
+`not_applicable` row without invoking that variant. Adapter-specific code must
+still implement the reference method faithfully, define its data-access
+boundary, and compute task-specific metrics. The interface tests are not
+evidence that all 60 methods have adapters; 51 remain planned.
+
+The first adapter using this shared contract has also executed: KMeans with
+ORIGINAL, LM5, LM10, MOM5, MOM10, and NAIVE on three synthetic seeds. Its run
+ledger and limits are documented in
+[`docs/evidence/cross-family-lm-v2/REPORT.md`](evidence/cross-family-lm-v2/REPORT.md).
+This adds an end-to-end example, not broad or external-domain validation.

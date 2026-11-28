@@ -1,0 +1,16 @@
+{
+  "adapter_source_sha256": "ac0b792938443549a635daa408a04b1584b0493608ca1e7a2d2dcaccedb39bea",
+  "experiment_id": "cross_family_kmeans_protocol_v1",
+  "logical_run_count": 18,
+  "result_bytes": 25552,
+  "result_path": "results/cross_family_lm_v2/kmeans_protocol_v1.json",
+  "result_sha256": "e752b8ef93cb6cfc67bb69bf6475d5167caceb42b2acf5c56f2d084e7204fd32",
+  "seed_ids": [
+    0,
+    1,
+    2
+  ],
+  "source_revision": "04708a94b3b034052e29c837a7c0b00e948826ab",
+  "status": "synthetic_adapter_pilot_not_confirmatory",
+  "variant_observation_count": 18
+}

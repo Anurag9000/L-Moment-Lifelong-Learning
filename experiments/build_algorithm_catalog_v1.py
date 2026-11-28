@@ -9,7 +9,6 @@ import hashlib
 import json
 from pathlib import Path
 
-
 # id, domain, task family, canonical method, reference API, applicability,
 # rationale, input condition, pilot method name
 METHODS = [
