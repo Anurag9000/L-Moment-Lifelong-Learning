@@ -211,7 +211,7 @@ def _dataset_split(dataset: str, seed: int, cache_dir: Path | None = None):
 
 def _fit_method(method: str, train: np.ndarray, test: np.ndarray,
                 config: dict, seed: int) -> dict:
-    raw_dim = config["raw_dim"]
+    raw_dim = config.get("raw_dim", train.shape[1])
     if method == "KMeans":
         model = KMeans(n_clusters=config["n_clusters"], n_init=10,
                        random_state=seed).fit(train)

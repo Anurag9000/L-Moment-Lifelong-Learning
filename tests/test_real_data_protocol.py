@@ -62,6 +62,13 @@ def test_order_five_and_ten_feature_adapters_are_train_fitted_and_finite():
             assert augmented_train.shape[1] > train.shape[1]
 
 
+def test_kmeans_reference_does_not_require_reconstruction_dimensions():
+    train, test, _, _ = MODULE["_dataset_split"]("wine", seed=3)
+    output = MODULE["_fit_method"](
+        "KMeans", train, test, {"n_clusters": 3, "n_init": 10}, seed=3)
+    assert output["predictions"].shape == (len(test),)
+
+
 def test_real_kde_variants_are_finite_and_have_explicit_activation_receipts():
     train, test, _, _ = MODULE["_dataset_split"]("wine", seed=5)
     projector = MODULE["PCA"](n_components=2, random_state=5).fit(train)
