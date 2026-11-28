@@ -1,0 +1,2474 @@
+{
+  "experiment_id": "cross_family_lm_synthetic_v1",
+  "git_commit": "4dfb21f2da4200493f85e1415d33c7e0dbb5816f",
+  "limitations": [
+    "synthetic generated datasets only; no external benchmark datasets",
+    "moment variants are generic train-fitted feature augmentations, not canonical algorithms",
+    "MOM high-order powers are unstable controls and are not expected to be robust",
+    "single fixed configs and few seeds; no hyperparameter search or confirmatory inference",
+    "PCA/FastICA/MLP use sklearn references; autoencoder is a small custom PyTorch reference"
+  ],
+  "numpy": "2.4.6",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+  "records": [
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "classical_clustering",
+        "method": "KMeans",
+        "method_config": {
+          "data": "make_blobs(n=800, centers=4, dimensions=6, cluster_std=1.5)",
+          "n_clusters": 4,
+          "n_init": 10,
+          "split": "70/30 stratified"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 0,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "b7e52cbd15d79f0adcd9ec88c103575d24ce1fa45dc1b1ce819fd5da02abe379",
+      "elapsed_seconds": 0.08905362699988473,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "classical_clustering",
+      "method": "KMeans",
+      "metrics": [
+        {
+          "ari": 1.0,
+          "coverage": 1.0,
+          "mechanism_active": false,
+          "variant": "ORIGINAL"
+        },
+        {
+          "ari": 1.0,
+          "coverage": 1.0,
+          "mechanism_active": true,
+          "variant": "LM5"
+        },
+        {
+          "ari": 0.0,
+          "coverage": 1.0,
+          "mechanism_active": true,
+          "variant": "LM10"
+        },
+        {
+          "ari": 0.34249033132650214,
+          "coverage": 1.0,
+          "mechanism_active": true,
+          "variant": "MOM5"
+        },
+        {
+          "ari": 0.0,
+          "coverage": 1.0,
+          "mechanism_active": true,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.cluster.KMeans",
+      "seed": 0,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "representation",
+        "method": "PCA",
+        "method_config": {
+          "data": "make_blobs(n=600, centers=5, dimensions=8, cluster_std=2.0)",
+          "n_components": 4,
+          "split": "75/25"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 0,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "32aeddccf820a72a20fa7fa2fd5f47255b44e173989a5b9aa31985aaddd76e7c",
+      "elapsed_seconds": 0.3598605550000684,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "representation",
+      "method": "PCA",
+      "metrics": [
+        {
+          "mechanism_active": false,
+          "reconstruction_mse": 1.8793912029840705,
+          "variant": "ORIGINAL"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 1.8813231663506442,
+          "variant": "LM5"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 8.961171400256333,
+          "variant": "LM10"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 8.418851297205764,
+          "variant": "MOM5"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 22.632236694982904,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.decomposition.PCA",
+      "seed": 0,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "representation",
+        "method": "FastICA",
+        "method_config": {
+          "data": "make_blobs(n=600, centers=5, dimensions=8, cluster_std=2.0)",
+          "max_iter": 1000,
+          "n_components": 4,
+          "split": "75/25",
+          "tol": 0.001,
+          "whiten": "unit-variance"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 0,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "2f3854bf5e6ef388a18d642410ca4fa7b85abe5e46a22c3a294db4a5ea8aa6bb",
+      "elapsed_seconds": 0.8558879409999918,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "representation",
+      "method": "FastICA",
+      "metrics": [
+        {
+          "mechanism_active": false,
+          "reconstruction_mse": 1.8793912029840703,
+          "variant": "ORIGINAL"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 1.8813231663506427,
+          "variant": "LM5"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 8.961171400256335,
+          "variant": "LM10"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 8.418851297205757,
+          "variant": "MOM5"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 22.632236694982986,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.decomposition.FastICA",
+      "seed": 0,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "anomaly_detection",
+        "method": "IsolationForest",
+        "method_config": {
+          "contamination": "auto",
+          "data": "700 N(0,I) inliers + 100 uniform[-5,5]^6 outliers",
+          "n_estimators": 120,
+          "split": "65/35"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 0,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "e1984ea3cf82629daa57e9c86af61d45a276747192cc92f4ca2a94f687691a57",
+      "elapsed_seconds": 0.3900217100001555,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "anomaly_detection",
+      "method": "IsolationForest",
+      "metrics": [
+        {
+          "mechanism_active": false,
+          "roc_auc": 0.999238799478034,
+          "variant": "ORIGINAL"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9989125706829056,
+          "variant": "LM5"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9994562853414529,
+          "variant": "LM10"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.999238799478034,
+          "variant": "MOM5"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9995650282731623,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.ensemble.IsolationForest",
+      "seed": 0,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "anomaly_detection",
+        "method": "LocalOutlierFactor",
+        "method_config": {
+          "data": "700 N(0,I) inliers + 100 uniform[-5,5]^6 outliers",
+          "n_neighbors": 25,
+          "novelty": true,
+          "split": "65/35"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 0,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "546f83e02cbc59cb674356f145a7f8271ff450a068bf77d6ed2b272836238342",
+      "elapsed_seconds": 0.03852106400017874,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "anomaly_detection",
+      "method": "LocalOutlierFactor",
+      "metrics": [
+        {
+          "mechanism_active": false,
+          "roc_auc": 0.9994562853414528,
+          "variant": "ORIGINAL"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9993475424097433,
+          "variant": "LM5"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9968464549804263,
+          "variant": "LM10"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9973901696389734,
+          "variant": "MOM5"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9941278816876903,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.neighbors.LocalOutlierFactor(novelty=True)",
+      "seed": 0,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "core+control",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "change_detection",
+        "method": "window_statistic_shift",
+        "method_config": {
+          "calibration_fraction": 0.65,
+          "current_window": 64,
+          "data": "N=640 Gaussian series; +0.85 mean shift at 320",
+          "reference_window": 64,
+          "step": 8,
+          "threshold": "max calibration score"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 0,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "7f019d4daccdbd8b2ef39bc8dbb952e5a64eab78fe41f67e099548b376c01fad",
+      "elapsed_seconds": 0.06801976099995954,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "change_detection",
+      "method": "window_statistic_shift",
+      "metrics": [
+        {
+          "calibration_windows": 16,
+          "detection_delay": 32,
+          "mechanism_active": false,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.0,
+          "stable_false_alarms": 0,
+          "threshold": 0.3818702479884687,
+          "variant": "ORIGINAL"
+        },
+        {
+          "calibration_windows": 16,
+          "detection_delay": 32,
+          "mechanism_active": true,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.0,
+          "stable_false_alarms": 0,
+          "threshold": 0.6094929825341983,
+          "variant": "LM5"
+        },
+        {
+          "calibration_windows": 16,
+          "detection_delay": 32,
+          "mechanism_active": true,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.0,
+          "stable_false_alarms": 0,
+          "threshold": 0.6098872476865086,
+          "variant": "LM10"
+        },
+        {
+          "calibration_windows": 16,
+          "detection_delay": 56,
+          "mechanism_active": true,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.2222222222222222,
+          "stable_false_alarms": 2,
+          "threshold": 2.818278394639527,
+          "variant": "MOM5"
+        },
+        {
+          "calibration_windows": 16,
+          "detection_delay": 128,
+          "mechanism_active": true,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.2222222222222222,
+          "stable_false_alarms": 2,
+          "threshold": 15.564759526231546,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "explicit rolling mean/scale reference detector",
+      "seed": 0,
+      "variant_applicability": {
+        "LM10": {
+          "class": "core",
+          "rationale": "L-moment signature is the change score itself"
+        },
+        "LM5": {
+          "class": "core",
+          "rationale": "L-moment signature is the change score itself"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "density_estimation",
+        "method": "KernelDensity",
+        "method_config": {
+          "base_bandwidth": "0.35 * train std",
+          "data": "500 N(-1.2,0.45^2) + 500 N(1.0,0.7^2)",
+          "kernel": "gaussian",
+          "split": "700/300"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 0,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "892260e12d5df31a24ce0a8ad4b7a3761dd5cea5978db8b179bb82c7a0f014a3",
+      "elapsed_seconds": 0.0338193269999465,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "density_estimation",
+      "method": "KernelDensity",
+      "metrics": [
+        {
+          "bandwidth": 0.4279544735642535,
+          "heldout_log_density": -1.4907465908977637,
+          "mechanism_active": false,
+          "variant": "ORIGINAL"
+        },
+        {
+          "bandwidth": 0.26099139292307744,
+          "heldout_log_density": -1.46196156942784,
+          "mechanism_active": true,
+          "variant": "LM5"
+        },
+        {
+          "bandwidth": 0.26631743599546037,
+          "heldout_log_density": -1.4625098648396602,
+          "mechanism_active": true,
+          "variant": "LM10"
+        },
+        {
+          "bandwidth": 0.855908947128507,
+          "heldout_log_density": -1.6170474734567726,
+          "mechanism_active": true,
+          "variant": "MOM5"
+        },
+        {
+          "bandwidth": 0.855908947128507,
+          "heldout_log_density": -1.6170474734567726,
+          "mechanism_active": true,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.neighbors.KernelDensity(kernel='gaussian')",
+      "seed": 0,
+      "variant_applicability": {
+        "LM10": {
+          "class": "wrapper",
+          "rationale": "L-moment shape adjusts the KDE bandwidth; KDE estimator is unchanged"
+        },
+        "LM5": {
+          "class": "wrapper",
+          "rationale": "L-moment shape adjusts the KDE bandwidth; KDE estimator is unchanged"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "small_deep_learning",
+        "method": "MLPClassifier",
+        "method_config": {
+          "activation": "relu",
+          "alpha": 0.001,
+          "batch_size": 64,
+          "data": "make_moons(n=900, noise=0.18)",
+          "early_stopping": true,
+          "hidden_layers": [
+            32,
+            16
+          ],
+          "learning_rate": 0.005,
+          "max_iter": 250,
+          "solver": "adam",
+          "split": "70/30 stratified"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 0,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "8eca94e8714cfa10c19e307cf8d63ebd4dfe59cf49b4a08d6fb49cefcab658c4",
+      "elapsed_seconds": 0.24936209300017254,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "small_deep_learning",
+      "method": "MLPClassifier",
+      "metrics": [
+        {
+          "accuracy": 0.9407407407407408,
+          "iterations": 29,
+          "mechanism_active": false,
+          "variant": "ORIGINAL"
+        },
+        {
+          "accuracy": 0.9481481481481482,
+          "iterations": 28,
+          "mechanism_active": true,
+          "variant": "LM5"
+        },
+        {
+          "accuracy": 0.9592592592592593,
+          "iterations": 27,
+          "mechanism_active": true,
+          "variant": "LM10"
+        },
+        {
+          "accuracy": 0.9629629629629629,
+          "iterations": 33,
+          "mechanism_active": true,
+          "variant": "MOM5"
+        },
+        {
+          "accuracy": 0.9703703703703703,
+          "iterations": 22,
+          "mechanism_active": true,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.neural_network.MLPClassifier",
+      "seed": 0,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "small_deep_learning",
+        "method": "TorchAutoencoder",
+        "method_config": {
+          "activation": "relu",
+          "data": "make_moons(n=600, noise=0.16)",
+          "epochs": 40,
+          "layers": [
+            "input",
+            24,
+            6,
+            24,
+            "input"
+          ],
+          "learning_rate": 0.002,
+          "optimizer": "Adam",
+          "split": "75/25"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 0,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "21b57510917a641f917c309e3ef0668b83615860195949c50f3760710bccde7a",
+      "elapsed_seconds": 3.082894303999865,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "small_deep_learning",
+      "method": "TorchAutoencoder",
+      "metrics": [
+        {
+          "epochs": 40,
+          "mechanism_active": false,
+          "reconstruction_mse": 0.001056672658268869,
+          "variant": "ORIGINAL"
+        },
+        {
+          "epochs": 40,
+          "mechanism_active": true,
+          "reconstruction_mse": 0.03142689235004897,
+          "variant": "LM5"
+        },
+        {
+          "epochs": 40,
+          "mechanism_active": true,
+          "reconstruction_mse": 0.16427285425448662,
+          "variant": "LM10"
+        },
+        {
+          "epochs": 40,
+          "mechanism_active": true,
+          "reconstruction_mse": 0.08239268501779795,
+          "variant": "MOM5"
+        },
+        {
+          "epochs": 40,
+          "mechanism_active": true,
+          "reconstruction_mse": 0.12023039636449318,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "fixed PyTorch fully-connected reconstruction network",
+      "seed": 0,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "classical_clustering",
+        "method": "KMeans",
+        "method_config": {
+          "data": "make_blobs(n=800, centers=4, dimensions=6, cluster_std=1.5)",
+          "n_clusters": 4,
+          "n_init": 10,
+          "split": "70/30 stratified"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 1,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "7a5b9e5ca4fcc40d694ddbb9fefbaf51b7f1e156a9d49ee32a60b6fe21bb3add",
+      "elapsed_seconds": 0.04783046900001864,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "classical_clustering",
+      "method": "KMeans",
+      "metrics": [
+        {
+          "ari": 1.0,
+          "coverage": 1.0,
+          "mechanism_active": false,
+          "variant": "ORIGINAL"
+        },
+        {
+          "ari": 1.0,
+          "coverage": 1.0,
+          "mechanism_active": true,
+          "variant": "LM5"
+        },
+        {
+          "ari": 7.052347814741876e-05,
+          "coverage": 1.0,
+          "mechanism_active": true,
+          "variant": "LM10"
+        },
+        {
+          "ari": 0.596233326529125,
+          "coverage": 1.0,
+          "mechanism_active": true,
+          "variant": "MOM5"
+        },
+        {
+          "ari": 7.052347814741876e-05,
+          "coverage": 1.0,
+          "mechanism_active": true,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.cluster.KMeans",
+      "seed": 1,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "representation",
+        "method": "PCA",
+        "method_config": {
+          "data": "make_blobs(n=600, centers=5, dimensions=8, cluster_std=2.0)",
+          "n_components": 4,
+          "split": "75/25"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 1,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "fe7629e85066df78af9751fa2dabbac75f6ec34e189f0bc46df1dd691d485588",
+      "elapsed_seconds": 0.4002429790000406,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "representation",
+      "method": "PCA",
+      "metrics": [
+        {
+          "mechanism_active": false,
+          "reconstruction_mse": 1.973166207254838,
+          "variant": "ORIGINAL"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 1.9817362369362048,
+          "variant": "LM5"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 16.42633285217816,
+          "variant": "LM10"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 11.243632212646432,
+          "variant": "MOM5"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 22.10928397562229,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.decomposition.PCA",
+      "seed": 1,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "representation",
+        "method": "FastICA",
+        "method_config": {
+          "data": "make_blobs(n=600, centers=5, dimensions=8, cluster_std=2.0)",
+          "max_iter": 1000,
+          "n_components": 4,
+          "split": "75/25",
+          "tol": 0.001,
+          "whiten": "unit-variance"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 1,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "59b07962e6275830ff2ce118dff13b2b31feb2101de8524a7e86903e7fa967a6",
+      "elapsed_seconds": 0.6439076090000526,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "representation",
+      "method": "FastICA",
+      "metrics": [
+        {
+          "mechanism_active": false,
+          "reconstruction_mse": 1.9731662072548393,
+          "variant": "ORIGINAL"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 1.9817362369362064,
+          "variant": "LM5"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 16.426332852178138,
+          "variant": "LM10"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 11.243632212646432,
+          "variant": "MOM5"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 22.109283975622347,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.decomposition.FastICA",
+      "seed": 1,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "anomaly_detection",
+        "method": "IsolationForest",
+        "method_config": {
+          "contamination": "auto",
+          "data": "700 N(0,I) inliers + 100 uniform[-5,5]^6 outliers",
+          "n_estimators": 120,
+          "split": "65/35"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 1,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "5b48f99046f7439b2fb469accf26c7c8d063ea6de45f1e72d0a37a56dcd87455",
+      "elapsed_seconds": 0.41192557399995167,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "anomaly_detection",
+      "method": "IsolationForest",
+      "metrics": [
+        {
+          "mechanism_active": false,
+          "roc_auc": 1.0,
+          "variant": "ORIGINAL"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9996319470003681,
+          "variant": "LM5"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9984051036682615,
+          "variant": "LM10"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9995092626671573,
+          "variant": "MOM5"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9985277880014722,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.ensemble.IsolationForest",
+      "seed": 1,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "anomaly_detection",
+        "method": "LocalOutlierFactor",
+        "method_config": {
+          "data": "700 N(0,I) inliers + 100 uniform[-5,5]^6 outliers",
+          "n_neighbors": 25,
+          "novelty": true,
+          "split": "65/35"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 1,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "1b24124944daf3d4168b45afb977d5e7cff7b5ef181e64e583c68b6cfac8241e",
+      "elapsed_seconds": 0.03909201100009341,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "anomaly_detection",
+      "method": "LocalOutlierFactor",
+      "metrics": [
+        {
+          "mechanism_active": false,
+          "roc_auc": 0.9996319470003681,
+          "variant": "ORIGINAL"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.997546313335787,
+          "variant": "LM5"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9920255183413078,
+          "variant": "LM10"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9920255183413078,
+          "variant": "MOM5"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9812292970187707,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.neighbors.LocalOutlierFactor(novelty=True)",
+      "seed": 1,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "core+control",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "change_detection",
+        "method": "window_statistic_shift",
+        "method_config": {
+          "calibration_fraction": 0.65,
+          "current_window": 64,
+          "data": "N=640 Gaussian series; +0.85 mean shift at 320",
+          "reference_window": 64,
+          "step": 8,
+          "threshold": "max calibration score"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 1,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "47eacc90e77d4014aa4776ffbc571f68672d36a42c34d3c4e805268f1834d885",
+      "elapsed_seconds": 0.07046287999992273,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "change_detection",
+      "method": "window_statistic_shift",
+      "metrics": [
+        {
+          "calibration_windows": 16,
+          "detection_delay": 8,
+          "mechanism_active": false,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.3333333333333333,
+          "stable_false_alarms": 3,
+          "threshold": 0.1568859820924903,
+          "variant": "ORIGINAL"
+        },
+        {
+          "calibration_windows": 16,
+          "detection_delay": 8,
+          "mechanism_active": true,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.3333333333333333,
+          "stable_false_alarms": 3,
+          "threshold": 0.289969334463503,
+          "variant": "LM5"
+        },
+        {
+          "calibration_windows": 16,
+          "detection_delay": 8,
+          "mechanism_active": true,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.3333333333333333,
+          "stable_false_alarms": 3,
+          "threshold": 0.303182923209843,
+          "variant": "LM10"
+        },
+        {
+          "calibration_windows": 16,
+          "detection_delay": 16,
+          "mechanism_active": true,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.0,
+          "stable_false_alarms": 0,
+          "threshold": 3.7604175606588144,
+          "variant": "MOM5"
+        },
+        {
+          "calibration_windows": 16,
+          "detection_delay": 16,
+          "mechanism_active": true,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.0,
+          "stable_false_alarms": 0,
+          "threshold": 20.573058086338904,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "explicit rolling mean/scale reference detector",
+      "seed": 1,
+      "variant_applicability": {
+        "LM10": {
+          "class": "core",
+          "rationale": "L-moment signature is the change score itself"
+        },
+        "LM5": {
+          "class": "core",
+          "rationale": "L-moment signature is the change score itself"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "density_estimation",
+        "method": "KernelDensity",
+        "method_config": {
+          "base_bandwidth": "0.35 * train std",
+          "data": "500 N(-1.2,0.45^2) + 500 N(1.0,0.7^2)",
+          "kernel": "gaussian",
+          "split": "700/300"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 1,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "6a5584f418cc84a87fb2d2d27f6b3af5e81222e546d306a3533abbf1bc37fa43",
+      "elapsed_seconds": 0.033289472999967984,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "density_estimation",
+      "method": "KernelDensity",
+      "metrics": [
+        {
+          "bandwidth": 0.43545402673519845,
+          "heldout_log_density": -1.467169406167717,
+          "mechanism_active": false,
+          "variant": "ORIGINAL"
+        },
+        {
+          "bandwidth": 0.2707601934367117,
+          "heldout_log_density": -1.4275902155397344,
+          "mechanism_active": true,
+          "variant": "LM5"
+        },
+        {
+          "bandwidth": 0.2746970453796768,
+          "heldout_log_density": -1.4282082543000634,
+          "mechanism_active": true,
+          "variant": "LM10"
+        },
+        {
+          "bandwidth": 0.8709080534703969,
+          "heldout_log_density": -1.614821629286603,
+          "mechanism_active": true,
+          "variant": "MOM5"
+        },
+        {
+          "bandwidth": 0.8709080534703969,
+          "heldout_log_density": -1.614821629286603,
+          "mechanism_active": true,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.neighbors.KernelDensity(kernel='gaussian')",
+      "seed": 1,
+      "variant_applicability": {
+        "LM10": {
+          "class": "wrapper",
+          "rationale": "L-moment shape adjusts the KDE bandwidth; KDE estimator is unchanged"
+        },
+        "LM5": {
+          "class": "wrapper",
+          "rationale": "L-moment shape adjusts the KDE bandwidth; KDE estimator is unchanged"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "small_deep_learning",
+        "method": "MLPClassifier",
+        "method_config": {
+          "activation": "relu",
+          "alpha": 0.001,
+          "batch_size": 64,
+          "data": "make_moons(n=900, noise=0.18)",
+          "early_stopping": true,
+          "hidden_layers": [
+            32,
+            16
+          ],
+          "learning_rate": 0.005,
+          "max_iter": 250,
+          "solver": "adam",
+          "split": "70/30 stratified"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 1,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "065d1d8b6eb22adb0e2c509639fcc12c7ccf89d3debaab605f35b32bcf9ac288",
+      "elapsed_seconds": 0.2743370749999485,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "small_deep_learning",
+      "method": "MLPClassifier",
+      "metrics": [
+        {
+          "accuracy": 0.9555555555555556,
+          "iterations": 31,
+          "mechanism_active": false,
+          "variant": "ORIGINAL"
+        },
+        {
+          "accuracy": 0.9740740740740741,
+          "iterations": 38,
+          "mechanism_active": true,
+          "variant": "LM5"
+        },
+        {
+          "accuracy": 0.9629629629629629,
+          "iterations": 30,
+          "mechanism_active": true,
+          "variant": "LM10"
+        },
+        {
+          "accuracy": 0.9740740740740741,
+          "iterations": 26,
+          "mechanism_active": true,
+          "variant": "MOM5"
+        },
+        {
+          "accuracy": 0.9703703703703703,
+          "iterations": 23,
+          "mechanism_active": true,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.neural_network.MLPClassifier",
+      "seed": 1,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "small_deep_learning",
+        "method": "TorchAutoencoder",
+        "method_config": {
+          "activation": "relu",
+          "data": "make_moons(n=600, noise=0.16)",
+          "epochs": 40,
+          "layers": [
+            "input",
+            24,
+            6,
+            24,
+            "input"
+          ],
+          "learning_rate": 0.002,
+          "optimizer": "Adam",
+          "split": "75/25"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 1,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "808fb19080da87f9fd8495d7969d02248a425316d70019f268871a70d6ba376a",
+      "elapsed_seconds": 0.5269836679999571,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "small_deep_learning",
+      "method": "TorchAutoencoder",
+      "metrics": [
+        {
+          "epochs": 40,
+          "mechanism_active": false,
+          "reconstruction_mse": 0.0034150621625551906,
+          "variant": "ORIGINAL"
+        },
+        {
+          "epochs": 40,
+          "mechanism_active": true,
+          "reconstruction_mse": 0.1261865322200032,
+          "variant": "LM5"
+        },
+        {
+          "epochs": 40,
+          "mechanism_active": true,
+          "reconstruction_mse": 0.5492483931807849,
+          "variant": "LM10"
+        },
+        {
+          "epochs": 40,
+          "mechanism_active": true,
+          "reconstruction_mse": 0.12544727685402499,
+          "variant": "MOM5"
+        },
+        {
+          "epochs": 40,
+          "mechanism_active": true,
+          "reconstruction_mse": 0.7669644016635986,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "fixed PyTorch fully-connected reconstruction network",
+      "seed": 1,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "classical_clustering",
+        "method": "KMeans",
+        "method_config": {
+          "data": "make_blobs(n=800, centers=4, dimensions=6, cluster_std=1.5)",
+          "n_clusters": 4,
+          "n_init": 10,
+          "split": "70/30 stratified"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 2,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "a06c950e02f6b38965fdd026e1a1005626a7a99c5a9ed44aaccfe1dd6d1138db",
+      "elapsed_seconds": 0.0495021919998635,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "classical_clustering",
+      "method": "KMeans",
+      "metrics": [
+        {
+          "ari": 1.0,
+          "coverage": 1.0,
+          "mechanism_active": false,
+          "variant": "ORIGINAL"
+        },
+        {
+          "ari": 1.0,
+          "coverage": 1.0,
+          "mechanism_active": true,
+          "variant": "LM5"
+        },
+        {
+          "ari": 0.4968421052631579,
+          "coverage": 1.0,
+          "mechanism_active": true,
+          "variant": "LM10"
+        },
+        {
+          "ari": 0.6101060118863402,
+          "coverage": 1.0,
+          "mechanism_active": true,
+          "variant": "MOM5"
+        },
+        {
+          "ari": 0.0,
+          "coverage": 1.0,
+          "mechanism_active": true,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.cluster.KMeans",
+      "seed": 2,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "representation",
+        "method": "PCA",
+        "method_config": {
+          "data": "make_blobs(n=600, centers=5, dimensions=8, cluster_std=2.0)",
+          "n_components": 4,
+          "split": "75/25"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 2,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "9f20b2e4343aa6828dd29bbb679a160d4ac4a5f6260fcc8737f51b4db6860f1e",
+      "elapsed_seconds": 0.29594741100004285,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "representation",
+      "method": "PCA",
+      "metrics": [
+        {
+          "mechanism_active": false,
+          "reconstruction_mse": 2.164273903774701,
+          "variant": "ORIGINAL"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 2.1646045035995325,
+          "variant": "LM5"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 18.823110199596552,
+          "variant": "LM10"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 10.965072908921211,
+          "variant": "MOM5"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 22.644574773361647,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.decomposition.PCA",
+      "seed": 2,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "representation",
+        "method": "FastICA",
+        "method_config": {
+          "data": "make_blobs(n=600, centers=5, dimensions=8, cluster_std=2.0)",
+          "max_iter": 1000,
+          "n_components": 4,
+          "split": "75/25",
+          "tol": 0.001,
+          "whiten": "unit-variance"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 2,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "11c610141a572deeaf63f23744f6d0f1003c9396e836786b7404ca6dd57d0cce",
+      "elapsed_seconds": 0.034160029999839026,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "representation",
+      "method": "FastICA",
+      "metrics": [
+        {
+          "mechanism_active": false,
+          "reconstruction_mse": 2.164273903774701,
+          "variant": "ORIGINAL"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 2.1646045035995334,
+          "variant": "LM5"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 18.823110199596556,
+          "variant": "LM10"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 10.965072908921213,
+          "variant": "MOM5"
+        },
+        {
+          "mechanism_active": true,
+          "reconstruction_mse": 22.644574773361477,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.decomposition.FastICA",
+      "seed": 2,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "anomaly_detection",
+        "method": "IsolationForest",
+        "method_config": {
+          "contamination": "auto",
+          "data": "700 N(0,I) inliers + 100 uniform[-5,5]^6 outliers",
+          "n_estimators": 120,
+          "split": "65/35"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 2,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "158fcebb9bdeac9b8095a78689fad67104cbef3b36cbfee9bfbe502b448b38a3",
+      "elapsed_seconds": 0.3973114689999875,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "anomaly_detection",
+      "method": "IsolationForest",
+      "metrics": [
+        {
+          "mechanism_active": false,
+          "roc_auc": 0.9964408853297742,
+          "variant": "ORIGINAL"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.999221443665888,
+          "variant": "LM5"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9967745523301079,
+          "variant": "LM10"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9982204426648872,
+          "variant": "MOM5"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9983316649983317,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.ensemble.IsolationForest",
+      "seed": 2,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "anomaly_detection",
+        "method": "LocalOutlierFactor",
+        "method_config": {
+          "data": "700 N(0,I) inliers + 100 uniform[-5,5]^6 outliers",
+          "n_neighbors": 25,
+          "novelty": true,
+          "split": "65/35"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 2,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "fc2393ed4caf54d932931cc7f3bff2e5aba056bb025a4d8fa26e132d4df7aacd",
+      "elapsed_seconds": 0.03592525499993826,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "anomaly_detection",
+      "method": "LocalOutlierFactor",
+      "metrics": [
+        {
+          "mechanism_active": false,
+          "roc_auc": 0.9981092203314426,
+          "variant": "ORIGINAL"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9978867756645534,
+          "variant": "LM5"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9957735513291068,
+          "variant": "LM10"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9946613279946613,
+          "variant": "MOM5"
+        },
+        {
+          "mechanism_active": true,
+          "roc_auc": 0.9878767656545435,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.neighbors.LocalOutlierFactor(novelty=True)",
+      "seed": 2,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "core+control",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "change_detection",
+        "method": "window_statistic_shift",
+        "method_config": {
+          "calibration_fraction": 0.65,
+          "current_window": 64,
+          "data": "N=640 Gaussian series; +0.85 mean shift at 320",
+          "reference_window": 64,
+          "step": 8,
+          "threshold": "max calibration score"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 2,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "f8603a7d81ae3bd51649df4a977e3e67e683ac3adc581fe7de634687ff84ac4e",
+      "elapsed_seconds": 0.07067848599990612,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "change_detection",
+      "method": "window_statistic_shift",
+      "metrics": [
+        {
+          "calibration_windows": 16,
+          "detection_delay": 16,
+          "mechanism_active": false,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.3333333333333333,
+          "stable_false_alarms": 3,
+          "threshold": 0.12832395071772276,
+          "variant": "ORIGINAL"
+        },
+        {
+          "calibration_windows": 16,
+          "detection_delay": 16,
+          "mechanism_active": true,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.1111111111111111,
+          "stable_false_alarms": 1,
+          "threshold": 0.3860566952450847,
+          "variant": "LM5"
+        },
+        {
+          "calibration_windows": 16,
+          "detection_delay": 16,
+          "mechanism_active": true,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.2222222222222222,
+          "stable_false_alarms": 2,
+          "threshold": 0.3897572870755416,
+          "variant": "LM10"
+        },
+        {
+          "calibration_windows": 16,
+          "detection_delay": 48,
+          "mechanism_active": true,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.0,
+          "stable_false_alarms": 0,
+          "threshold": 3.3062379163210984,
+          "variant": "MOM5"
+        },
+        {
+          "calibration_windows": 16,
+          "detection_delay": 128,
+          "mechanism_active": true,
+          "stable_evaluation_windows": 9,
+          "stable_false_alarm_rate": 0.0,
+          "stable_false_alarms": 0,
+          "threshold": 13.488670348363993,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "explicit rolling mean/scale reference detector",
+      "seed": 2,
+      "variant_applicability": {
+        "LM10": {
+          "class": "core",
+          "rationale": "L-moment signature is the change score itself"
+        },
+        "LM5": {
+          "class": "core",
+          "rationale": "L-moment signature is the change score itself"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "density_estimation",
+        "method": "KernelDensity",
+        "method_config": {
+          "base_bandwidth": "0.35 * train std",
+          "data": "500 N(-1.2,0.45^2) + 500 N(1.0,0.7^2)",
+          "kernel": "gaussian",
+          "split": "700/300"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 2,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "22d9bbbee82fa5aa02fce791704f4926b52f6409e1060e5dcae9428fde0c069f",
+      "elapsed_seconds": 0.03343860999984827,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "density_estimation",
+      "method": "KernelDensity",
+      "metrics": [
+        {
+          "bandwidth": 0.44631465946829296,
+          "heldout_log_density": -1.5196941150925733,
+          "mechanism_active": false,
+          "variant": "ORIGINAL"
+        },
+        {
+          "bandwidth": 0.27501409867906823,
+          "heldout_log_density": -1.4901349104700827,
+          "mechanism_active": true,
+          "variant": "LM5"
+        },
+        {
+          "bandwidth": 0.2792213518251789,
+          "heldout_log_density": -1.4905681982908876,
+          "mechanism_active": true,
+          "variant": "LM10"
+        },
+        {
+          "bandwidth": 0.8926293189365859,
+          "heldout_log_density": -1.64745612279587,
+          "mechanism_active": true,
+          "variant": "MOM5"
+        },
+        {
+          "bandwidth": 0.8926293189365859,
+          "heldout_log_density": -1.64745612279587,
+          "mechanism_active": true,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.neighbors.KernelDensity(kernel='gaussian')",
+      "seed": 2,
+      "variant_applicability": {
+        "LM10": {
+          "class": "wrapper",
+          "rationale": "L-moment shape adjusts the KDE bandwidth; KDE estimator is unchanged"
+        },
+        "LM5": {
+          "class": "wrapper",
+          "rationale": "L-moment shape adjusts the KDE bandwidth; KDE estimator is unchanged"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "small_deep_learning",
+        "method": "MLPClassifier",
+        "method_config": {
+          "activation": "relu",
+          "alpha": 0.001,
+          "batch_size": 64,
+          "data": "make_moons(n=900, noise=0.18)",
+          "early_stopping": true,
+          "hidden_layers": [
+            32,
+            16
+          ],
+          "learning_rate": 0.005,
+          "max_iter": 250,
+          "solver": "adam",
+          "split": "70/30 stratified"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 2,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "ad3d8a413f8c0c30f58d45b888e4691662487e9f0477bbe9ad0683291a580074",
+      "elapsed_seconds": 0.2676102240000091,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "small_deep_learning",
+      "method": "MLPClassifier",
+      "metrics": [
+        {
+          "accuracy": 0.9740740740740741,
+          "iterations": 34,
+          "mechanism_active": false,
+          "variant": "ORIGINAL"
+        },
+        {
+          "accuracy": 0.9851851851851852,
+          "iterations": 32,
+          "mechanism_active": true,
+          "variant": "LM5"
+        },
+        {
+          "accuracy": 0.9629629629629629,
+          "iterations": 23,
+          "mechanism_active": true,
+          "variant": "LM10"
+        },
+        {
+          "accuracy": 0.9740740740740741,
+          "iterations": 32,
+          "mechanism_active": true,
+          "variant": "MOM5"
+        },
+        {
+          "accuracy": 0.9777777777777777,
+          "iterations": 20,
+          "mechanism_active": true,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "sklearn.neural_network.MLPClassifier",
+      "seed": 2,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    },
+    {
+      "applicability": "augment",
+      "config": {
+        "comparability": "matched method hyperparameters; representation/statistic change is intervention",
+        "family": "small_deep_learning",
+        "method": "TorchAutoencoder",
+        "method_config": {
+          "activation": "relu",
+          "data": "make_moons(n=600, noise=0.16)",
+          "epochs": 40,
+          "layers": [
+            "input",
+            24,
+            6,
+            24,
+            "input"
+          ],
+          "learning_rate": 0.002,
+          "optimizer": "Adam",
+          "split": "75/25"
+        },
+        "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+        "seed": 2,
+        "variants": [
+          "ORIGINAL",
+          "LM5",
+          "LM10",
+          "MOM5",
+          "MOM10"
+        ]
+      },
+      "configuration_comparable": true,
+      "configuration_hash": "fa05d900c6823f1b45c33f03814262747b43bf1e64b3e982a84b92954e5ea61e",
+      "elapsed_seconds": 0.5346870319999653,
+      "expected_configuration_differences": [
+        "input representation or statistic by variant"
+      ],
+      "family": "small_deep_learning",
+      "method": "TorchAutoencoder",
+      "metrics": [
+        {
+          "epochs": 40,
+          "mechanism_active": false,
+          "reconstruction_mse": 0.0025010223702580186,
+          "variant": "ORIGINAL"
+        },
+        {
+          "epochs": 40,
+          "mechanism_active": true,
+          "reconstruction_mse": 0.07397325558266857,
+          "variant": "LM5"
+        },
+        {
+          "epochs": 40,
+          "mechanism_active": true,
+          "reconstruction_mse": 0.16586071452404935,
+          "variant": "LM10"
+        },
+        {
+          "epochs": 40,
+          "mechanism_active": true,
+          "reconstruction_mse": 0.07797928378159161,
+          "variant": "MOM5"
+        },
+        {
+          "epochs": 40,
+          "mechanism_active": true,
+          "reconstruction_mse": 0.15071078404908939,
+          "variant": "MOM10"
+        }
+      ],
+      "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+      "reference_implementation": "fixed PyTorch fully-connected reconstruction network",
+      "seed": 2,
+      "variant_applicability": {
+        "LM10": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "train-fitted L-moment weights define appended input features"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary central-moment counterpart to the LM intervention"
+        },
+        "ORIGINAL": {
+          "class": "reference",
+          "rationale": "unmodified reference implementation"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "scikit_learn": "1.9.1",
+  "scipy": "1.17.1",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "d6368a25adf4e716a2c927322da3656d1347d92ee9fb71cb01902171515e7562",
+  "started_unix": 1795850447.1606443,
+  "status": "synthetic_pilot_not_confirmatory",
+  "torch": "2.15.0",
+  "variants": [
+    "ORIGINAL",
+    "LM5",
+    "LM10",
+    "MOM5",
+    "MOM10"
+  ]
+}
