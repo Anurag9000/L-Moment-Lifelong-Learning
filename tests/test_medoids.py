@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 
+from lmoment_lifelong.clara import CLARA
 from lmoment_lifelong.medoids import PAM
 
 
@@ -113,3 +114,23 @@ def test_pam_build_and_swap_ties_follow_upstream_iteration_order():
     assert actual.inertia_ == pytest.approx(expected_objective)
     assert actual.converged_ is expected_converged
     assert actual.n_swaps_ == expected_swaps
+
+
+def test_clara_uses_deterministic_subsamples_and_scores_full_training_set():
+    rng = np.random.default_rng(31)
+    x = np.r_[rng.normal(-3, 0.3, size=(25, 2)),
+              rng.normal(3, 0.3, size=(25, 2))]
+    first = CLARA(2, n_sampling=20, n_samples=4, random_state=5).fit(x)
+    second = CLARA(2, n_sampling=20, n_samples=4, random_state=5).fit(x)
+    np.testing.assert_array_equal(first.medoid_indices_, second.medoid_indices_)
+    assert first.sample_size_ == 20
+    assert first.n_samples_ == 4
+    assert np.all(first.medoid_indices_ < len(x))
+    expected = np.linalg.norm(x[:, None, :] - first.medoids_[None, :, :], axis=2).min(axis=1).sum()
+    assert first.inertia_ == pytest.approx(expected)
+    np.testing.assert_array_equal(first.predict(x), second.predict(x))
+
+
+def test_clara_rejects_invalid_sample_configuration():
+    with pytest.raises(ValueError, match="at least n_clusters"):
+        CLARA(3, n_sampling=2)
