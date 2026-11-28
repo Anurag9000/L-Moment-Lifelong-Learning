@@ -4,7 +4,7 @@
   "scope": "bounded first-pass candidate catalog; not an exhaustive enumeration of all ML methods",
   "pilot_source_revision": "4dfb21f2da4200493f85e1415d33c7e0dbb5816f",
   "pilot_manifest_sha256": "76185ea96ff2d96fbfb18d823efa4ee6e16476fb571ba5d3f8afdb8c6dcf774b",
-  "candidate_algorithm_count": 63,
+  "candidate_algorithm_count": 64,
   "domain_count": 10,
   "domains": [
     "anomaly_detection",
@@ -38,6 +38,8 @@
   "kmedoids_pam_result_sha256": "4f6650323cf0744c11f2467286a7af5838ef661d4879cd47146c5b81b1ea853f",
   "clara_source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
   "clara_result_sha256": "116e4c5214e1f3e0ea7d02972182f822c1cc4ef8b6039b4f395d26a4075d176e",
+  "clarans_source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+  "clarans_result_sha256": "7aa9120c3be5ef1f82ebd3dce02be6aad9e818d413fcbb7bab95c4e80021a558",
   "applicability_classes": [
     "augment",
     "control",
@@ -74,6 +76,8 @@
     "kmedoids_pam_variant_observations": 36,
     "clara_adapters": 1,
     "clara_variant_observations": 36,
+    "clarans_adapters": 1,
+    "clarans_variant_observations": 36,
     "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
     "shared_protocol_manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8",
     "real_data_protocol_manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
@@ -85,6 +89,7 @@
     "normal_only_anomaly_manifest_sha256": "c8f155f03e9ae6e79d9e3ef352699289fa8bfba4a3a744984ac0419ba5bdb77b",
     "kmedoids_pam_manifest_sha256": "6b63a5090343951fb170c396af864c738262dc2ca56e474893a87d05ddd4ca27",
     "clara_manifest_sha256": "abcb342383078aa9d947437ed915c332d714fd4d3986549f984bc3632b9dd68c",
+    "clarans_manifest_sha256": "efc7b7f88e783696cd8f79f94f2ffbf96b9d1e23538dcd6539d2ef4af0267221",
     "not_claimed": [
       "broad reference reproduction",
       "general external-domain validation",
@@ -981,6 +986,104 @@
           "LM10": {
             "class": "augment",
             "rationale": "train-fitted L-moment weighted features; CLARA objective unchanged"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          }
+        }
+      }
+    },
+    {
+      "algorithm_id": "CL-13",
+      "domain": "classical_ml",
+      "task_family": "clustering",
+      "algorithm": "CLARANS",
+      "original_reference": "custom randomized medoid-neighbor search; Ng and Han (1994), section 3.2",
+      "reference_status": "custom_CLARANS_randomized_medoid_search_executed",
+      "reference_fidelity": "Ng-Han randomized one-medoid/one-nonmedoid neighborhood search with two local minima; custom implementation, not original software reproduction",
+      "adapter_status": "real_data_clarans_pilot_v1",
+      "pilot_experiment": null,
+      "pilot_method": null,
+      "variants": {
+        "ORIGINAL": {
+          "class": "reference",
+          "status": "pilot_executed"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "Preserve randomized one-medoid/one-nonmedoid search and sum-of-dissimilarities objective; fit feature geometry on training data only.",
+          "input_condition": "numeric feature vectors with medoid partition objective"
+        },
+        "LM10": {
+          "class": "augment",
+          "rationale": "Preserve randomized one-medoid/one-nonmedoid search and sum-of-dissimilarities objective; fit feature geometry on training data only.",
+          "input_condition": "numeric feature vectors with medoid partition objective"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary raw-moment analogue; fit on training data only"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary raw-moment analogue; fit on training data only"
+        },
+        "NAIVE": {
+          "class": "control",
+          "rationale": "declared naive statistic replacement/feature power control"
+        }
+      },
+      "evidence_status": "two_dataset_three_seed_exploratory_pilot",
+      "limitations": [
+        "adapter absent",
+        "dependency and version not pinned",
+        "no empirical result",
+        "only Wine and Optdigits with three split seeds",
+        "two local minima and 250-neighbor cap; no parameter tuning",
+        "custom CLARANS implementation, not direct upstream package execution",
+        "feature augmentation changes Euclidean geometry by design",
+        "exploratory results only; no confirmatory inference"
+      ],
+      "clarans_real_v1": {
+        "experiment_id": "clarans_realdata_v1",
+        "status": "two_dataset_three_seed_exploratory_pilot_not_confirmatory",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "efc7b7f88e783696cd8f79f94f2ffbf96b9d1e23538dcd6539d2ef4af0267221",
+        "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+        "num_local": 2,
+        "max_neighbors": 250,
+        "metrics": [
+          "heldout_ari",
+          "coverage",
+          "medoid_objective",
+          "neighbors_examined",
+          "local_minima"
+        ],
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean CLARANS medoid objective"
+          },
+          "LM5": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
+          },
+          "LM10": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
           },
           "MOM5": {
             "class": "control",

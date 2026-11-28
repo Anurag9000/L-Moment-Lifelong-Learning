@@ -6,7 +6,7 @@ Regenerate it with `python experiments/build_algorithm_catalog_v1.py`.
 
 ## Scope and status
 
-This first-pass index now names **63 candidate methods across 10 domains**. It is a
+This first-pass index now names **64 candidate methods across 10 domains**. It is a
 bounded working catalog, not a claim that every machine-learning algorithm has
 been enumerated. It is separate from `experiments/research_families.json`, whose
 141 rows are research scenarios rather than reference algorithms.
@@ -106,6 +106,18 @@ medoid Euclidean cost across all training rows. A two-dataset, three-split
 pilot records all six variants (36 cells). This is a custom implementation
 and exploratory evidence; it is not a reproduction of an upstream package.
 See [`docs/evidence/clara-real-v1/REPORT.md`](evidence/clara-real-v1/REPORT.md).
+
+CLARANS (CL-13) has an independent randomized-neighbor implementation. Each
+local search starts from random medoids and samples one-medoid/one-nonmedoid
+neighbors; the best of two local minima is returned. The exploratory
+Wine/Optdigits run uses six variants and three splits (36 cells), with the
+paper-recommended 250-neighbor cap for these input sizes. Results are mixed
+and favor the ordinary MOM controls over ORIGINAL on these datasets; the LM
+variants are close to ORIGINAL on Wine and modestly above it on Optdigits.
+This small untuned pilot is not confirmatory. The method follows Ng and Han's
+[original CLARANS paper](https://www2.cs.sfu.ca/CourseCentral/459/han/papers/ng94.pdf)
+but uses a custom implementation. See
+[`docs/evidence/clarans-real-v1/REPORT.md`](evidence/clarans-real-v1/REPORT.md).
 
 The remaining 44 rows are candidate adapter contracts. Their reference API
 identifies the intended original baseline; it does not assert that the

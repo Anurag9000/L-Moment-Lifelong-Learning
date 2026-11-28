@@ -1,0 +1,1311 @@
+{
+  "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+  "datasets": {
+    "digits": {
+      "dataset_docs": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+      "dataset_id": "digits",
+      "dataset_shape": [
+        5620,
+        64
+      ],
+      "dataset_source": "UCI Optical Recognition of Handwritten Digits official train/test files",
+      "dataset_source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+      "feature_sha256": "725543de09dda657832e8fd07724fde285cf014ac984e4a53d1aee062741fa6a",
+      "preprocessing": "StandardScaler fit on train partition only",
+      "source_file_receipts": {
+        "test": {
+          "bytes": 264712,
+          "filename": "optdigits.tes",
+          "sha256": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8",
+          "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.tes"
+        },
+        "train": {
+          "bytes": 563639,
+          "filename": "optdigits.tra",
+          "sha256": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd",
+          "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.tra"
+        }
+      },
+      "split": "official UCI optdigits.tra/optdigits.tes partition; no reshuffling",
+      "training_rows_used": 800,
+      "training_subset_policy": "800-row seeded random subset without replacement from official training file; target-independent"
+    },
+    "wine": {
+      "dataset_docs": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html",
+      "dataset_id": "wine",
+      "dataset_shape": [
+        178,
+        13
+      ],
+      "dataset_source": "scikit-learn bundled copy of UCI Wine Data Set",
+      "dataset_source_url": "https://archive.ics.uci.edu/dataset/109/wine",
+      "feature_sha256": "9fcc8a69a98c4962bbd3e5e970348d75b88cb192fa62341e6cc7cb7800ffafba",
+      "preprocessing": "StandardScaler fit on train partition only",
+      "source_file_receipts": {},
+      "split": "70/30 stratified train/test split; labels are not passed to learners",
+      "training_rows_used": 124,
+      "training_subset_policy": "all rows in seeded stratified training partition"
+    }
+  },
+  "execution_resources": {
+    "device": "CPU",
+    "gpu_used": false,
+    "logical_cpu_count": 20
+  },
+  "experiment_id": "clarans_realdata_v1",
+  "interpretation_notes": [
+    "CLARANS searches randomized one-medoid/one-nonmedoid neighbors and returns the best of two local minima.",
+    "Three split seeds vary data splits and seed the two randomized local searches per fit.",
+    "LM5/LM10/MOM5/MOM10/NAIVE variants change only train-fitted feature geometry; they do not replace the PAM objective.",
+    "Known dataset class counts are predeclared protocol settings. Test labels are evaluator-only and never passed to the clustering adapter.",
+    "This is a custom CLARANS implementation following Ng and Han (1994), not an original software reproduction."
+  ],
+  "limitations": [
+    "Only Wine and Optdigits are included, with three split seeds and no hyperparameter search or confirmatory inference.",
+    "Neighbor costs are recomputed against all training rows; these datasets do not establish large-scale throughput.",
+    "The feature augmentation is generic, not a canonical CLARANS adaptation, and changes Euclidean geometry by design.",
+    "No objective-aware L-moment core replacement is mathematically claimed; medoids and original dissimilarity minimization remain intact."
+  ],
+  "methods": [
+    {
+      "algorithm_id": "CL-13",
+      "method": "CLARANS",
+      "reference": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2"
+    }
+  ],
+  "numpy": "2.4.6",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+  "records": [
+    {
+      "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+      "algorithm_id": "WINE:CL-13",
+      "configuration_sha256": "02ab6fe5bedb829f3876203b4b8165fd167abce1cf7d10c2cd5e419f96d92543",
+      "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+      "dataset_id": "wine",
+      "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+      "experiment_id": "clarans_realdata_v1",
+      "family": "classical_medoid_clustering",
+      "method": "CLARANS",
+      "observations": [
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean CLARANS medoid objective"
+          },
+          "configuration_sha256": "02ab6fe5bedb829f3876203b4b8165fd167abce1cf7d10c2cd5e419f96d92543",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged CLARANS reference implementation",
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 345.65964963845545,
+            "neighbors_examined": 1025
+          },
+          "output_sha256": "4603757b835cfbcc01233bc261a35a73d45ebc18492039b5e779696fb09abc4f",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "040e487402205889cb11aefe2ddd1c774291088fb2e82f0fe690b305cf83bef6",
+          "seed": 0,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
+          },
+          "configuration_sha256": "02ab6fe5bedb829f3876203b4b8165fd167abce1cf7d10c2cd5e419f96d92543",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 380.61614493925384,
+            "neighbors_examined": 1102
+          },
+          "output_sha256": "783e909b706532bc6d452f570d64030e07a6710ac80091fc9575f8f6e2f3fb5b",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "c1c5612c24bcb64c6adeb26a04413c7989e5c2cb7c705187e789c8ac6d814ddb",
+          "seed": 0,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
+          },
+          "configuration_sha256": "02ab6fe5bedb829f3876203b4b8165fd167abce1cf7d10c2cd5e419f96d92543",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8823893964534896,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 408.72596782846057,
+            "neighbors_examined": 926
+          },
+          "output_sha256": "9355a3dd146cf7b2cb1eb8c265e4f8c03445cb8059a48912a0b3657cf1adaeab",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "1c35467895f7095bb48add0d608a6bea524a00808b78038b693a3601c6c788c6",
+          "seed": 0,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "02ab6fe5bedb829f3876203b4b8165fd167abce1cf7d10c2cd5e419f96d92543",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8823893964534896,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 381.9421591084725,
+            "neighbors_examined": 1168
+          },
+          "output_sha256": "e7a3f862e3d0ebabe4f05428f94c7f5ca407191cbd6c414923fa1d339fde0e4c",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "320062f741c038c97e44f66f94edcb92c1fa4b0bbb98dffcf20e62f165dcd657",
+          "seed": 0,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "02ab6fe5bedb829f3876203b4b8165fd167abce1cf7d10c2cd5e419f96d92543",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 423.53030996566787,
+            "neighbors_examined": 1166
+          },
+          "output_sha256": "5780b251744fc92028a491691e88a58ac22a2aade82bf1dda447ff1d420dad1e",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "ef4f4d651c6d662f0a883d9953d30e03832f9b591aa4dda13af11d46ca5155c4",
+          "seed": 0,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "02ab6fe5bedb829f3876203b4b8165fd167abce1cf7d10c2cd5e419f96d92543",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 381.4844465776708,
+            "neighbors_examined": 1025
+          },
+          "output_sha256": "88bc77eb6f37d588fee9ce97aa4e143d266435cb00a5c0d19df654678d1e3355",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "d55661328740f33668688f69984c21ecc6935466dd20f3afbd38dd44552968a6",
+          "seed": 0,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 0,
+      "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d"
+    },
+    {
+      "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+      "algorithm_id": "WINE:CL-13",
+      "configuration_sha256": "8c94acfc30eb3c6f102130b706900fb6fd6c09889d39c17850d42d5471e5bfb7",
+      "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+      "dataset_id": "wine",
+      "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+      "experiment_id": "clarans_realdata_v1",
+      "family": "classical_medoid_clustering",
+      "method": "CLARANS",
+      "observations": [
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean CLARANS medoid objective"
+          },
+          "configuration_sha256": "8c94acfc30eb3c6f102130b706900fb6fd6c09889d39c17850d42d5471e5bfb7",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged CLARANS reference implementation",
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7289691677382697,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 342.66536983531205,
+            "neighbors_examined": 1586
+          },
+          "output_sha256": "5b89c4bb4c55b947c0123cdaf550142bec042df86b402fb2196cfac2e68798ba",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "deca6c74152828fb13549ab877f62849912a5980f64fcaf1a902c544d3c6eda6",
+          "seed": 1,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
+          },
+          "configuration_sha256": "8c94acfc30eb3c6f102130b706900fb6fd6c09889d39c17850d42d5471e5bfb7",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6831785756984019,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 376.602433345467,
+            "neighbors_examined": 1252
+          },
+          "output_sha256": "5b525bad81a8e0a395fba91d1307d438b52dcfd8ecf5539a7f87c8b24e70f171",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "61444f70f3fcde1d832b4e9448aecdaf79d35c271d981c55c6878c7fb95d0dea",
+          "seed": 1,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
+          },
+          "configuration_sha256": "8c94acfc30eb3c6f102130b706900fb6fd6c09889d39c17850d42d5471e5bfb7",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6831785756984019,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 399.72060216876713,
+            "neighbors_examined": 1252
+          },
+          "output_sha256": "2e412b2029e0f357f98c60ff93f0c4e1c7e7be32a795d0398b4d8bcb0520ffb8",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "26df4dfa1839bbfd159301b8aefd63961c5078e678085f3a03fce3076a189ed4",
+          "seed": 1,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "8c94acfc30eb3c6f102130b706900fb6fd6c09889d39c17850d42d5471e5bfb7",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6831785756984019,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 382.399504587276,
+            "neighbors_examined": 1252
+          },
+          "output_sha256": "09a380399d9c611fe3458cdce996b1948f51d65fcfc09aaa0d86ba3f04f118b2",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "ea9845400e80a7db7fc2bcf9b9bab0003239d3c3cde4350e845589f5dddae5fc",
+          "seed": 1,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "8c94acfc30eb3c6f102130b706900fb6fd6c09889d39c17850d42d5471e5bfb7",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7315842783658716,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 426.400766649917,
+            "neighbors_examined": 1096
+          },
+          "output_sha256": "1e08e426fdba6e7ee43e6723f404753cb066576207e133ed58089b036a5dddbf",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "1044bf097a15fb7acb325fa55ea1bd4608a3740a5cf65a987e9562c539375aa2",
+          "seed": 1,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "8c94acfc30eb3c6f102130b706900fb6fd6c09889d39c17850d42d5471e5bfb7",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6887346502936466,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 376.21105210421933,
+            "neighbors_examined": 1252
+          },
+          "output_sha256": "b2a39d695f95cc077b86303f3c20278b91eb539e62557b8c9036005015bb3964",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "20c958bba8fed8788ba5bbb6e074c6f032327ca05fa97118f57ccd33d68ffc10",
+          "seed": 1,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 1,
+      "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d"
+    },
+    {
+      "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+      "algorithm_id": "WINE:CL-13",
+      "configuration_sha256": "1ef35de7e9436f1546c8b01e9ca0195c792aef23bf59417326530c30bf988f31",
+      "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+      "dataset_id": "wine",
+      "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+      "experiment_id": "clarans_realdata_v1",
+      "family": "classical_medoid_clustering",
+      "method": "CLARANS",
+      "observations": [
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean CLARANS medoid objective"
+          },
+          "configuration_sha256": "1ef35de7e9436f1546c8b01e9ca0195c792aef23bf59417326530c30bf988f31",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged CLARANS reference implementation",
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6887346502936466,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 343.9961943014169,
+            "neighbors_examined": 1449
+          },
+          "output_sha256": "6e041d40579cfed5b76537e6424d534dc38a5a319ed11e624203f5b5ca8ea168",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "793d5a353f1afe3581182f74158a9e7065128bfc8a948b6e5ae0f76e40069e6e",
+          "seed": 2,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
+          },
+          "configuration_sha256": "1ef35de7e9436f1546c8b01e9ca0195c792aef23bf59417326530c30bf988f31",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7289691677382697,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 369.2355121602572,
+            "neighbors_examined": 909
+          },
+          "output_sha256": "92d58a9bc2102aa26eda281ec3559c1a46f4a85249e82e821d9cd946620d9a7f",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "f9e3c8a879c4112365171cb6948a7e9883278c2a442f20a451e966d6ff79b46e",
+          "seed": 2,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
+          },
+          "configuration_sha256": "1ef35de7e9436f1546c8b01e9ca0195c792aef23bf59417326530c30bf988f31",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7289691677382697,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 380.6004245374955,
+            "neighbors_examined": 909
+          },
+          "output_sha256": "a6278f92a2892c064ef5e49562c1532cc410634fc56b0b760f13764cc5ea863f",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "2859ff9d76e40b5519b997ca55ab7cb051cd6bf3d7888c02620a35cb32ed793b",
+          "seed": 2,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "1ef35de7e9436f1546c8b01e9ca0195c792aef23bf59417326530c30bf988f31",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7782250029888813,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 376.80715767765207,
+            "neighbors_examined": 1507
+          },
+          "output_sha256": "e3b004512bbef13bfa2f8e7a5cd2100f5553c83e71d482abdc9036ce97ee04b3",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "60551f3f323640641829f12c2d129978ea8035c99a4f2458fd072637c56c22cb",
+          "seed": 2,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "1ef35de7e9436f1546c8b01e9ca0195c792aef23bf59417326530c30bf988f31",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7315842783658716,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 404.4676607754064,
+            "neighbors_examined": 1507
+          },
+          "output_sha256": "b3f45490e3b307ccf62fc81858501112bf7c1fa8bca3ff9c070032029a111009",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "bc3c391c24493a73d3f09ea45c50c8dc1adf26a045f1cd1d62e44be27a224208",
+          "seed": 2,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "WINE:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "1ef35de7e9436f1546c8b01e9ca0195c792aef23bf59417326530c30bf988f31",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7224139983335317,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 371.99454281951716,
+            "neighbors_examined": 1382
+          },
+          "output_sha256": "4510d881fcea34c7095192d2aa1af3a2dfc67b66597968862d6f298c2fe91430",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "934615965bb2ea407b0e46b7b9291bba2f5335abc6cb0453c47f1e9be1078075",
+          "seed": 2,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 2,
+      "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d"
+    },
+    {
+      "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+      "algorithm_id": "DIGITS:CL-13",
+      "configuration_sha256": "1703d9a0fabd50bfa6c2a794fcc6a09cd0e6bbc23283683cb4a0a904233fa0b2",
+      "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+      "dataset_id": "digits",
+      "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+      "experiment_id": "clarans_realdata_v1",
+      "family": "classical_medoid_clustering",
+      "method": "CLARANS",
+      "observations": [
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean CLARANS medoid objective"
+          },
+          "configuration_sha256": "1703d9a0fabd50bfa6c2a794fcc6a09cd0e6bbc23283683cb4a0a904233fa0b2",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged CLARANS reference implementation",
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5630342778115913,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5045.502345335561,
+            "neighbors_examined": 1688
+          },
+          "output_sha256": "1ab9aef9ecb3d3af05a4df801f8e7468e4adc9910178e5541262b393f11a41f1",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "d0a47f2e006f6c7af0fa5d5542dcd37d229e8fb5c6bc4973c3e1efb447c61152",
+          "seed": 0,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
+          },
+          "configuration_sha256": "1703d9a0fabd50bfa6c2a794fcc6a09cd0e6bbc23283683cb4a0a904233fa0b2",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5630342778115913,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5056.036897397712,
+            "neighbors_examined": 1688
+          },
+          "output_sha256": "d79bcf6049ae8e76baceb5fc2811aafe96253deb953fbf93faac57bc584eb875",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "e157a402b3223c2ae0db3ace877752f1487f87288dfb0583efef720e03b438cb",
+          "seed": 0,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
+          },
+          "configuration_sha256": "1703d9a0fabd50bfa6c2a794fcc6a09cd0e6bbc23283683cb4a0a904233fa0b2",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5630342778115913,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5068.877815788853,
+            "neighbors_examined": 1688
+          },
+          "output_sha256": "4f30f1bfefa4ae5bd7245544ca652bb7778eecb1783d0d7f50157f21176e07e0",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "bbbe6e82660c8b11536fcd5e4996598e244ebe488cc2e2f4e4d7474b2a9308f1",
+          "seed": 0,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "1703d9a0fabd50bfa6c2a794fcc6a09cd0e6bbc23283683cb4a0a904233fa0b2",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5620395411164392,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5087.464711674154,
+            "neighbors_examined": 1688
+          },
+          "output_sha256": "cd9a8ef8be712ff34fb4eac72b0866a37dae0abd0e083cae544c098d112dffdf",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "4d7c3858e2b93517ca734e8827c266fc2591cd25524579c4a246afc8d4732c73",
+          "seed": 0,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "1703d9a0fabd50bfa6c2a794fcc6a09cd0e6bbc23283683cb4a0a904233fa0b2",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.546586251695154,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5287.838247428395,
+            "neighbors_examined": 2722
+          },
+          "output_sha256": "9a44885e96bb080d5f92a871007930b34e892f2a65989fdf4aeb78c6895e594a",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "80268eeef8e6d8bb52a1789b1a645cb09fdff7c210b2f15040422aaffe9e6705",
+          "seed": 0,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "1703d9a0fabd50bfa6c2a794fcc6a09cd0e6bbc23283683cb4a0a904233fa0b2",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5630342778115913,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5056.205191636642,
+            "neighbors_examined": 1688
+          },
+          "output_sha256": "fb22a4cbf4c1d8b30856a2375c819013e667cdbca6577847d521331bfbcb2125",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "644e83d838065f7e79ccfaf90c42e366d7545abc6829502c04dca92efc81f1cf",
+          "seed": 0,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 0,
+      "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d"
+    },
+    {
+      "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+      "algorithm_id": "DIGITS:CL-13",
+      "configuration_sha256": "cc64bdc0cf83961523567e0672f99e90722e77dde50be770ab6ef1df782a3004",
+      "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+      "dataset_id": "digits",
+      "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+      "experiment_id": "clarans_realdata_v1",
+      "family": "classical_medoid_clustering",
+      "method": "CLARANS",
+      "observations": [
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean CLARANS medoid objective"
+          },
+          "configuration_sha256": "cc64bdc0cf83961523567e0672f99e90722e77dde50be770ab6ef1df782a3004",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged CLARANS reference implementation",
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4366887158621771,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5122.262268655823,
+            "neighbors_examined": 1450
+          },
+          "output_sha256": "6ad20ed98f6d1596e5d0bc0660ec489b46414b61cebac32b9c39d2e5c490d49b",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "e7756d333c8d353e3ad89ae6686c21750cca9d0a72cca173296d720893c96f55",
+          "seed": 1,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
+          },
+          "configuration_sha256": "cc64bdc0cf83961523567e0672f99e90722e77dde50be770ab6ef1df782a3004",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.49891162094928476,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5143.508230728966,
+            "neighbors_examined": 1185
+          },
+          "output_sha256": "f914e7d6f63e19071d20d8ce17d0d7a94c08cba86880ae3ac53c76ee73020b6c",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "00a0099262f51f443ec273a8ab4d4c67784ab8a27110811afe6c9521d72f807b",
+          "seed": 1,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
+          },
+          "configuration_sha256": "cc64bdc0cf83961523567e0672f99e90722e77dde50be770ab6ef1df782a3004",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.49891162094928476,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5157.339213354187,
+            "neighbors_examined": 1185
+          },
+          "output_sha256": "894f3b1fad267b37a55fca514ed4048c3b23cb2f882bfdeb0d34254d38481aab",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "ea6bf6e4c7088f6d11d839d22d8436a529e9d32022978fb0c54c6384020edec4",
+          "seed": 1,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "cc64bdc0cf83961523567e0672f99e90722e77dde50be770ab6ef1df782a3004",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5493757780600333,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5140.914421530606,
+            "neighbors_examined": 1528
+          },
+          "output_sha256": "e64c580368653d33eb068bc4810689466b5bb325b322d1ee4b0eaf7ce9164e51",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "186ebc89c3f3c62b9762cf8a06b6c1594e805719ceb85f76278752f01d9b9302",
+          "seed": 1,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "cc64bdc0cf83961523567e0672f99e90722e77dde50be770ab6ef1df782a3004",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5823828804767129,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5299.124809649377,
+            "neighbors_examined": 2731
+          },
+          "output_sha256": "810bfba8413ed14bbf50a68d2549596a04a99b96d5f0bac2e7a298777befb627",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "e40813336bcc9833004b30bc177f7b326fcd1575fa1fb08c7acaf7527e81af7b",
+          "seed": 1,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "cc64bdc0cf83961523567e0672f99e90722e77dde50be770ab6ef1df782a3004",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.49891162094928476,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5143.849825838121,
+            "neighbors_examined": 1185
+          },
+          "output_sha256": "46b12fa561d78fda9bca5d2b7f7a2afe71583bca86dd7d3582dbe3d1cbb4c6e0",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "373f985b93f15835471ba809efe381aed5a06b91e505a3a7fc5dd4c9bb39139a",
+          "seed": 1,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 1,
+      "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d"
+    },
+    {
+      "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+      "algorithm_id": "DIGITS:CL-13",
+      "configuration_sha256": "252fd7f910bf906b80cfee0f73544ee36b47e9f708eb4e29853205c7dee923f9",
+      "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+      "dataset_id": "digits",
+      "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+      "experiment_id": "clarans_realdata_v1",
+      "family": "classical_medoid_clustering",
+      "method": "CLARANS",
+      "observations": [
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean CLARANS medoid objective"
+          },
+          "configuration_sha256": "252fd7f910bf906b80cfee0f73544ee36b47e9f708eb4e29853205c7dee923f9",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged CLARANS reference implementation",
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.46399480522575093,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5100.873429252017,
+            "neighbors_examined": 1904
+          },
+          "output_sha256": "0dccd2b96994d63f9b8d732ec0b9dc1f552c79c56a829318000c69554b8184e4",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "0a4fa299d695e939b3044ab261173e6a36c3ac8717f31e3d2b6a023fe4ad9345",
+          "seed": 2,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
+          },
+          "configuration_sha256": "252fd7f910bf906b80cfee0f73544ee36b47e9f708eb4e29853205c7dee923f9",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.46399480522575093,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5113.206541393551,
+            "neighbors_examined": 1904
+          },
+          "output_sha256": "11d8f57765594645d9d2e6821a0f7f04ed30087c958a98c8eb1bb427c5a93e72",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "4a382540c6c7dff8a3569b019b2741f2106c872c213bffb8837f1e89f4b6324f",
+          "seed": 2,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARANS objective unchanged"
+          },
+          "configuration_sha256": "252fd7f910bf906b80cfee0f73544ee36b47e9f708eb4e29853205c7dee923f9",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.46399480522575093,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5126.456688449394,
+            "neighbors_examined": 1904
+          },
+          "output_sha256": "b6d4aa1ea610d76d0a3aa203d61a2d421ae4b934859e9075e91883daed512a63",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "d83df6d4ebaf4fcc6a52360838e96746cb1481dedaab92b7d069a7104ec1b98b",
+          "seed": 2,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "252fd7f910bf906b80cfee0f73544ee36b47e9f708eb4e29853205c7dee923f9",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.520869181269755,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5135.688768390861,
+            "neighbors_examined": 2686
+          },
+          "output_sha256": "82cfb57f6edda71ea3dc39eac2c38128746805968141d98c1294cf452765669d",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "648f0b0d738ca57fea2a817bb21fa38397ce0f16736b8cf8ac14e025b1026a39",
+          "seed": 2,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "252fd7f910bf906b80cfee0f73544ee36b47e9f708eb4e29853205c7dee923f9",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5184214746272905,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5235.0204805504645,
+            "neighbors_examined": 3630
+          },
+          "output_sha256": "bee760f4a73c2525b47ca57987497680f0654dca3db898db6f7e62f466117674",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "d68144934db2e13c11915699567f28e896796e9985a3fa52338a6ef518bc7097",
+          "seed": 2,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "3cb1d4c2bd7355fbdaf497a20b6ec025955eebc8326dd093e59cff3c43bd1d2c",
+          "algorithm_id": "DIGITS:CL-13",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "252fd7f910bf906b80cfee0f73544ee36b47e9f708eb4e29853205c7dee923f9",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clarans_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARANS",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.46399480522575093,
+            "local_minima": 2,
+            "max_neighbors": 250,
+            "medoid_objective": 5113.374767826916,
+            "neighbors_examined": 1904
+          },
+          "output_sha256": "b70b8d8adebb08d1d0abc218a1c65493c34daf2d8d02b535d2b04d0fdadaa5d4",
+          "reference_implementation": "custom CLARANS randomized one-medoid/one-nonmedoid neighbor search; Ng and Han (1994), section 3.2",
+          "run_id": "1f9a3abed0c5a6509d0047f8570bb211d4e15d77820cfb9ad92eb2a9bc894efb",
+          "seed": 2,
+          "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 2,
+      "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d"
+    }
+  ],
+  "schema": 1,
+  "scikit_learn": "1.9.1",
+  "scipy": "1.17.1",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_revision": "bb2dc7b3362a65dd099c82898b3e011430a5478d",
+  "status": "two_dataset_three_seed_exploratory_pilot_not_confirmatory",
+  "variants": [
+    "ORIGINAL",
+    "LM5",
+    "LM10",
+    "MOM5",
+    "MOM10",
+    "NAIVE"
+  ]
+}

@@ -25,6 +25,7 @@ METHODS = [
     ("CL-10", "classical_ml", "clustering", "AffinityPropagation", "sklearn.cluster.AffinityPropagation", "augment", "Preserve preference and damping selection, fitted without evaluation labels.", "numeric feature vectors", None),
     ("CL-11", "classical_ml", "clustering", "K-medoids PAM", "custom PAM BUILD + exhaustive SWAP; Kaufman and Rousseeuw (1990), ch. 2", "augment", "Retain the medoid objective and dissimilarity; evaluate train-fitted L-moment feature geometry as an explicit augmentation.", "numeric feature vectors with n small enough for a full pairwise distance matrix", None),
     ("CL-12", "classical_ml", "clustering", "CLARA", "custom sampled PAM candidate generation with full-training-set scoring; Kaufman and Rousseeuw (1990), ch. 3", "augment", "Preserve sampled medoid search and full-data candidate scoring; fit any moment feature geometry on training data only.", "numeric feature vectors; sampled PAM candidate sets", None),
+    ("CL-13", "classical_ml", "clustering", "CLARANS", "custom randomized medoid-neighbor search; Ng and Han (1994), section 3.2", "augment", "Preserve randomized one-medoid/one-nonmedoid search and sum-of-dissimilarities objective; fit feature geometry on training data only.", "numeric feature vectors with medoid partition objective", None),
     ("DR-01", "representation", "dimensionality_reduction", "PCA", "sklearn.decomposition.PCA", "wrapper", "L-moments may rank or select a PCA representation; the covariance-eigenvector reference remains unchanged.", "numeric feature vectors", "PCA"),
     ("DR-02", "representation", "dimensionality_reduction", "FastICA", "sklearn.decomposition.FastICA", "wrapper", "L-moments may select components or score held-out projections; do not replace the ICA objective silently.", "numeric feature vectors", "FastICA"),
     ("DR-03", "representation", "dimensionality_reduction", "KernelPCA", "sklearn.decomposition.KernelPCA", "wrapper", "Use L-moments only for declared component selection or downstream features; preserve the kernel eigensystem.", "numeric feature vectors and fixed kernel", None),
@@ -114,6 +115,7 @@ NORMAL_ONLY_ANOMALY_IDS = {
 }
 PAM_REAL_DATA_ALGORITHM_ID = "CL-11"
 CLARA_REAL_DATA_ALGORITHM_ID = "CL-12"
+CLARANS_REAL_DATA_ALGORITHM_ID = "CL-13"
 
 
 def build_catalog() -> dict:
@@ -214,6 +216,29 @@ def build_catalog() -> dict:
             assert observation["mechanism_active"] is (observation["variant"] != "ORIGINAL")
             assert observation["metrics"]["converged"] is True
             assert observation["metrics"]["coverage"] == 1.0
+    clarans_manifest_path = ROOT / "docs/evidence/clarans-real-v1/manifest.json"
+    clarans_manifest = json.loads(clarans_manifest_path.read_text())
+    clarans_payload = json.loads((ROOT / clarans_manifest["result_path"]).read_text())
+    assert hashlib.sha256((ROOT / clarans_manifest["result_path"]).read_bytes()).hexdigest() == clarans_manifest["result_sha256"]
+    assert clarans_payload["source_revision"] == clarans_manifest["source_revision"]
+    for key in ("summary", "report"):
+        artifact = ROOT / clarans_manifest[f"{key}_path"]
+        assert hashlib.sha256(artifact.read_bytes()).hexdigest() == clarans_manifest[f"{key}_sha256"]
+    assert {item["method"] for item in clarans_payload["methods"]} == {"CLARANS"}
+    assert clarans_manifest["variant_observation_count"] == 36
+    assert len(clarans_payload["records"]) == 6
+    clarans_run_ids = set()
+    for record in clarans_payload["records"]:
+        observations = record["observations"]
+        assert {item["variant"] for item in observations} == expected_pam_variants
+        for observation in observations:
+            assert observation["status"] == "executed"
+            assert observation["run_id"] not in clarans_run_ids
+            clarans_run_ids.add(observation["run_id"])
+            assert observation["mechanism_active"] is (observation["variant"] != "ORIGINAL")
+            assert observation["metrics"]["converged"] is True
+            assert observation["metrics"]["coverage"] == 1.0
+            assert observation["metrics"]["local_minima"] == 2
     pam_v2_manifest = json.loads(
         (ROOT / "docs/evidence/kmedoids-pam-real-v2/manifest.json").read_text())
     assert pam_v2_manifest["audit_status"] == "superseded_for_exact_upstream_tie_order_conformance"
@@ -561,6 +586,38 @@ def build_catalog() -> dict:
         "feature augmentation changes Euclidean geometry by design",
         "exploratory results only; no confirmatory inference",
     ]))
+    clarans_manifest_sha = hashlib.sha256(clarans_manifest_path.read_bytes()).hexdigest()
+    clarans_row = next(item for item in rows if item["algorithm_id"] == CLARANS_REAL_DATA_ALGORITHM_ID)
+    clarans_row["adapter_status"] = "real_data_clarans_pilot_v1"
+    clarans_row["reference_status"] = "custom_CLARANS_randomized_medoid_search_executed"
+    clarans_row["reference_fidelity"] = (
+        "Ng-Han randomized one-medoid/one-nonmedoid neighborhood search with two local minima; "
+        "custom implementation, not original software reproduction"
+    )
+    clarans_row["evidence_status"] = "two_dataset_three_seed_exploratory_pilot"
+    clarans_row["variants"]["ORIGINAL"]["status"] = "pilot_executed"
+    clarans_row["clarans_real_v1"] = {
+        "experiment_id": clarans_manifest["experiment_id"],
+        "status": clarans_manifest["status"],
+        "dataset_ids": sorted(clarans_payload["datasets"]),
+        "seed_count": clarans_manifest["seed_count"],
+        "variant_observation_count": clarans_manifest["variant_observation_count"],
+        "manifest_sha256": clarans_manifest_sha,
+        "adapter_source_sha256": clarans_manifest["adapter_source_sha256"],
+        "num_local": 2,
+        "max_neighbors": 250,
+        "metrics": ["heldout_ari", "coverage", "medoid_objective", "neighbors_examined", "local_minima"],
+        "variant_applicability": {
+            item["variant"]: item["applicability"] for item in clarans_payload["records"][0]["observations"]
+        },
+    }
+    clarans_row["limitations"] = list(dict.fromkeys(clarans_row["limitations"] + [
+        "only Wine and Optdigits with three split seeds",
+        "two local minima and 250-neighbor cap; no parameter tuning",
+        "custom CLARANS implementation, not direct upstream package execution",
+        "feature augmentation changes Euclidean geometry by design",
+        "exploratory results only; no confirmatory inference",
+    ]))
     ids = [r["algorithm_id"] for r in rows]
     assert len(rows) >= 45 and len(ids) == len(set(ids))
     assert all(r["variants"]["LM5"]["class"] in CLASSES for r in rows)
@@ -594,6 +651,8 @@ def build_catalog() -> dict:
         "kmedoids_pam_result_sha256": pam_manifest["result_sha256"],
         "clara_source_revision": clara_manifest["source_revision"],
         "clara_result_sha256": clara_manifest["result_sha256"],
+        "clarans_source_revision": clarans_manifest["source_revision"],
+        "clarans_result_sha256": clarans_manifest["result_sha256"],
         "applicability_classes": sorted(CLASSES),
         "control_policy": {
             "MOM5_MOM10": "ordinary power-moment analogues; train-fitted, separately reported controls",
@@ -624,6 +683,8 @@ def build_catalog() -> dict:
             "kmedoids_pam_variant_observations": pam_manifest["variant_observation_count"],
             "clara_adapters": 1,
             "clara_variant_observations": clara_manifest["variant_observation_count"],
+            "clarans_adapters": 1,
+            "clarans_variant_observations": clarans_manifest["variant_observation_count"],
             "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
             "shared_protocol_manifest_sha256": hashlib.sha256(protocol_manifest_path.read_bytes()).hexdigest(),
             "real_data_protocol_manifest_sha256": real_manifest_sha,
@@ -635,6 +696,7 @@ def build_catalog() -> dict:
             "normal_only_anomaly_manifest_sha256": anomaly_manifest_sha,
             "kmedoids_pam_manifest_sha256": pam_manifest_sha,
             "clara_manifest_sha256": clara_manifest_sha,
+            "clarans_manifest_sha256": clarans_manifest_sha,
             "not_claimed": ["broad reference reproduction", "general external-domain validation", "publication-level results"],
         },
         "algorithms": rows,
