@@ -114,3 +114,18 @@ def test_high_order_trimmed_lmoments_match_unbiased_subset_definition(order):
         _subset_trimmed_lmoment_reference(x, r, 1) for r in range(1, order + 1)
     ])
     np.testing.assert_allclose(actual, expected, rtol=3e-9, atol=3e-10)
+
+
+@pytest.mark.parametrize("order", [5, 10])
+@pytest.mark.parametrize("trim", [0, 1])
+def test_high_order_lmoments_are_numerically_translation_invariant(order, trim):
+    rng = np.random.default_rng(20261130 + order + trim)
+    x = rng.normal(size=(257, 2))
+    shifted = x + np.array([1e9, -1e9])
+    estimator = lmoments if trim == 0 else lambda values, order: trimmed_lmoments(
+        values, trim=trim, order=order
+    )
+    base = estimator(x, order=order)
+    moved = estimator(shifted, order=order)
+    np.testing.assert_allclose(moved[0], base[0] + [1e9, -1e9], atol=2e-7)
+    np.testing.assert_allclose(moved[1:], base[1:], rtol=2e-5, atol=2e-6)

@@ -59,6 +59,19 @@ A separately documented `lmoment-cifar10` runner supplies baseline and L-moment 
 
 `cluster_accuracy` and `cluster_scores` now treat prediction `-1` as abstention rather than a cluster, report coverage and covered-only accuracy separately, and penalize abstention in full-stream accuracy. Older synthetic clustering scores computed under the previous policy should be regenerated before comparison.
 
+## High-order estimator stability correction — 2026-11-29
+
+An order-10 translation stress check exposed cancellation in the alternating
+PWM combination: adding a common location of `1e9` changed L10 by about 13 on
+a fixed 1,000-sample normal draw. The ordinary and symmetrically trimmed
+estimators now subtract each feature's minimum before combining PWMs and add
+that origin back only to L1. This preserves the estimator definition while
+improving numerical stability. Regression tests cover L5/L10, ordinary and
+one-trim estimators, large positive/negative offsets, and the unbiased
+subset-definition tests remain in place. On the same stress draw, the maximum
+higher-order translation error fell to `7.4e-10`; this is a numerical software
+check, not evidence of improved downstream model performance.
+
 ## Cross-domain research status update — 2026-11-29
 
 The separate cross-domain census now names 66 candidate methods across 10

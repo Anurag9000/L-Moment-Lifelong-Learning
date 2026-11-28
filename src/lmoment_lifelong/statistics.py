@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from math import comb
+
 import numpy as np
 from scipy.special import gammaln
 
@@ -41,6 +42,11 @@ def lmoments(x: np.ndarray, order: int = 4) -> np.ndarray:
     n, d = a.shape
     if order < 1 or order > 10 or n < order:
         raise ValueError("Require 1 <= order <= 10 and n >= order")
+    # Higher L-moments are translation invariant. Centering before the
+    # alternating PWM combination prevents a large common location from
+    # magnifying cancellation error (especially for L9/L10).
+    origin = a[0].copy()
+    a = a - origin
     # b_j = sum_i binom(i-1,j)/binom(n-1,j) * x_(i) / n
     b = np.zeros((order, d), dtype=float)
     idx = np.arange(n)
@@ -53,6 +59,7 @@ def lmoments(x: np.ndarray, order: int = 4) -> np.ndarray:
         for j in range(r):
             coef = (-1) ** (r - 1 - j) * comb(r - 1, j) * comb(r - 1 + j, j)
             out[r - 1] += coef * b[j]
+    out[0] += origin
     return out
 
 
@@ -71,6 +78,8 @@ def trimmed_lmoments(x: np.ndarray, trim: int = 1, order: int = 4) -> np.ndarray
     n, d = a.shape
     if order < 1 or order > 10 or n < order + 2 * trim:
         raise ValueError("Insufficient observations for trimmed order")
+    origin = a[0].copy()
+    a = a - origin
     result = np.zeros((order, d), dtype=float)
     ranks = np.arange(1, n + 1)
     for r in range(1, order + 1):
@@ -83,6 +92,7 @@ def trimmed_lmoments(x: np.ndarray, trim: int = 1, order: int = 4) -> np.ndarray
             weights = np.exp(logw)
             est = (weights[:, None] * a).sum(axis=0)
             result[r - 1] += (-1) ** q * comb(r - 1, q) * est / r
+    result[0] += origin
     return result
 
 
