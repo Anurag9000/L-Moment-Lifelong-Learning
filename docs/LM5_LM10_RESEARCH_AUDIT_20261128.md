@@ -1,0 +1,102 @@
+# LM5/LM10 Research Audit and Execution Contract (2026-11-28)
+
+## Frozen evidence boundary
+
+The restored `results/` tree is immutable historical evidence at snapshot
+commit `20c4747641821bc904cebdc9775b3c6023e54df4`. Its 27,736 tracked blobs
+are inventoried with blob IDs and SHA-256 hashes in
+[`docs/evidence/results-20c4747/artifact_manifest.jsonl`](evidence/results-20c4747/artifact_manifest.jsonl).
+The manifest generator and exact scope are described in the adjacent snapshot
+metadata and limitations record. New audit outputs must use a new versioned
+directory and must never rewrite those historical files.
+
+## Reporting requirements
+
+Every discovery evaluation must report coverage, full mapped accuracy (all
+examples in the denominator, including abstentions), covered-only accuracy,
+ARI and NMI over the emitted assignments, and the prediction/mapping protocol.
+Streaming discovery additionally reports prequential metrics from IDs emitted
+before observing the current item. The evaluator mapping may use only labels
+revealed on earlier timesteps; final alias tables and future labels cannot
+rewrite prior predictions. Batch and static methods mark prequential metrics
+`not_applicable` with a reason. Reports also carry `mechanism_active`, a
+machine-readable reason when false, `configuration_comparable`, and a list of
+scientifically relevant configuration differences.
+
+The repaired online metric is implemented in `metrics.prequential_cluster_scores`.
+The current focused tests establish prior-label-only mapping and abstention
+accounting. Historical O-E02/O-E05 and O-E14 saved prequential numbers were
+computed after full-stream alias canonicalization and therefore are
+retrospective; retain them as archived values, but do not cite them as genuine
+online mapped accuracy. O-E02/O-E05 have sufficient cached feature inputs to
+replay emissions in an audit run. O-E14's excluded learned checkpoint prevents
+an exact replay from the committed artifacts. A-E02/A-E05 contain train-stream
+emissions; they are not held-out test-stream prequential evidence.
+
+The best-vs-best STL-10 report is an independently tuned systems comparison,
+not a mechanism-isolation comparison. Its per-track configurations differ on
+O-E01, O-E03, O-E04, O-E05, O-E07, O-E09, O-E12, O-E13, O-E14, A-E01, A-E05,
+A-E09 and A-E10. Report those as configuration-incomparable for causal claims.
+O-E12 has no growth activation (`change_alarm=false`, `growth_accepted=false`,
+`parameters_added=0`), so it cannot establish an L-moment-triggered growth
+benefit. O-E01's saved 10 positive/90 negative pairs yield AUC 1.0 for both
+methods; the larger ratio does not improve ranking discrimination on that set.
+These flags contextualize historical results; no historical score is changed.
+
+## Exact LM5/LM10 engine
+
+`statistics.lmoments(x, order=5|10)` computes unbiased sample L-moments from
+probability-weighted moments with finite-sample combinatorial weights. The
+definition-level tests compare the result to the expected order-r L-statistic
+over every r-subset on small samples. This establishes estimator correctness
+for those test cases; it does not establish numerical stability for every
+large-scale or adversarial input distribution. Higher-order ratios remain
+sample-hungry and must carry support/reliability diagnostics. A method is not
+automatically an LM10 method merely because it can consume ten statistics:
+each adapter must state which moments influence its fitted model or decision.
+
+## Applicability and algorithm-family coverage
+
+Classify each adapter per method as `core`, `augment`, `wrapper`, `control`, or
+`not_applicable`, with a short rationale. `core` means moments define the
+method's main representation/objective; `augment` means they add features or
+regularization while the reference method remains intact; `wrapper` means
+they gate, route, or select an otherwise faithful method; `control` covers
+ordinary moments, quantiles, random features, and naive moment replacement.
+Use `not_applicable` where order statistics have no defensible role (for
+example, PCA eigenvectors are determined by second-order covariance unless a
+separately declared robust/weighted variant is being evaluated).
+
+The first cross-family matrix should include: K-means and Gaussian mixtures
+(clustering), PCA and FastICA (representation), Isolation Forest and LOF
+(anomaly detection), Page-Hinkley and ADWIN (change detection), KDE and
+Gaussian KDE (density estimation), plus a small MLP and autoencoder (deep
+learning). For each family, preserve the upstream/reference implementation
+and expose adapters with fixed data splits, seeds, preprocessing, budgets,
+and metric protocols. Run ORIGINAL, LM5, LM10, ordinary-MOM5/MOM10 and a
+declared naive control only where the intervention is meaningful. Record
+inapplicable cells rather than forcing a moment-based modification. This
+catalog is a staged scope; it is not yet an implemented or executed benchmark.
+
+## Scalable artifact policy
+
+Keep source, adapter configs, small aggregate tables, provenance manifests,
+checksums, and concise logs in Git. Place large arrays, embeddings, model
+checkpoints, and per-example traces in a versioned external artifact store or
+Git LFS, selected before launching a campaign. Each artifact record must bind
+the immutable run ID, source commit, config hash, data/split fingerprint,
+seed, software/hardware metadata, URI, byte size, and SHA-256. Verify downloaded
+content against the hash before analysis. Never force-push or rewrite the
+existing Git history to remove old tracked results; migrate future large
+outputs additively, and keep a lightweight pointer/manifest commit in Git.
+If a result is missing its checkpoint or data dependency, mark exact
+reproducibility unavailable rather than implying the checksum restores it.
+
+## Evidence labels
+
+Implementation, unit tests, static audit, smoke execution, full experiment,
+and empirical validation are separate statuses. The order-10 path and focused
+unit tests are implemented and tested. No broad benchmark has yet run, and
+the family catalog above is a proposed execution matrix rather than evidence
+of cross-domain results. Do not report historical STL-10 outcomes as evidence
+for general LM5/LM10 performance.

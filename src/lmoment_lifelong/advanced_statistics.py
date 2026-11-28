@@ -12,7 +12,7 @@ from .statistics import _matrix, lmoments
 
 def _pwm_weights(n: int, order: int) -> np.ndarray:
     """Map rank-sorted observations to unbiased L-moments [order, n]."""
-    if not 1 <= order <= min(8, n):
+    if not 1 <= order <= min(10, n):
         raise ValueError("Bad order or insufficient sample size")
     idx = np.arange(n, dtype=float)
     b = np.zeros((order, n), dtype=float)
@@ -57,8 +57,8 @@ def torch_lmoments(x, order: int = 4, ratios: bool = False):
         import torch
     except ImportError as exc:
         raise ImportError("Install optional torch dependency") from exc
-    if x.ndim != 2 or not 1 <= order <= min(8, x.shape[0]):
-        raise ValueError("Expected [n,d] and 1 <= order <= min(8,n)")
+    if x.ndim != 2 or not 1 <= order <= min(10, x.shape[0]):
+        raise ValueError("Expected [n,d] and 1 <= order <= min(10,n)")
     weights = torch.as_tensor(_pwm_weights(x.shape[0],order),dtype=x.dtype,device=x.device)
     values=torch.sort(x,dim=0).values
     out=weights @ values

@@ -429,12 +429,17 @@ def streaming_discovery(x, y, variant, seed, blocked=False, threshold=.6, holdou
         projections=min(projections, x.shape[1]), seed=seed,
         compatibility_threshold=calibration.threshold)
     prequential = memory.stream(np.asarray(x)[order])
-    canonical_prequential = np.asarray([
-        memory.canonical_identity(p) if p >= 0 else -1 for p in prequential], dtype=np.int64)
+    # Preserve IDs exactly as emitted before each observation was incorporated.
+    # Canonicalizing these IDs against the final alias table would rewrite past
+    # predictions using future stream state and invalidate prequential metrics.
+    from .metrics import prequential_cluster_scores
+    prequential_metrics = prequential_cluster_scores(y[order], prequential)
     result = {"stream_type": "label-hidden_class-blocked" if blocked else "label-hidden_iid",
-              "prequential": _cluster_metrics(y[order], canonical_prequential),
+              "prequential": prequential_metrics,
               "prequential_labels": np.asarray(y[order], dtype=int).tolist(),
-              "prequential_predictions": canonical_prequential.tolist(),
+              "prequential_predictions": prequential.tolist(),
+              "prequential_prediction_semantics": (
+                  "raw ID emitted before observe; no final-state alias rewriting"),
               "initial_prediction_abstention": bool(prequential[0] == -1),
               "calibration": {"threshold": calibration.threshold,
                               "method": calibration.method,
@@ -1104,6 +1109,10 @@ def study_integrated(tx, ty, vx, vy, variant, seed, cfg, validation):
         ids = np.concatenate([rng.permutation(np.flatnonzero(np.isin(ty, stage_classes)))])
         stream_x = tx[ids]
         prequential = memory.stream(stream_x)
+        from .metrics import prequential_cluster_scores
+        prequential_metrics = prequential_cluster_scores(ty[ids], prequential)
+        # Batch training after the session may use the final identity aliases,
+        # but those aliases must not replace the IDs emitted online for scoring.
         canonical = np.asarray([memory.canonical_identity(p) if p >= 0 else -1
                                for p in prequential], dtype=np.int64)
         slots = np.full(canonical.shape, -1, dtype=np.int64)
@@ -1155,7 +1164,11 @@ def study_integrated(tx, ty, vx, vy, variant, seed, cfg, validation):
             "deferred_examples": int((~usable).sum()),
             "identity_to_classifier_slot": {str(k): int(v)
                                              for k, v in identity_to_slot.items()},
-            "prequential_predictions": canonical.tolist(),
+            "prequential_predictions": prequential.astype(int).tolist(),
+            "prequential": prequential_metrics,
+            "prequential_prediction_semantics": (
+                "raw ID emitted before observe; no final-state alias rewriting"),
+            "batch_training_pseudolabel_ids": canonical.tolist(),
             "labels_for_evaluation_only": ty[ids].astype(int).tolist(),
             "validation_fixed_mapping": mapping,
             "validation_labels": val_y[val_mask].astype(int).tolist(),

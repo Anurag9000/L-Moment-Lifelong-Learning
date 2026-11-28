@@ -39,8 +39,8 @@ def lmoments(x: np.ndarray, order: int = 4) -> np.ndarray:
     """
     a = np.sort(_matrix(x), axis=0)
     n, d = a.shape
-    if order < 1 or order > 8 or n < order:
-        raise ValueError("Require 1 <= order <= 8 and n >= order")
+    if order < 1 or order > 10 or n < order:
+        raise ValueError("Require 1 <= order <= 10 and n >= order")
     # b_j = sum_i binom(i-1,j)/binom(n-1,j) * x_(i) / n
     b = np.zeros((order, d), dtype=float)
     idx = np.arange(n)
@@ -69,7 +69,7 @@ def trimmed_lmoments(x: np.ndarray, trim: int = 1, order: int = 4) -> np.ndarray
         return lmoments(x, order)
     a = np.sort(_matrix(x), axis=0)
     n, d = a.shape
-    if order < 1 or order > 8 or n < order + 2 * trim:
+    if order < 1 or order > 10 or n < order + 2 * trim:
         raise ValueError("Insufficient observations for trimmed order")
     result = np.zeros((order, d), dtype=float)
     ranks = np.arange(1, n + 1)

@@ -234,6 +234,8 @@ def _variant(track, kind, tx, ty, valx, valy, testx, testy, cfg, shifted=None):
             projections=min(cfg.statistical_projections, tx.shape[1]),
             compatibility_threshold=calibration.threshold)
         prequential = memory.stream(tx[order])
+        from .metrics import prequential_cluster_scores
+        prequential_metrics = prequential_cluster_scores(ty[order], prequential)
         val_prediction = np.asarray([-1 if (v := memory.predict(z)) is None else v for z in valx])
         test_prediction = np.asarray([-1 if (v := memory.predict(z)) is None else v for z in testx])
         alignment = _eval_mapping(valy, val_prediction)
@@ -247,6 +249,9 @@ def _variant(track, kind, tx, ty, valx, valy, testx, testy, cfg, shifted=None):
                             "warning": "per-comparison calibration; lifetime stream error is not controlled"},
             "initial_prediction_abstention": bool(prequential[0] == -1),
             "prequential_coverage": float(np.mean(prequential >= 0)),
+            "prequential": prequential_metrics,
+            "prequential_prediction_semantics": (
+                "raw ID emitted before observe; no final-state alias rewriting"),
             "validation": _cluster_metrics(valy, val_prediction),
             "test": _cluster_metrics(testy, test_prediction, alignment),
             "prequential_labels": np.asarray(ty[order], dtype=int).tolist(),
