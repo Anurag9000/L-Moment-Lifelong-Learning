@@ -258,6 +258,42 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
                     f"{_fmt(values['stable_false_alarms']['mean'])} |"
                 )
         lines.extend([""])
+    nab_metrics = {
+        "event_recall", "mean_delay_from_window_start_minutes",
+        "false_alarms_per_1000_evaluation_blocks", "calibration_false_alarm_rate",
+    }
+    if nab_metrics <= metric_names:
+        lines.extend([
+            "### Labeled event-window detection",
+            "",
+            "An event is detected when an alarm timestamp falls inside its evaluator-only NAB window. Delay is measured from the official window start; false alarms are counted outside every event window. Calibration alarms are reported separately and use only the normal pre-event prefix.",
+            "",
+            "| Dataset | Method | Variant | Event recall | Mean delay (min) | False alarms / 1000 blocks | Calibration false-alarm rate | Calibration parameter |",
+            "|---|---|---|---:|---:|---:|---:|---:|",
+        ])
+        metric_lookup = {(row["dataset"], row["method"], row["variant"], row["metric"]): row
+                         for row in rows}
+        for dataset in payload["datasets"]:
+            for method in payload["methods"]:
+                for variant in sorted(EXPECTED_VARIANTS):
+                    keys = ["event_recall", "mean_delay_from_window_start_minutes",
+                            "false_alarms_per_1000_evaluation_blocks",
+                            "calibration_false_alarm_rate", "calibration_selected_parameter"]
+                    values = []
+                    for metric in keys:
+                        row = metric_lookup.get((dataset, method["method"], variant, metric))
+                        if row is None:
+                            values.append(None)
+                        else:
+                            values.append(row["mean"])
+                    if all(value is None for value in values):
+                        continue
+                    lines.append(
+                        f"| {dataset} | {method['method']} | {variant} | "
+                        + " | ".join(_fmt(value) for value in values)
+                        + " |"
+                    )
+        lines.append("")
     for dataset in payload["datasets"]:
         lines.extend([f"### {dataset}", "",
                       "| Method | Variant | Metric | n | Mean ± sample SD | Min | Max |",
