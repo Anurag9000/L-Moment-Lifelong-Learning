@@ -155,3 +155,15 @@ separate 141 research-family ledger remains incomplete. See the
 [`gmm-real-v1`](evidence/gmm-real-v1/REPORT.md),
 [`river-change-v1`](evidence/river-change-v1/REPORT.md), and updated
 [`catalog`](CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md).
+
+## Progress after River pilot
+
+The v3 real-data protocol added MiniBatchKMeans and Birch on Wine and Optdigits:
+nine methods, two datasets, three seeds, and six variants (324 observations).
+The unchanged scikit-learn references predict held-out rows; known dataset
+class counts set K, and held-out labels are used only for ARI. Results are
+dataset-dependent. MiniBatchKMeans LM10 is competitive on Optdigits and lower
+on Wine; Birch ORIGINAL leads its variants on both datasets. This is a small,
+untuned exploratory run; FastICA non-convergence and MLP iteration-limit
+warnings recur in nine observations each. The catalog now has 46 planned rows.
+See [`cross-family-real-v3`](evidence/cross-family-real-v3/REPORT.md).

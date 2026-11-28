@@ -26,6 +26,8 @@
   "gmm_real_data_result_sha256": "b996db44b4001571ca3c2bf1f412a7b6ed9f69903488a62da5132c487f6e858e",
   "river_change_source_revision": "f3e0c66d180d10c5ace9e64d32ca65f3b96f3a0d",
   "river_change_result_sha256": "09f8ec4bf63d7f7cbde9dece9bb0eb657bf6232db4bd191886714d98c76f36cb",
+  "real_data_v3_source_revision": "481d4625540a960cd74bf03fed61130acd5660b7",
+  "real_data_v3_result_sha256": "079d94a75fc5276834dda5699f50122a5d76d04a3fe2207d857a86ae728748b4",
   "applicability_classes": [
     "augment",
     "control",
@@ -40,7 +42,7 @@
   },
   "implementation_summary": {
     "pilot_adapters": 9,
-    "planned_adapters": 48,
+    "planned_adapters": 46,
     "shared_protocol_adapters": 8,
     "shared_protocol_variant_observations": 144,
     "real_data_protocol_adapters": 7,
@@ -50,11 +52,14 @@
     "gmm_real_data_variant_observations": 36,
     "river_change_detection_adapters": 2,
     "river_change_detection_variant_observations": 36,
+    "real_data_v3_adapters": 2,
+    "real_data_v3_variant_observations": 324,
     "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
     "shared_protocol_manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8",
     "real_data_protocol_manifest_sha256": "b81f55f9b2a240875675847b93a6baa916dd62fcb90751c34051c81aec44677a",
     "gmm_real_data_manifest_sha256": "bdee3feaed62f28bd99ed87b69d7a2554300d9f5da96569a40e700af31f240ed",
     "river_change_manifest_sha256": "eca1bb21335b8eaf7e4e2b74c29ff20b25d17bfdb8186191d4f1f4907d5e35ef",
+    "real_data_v3_manifest_sha256": "266f167050052c397c354212aae2145dac48ac651cce13907ae7f4bbbbf99e23",
     "not_claimed": [
       "broad reference reproduction",
       "general external-domain validation",
@@ -167,15 +172,15 @@
       "task_family": "clustering",
       "algorithm": "MiniBatchKMeans",
       "original_reference": "sklearn.cluster.MiniBatchKMeans",
-      "reference_status": "catalogued_not_yet_implemented_or_pinned",
-      "reference_fidelity": "contract only; implementation and version pin required",
-      "adapter_status": "planned",
+      "reference_status": "named_sklearn_reference_executed_on_two_real_datasets",
+      "reference_fidelity": "scikit-learn reference with fixed estimator settings and held-out predict",
+      "adapter_status": "real_data_pilot_v3",
       "pilot_experiment": null,
       "pilot_method": null,
       "variants": {
         "ORIGINAL": {
           "class": "reference",
-          "status": "planned"
+          "status": "pilot_executed"
         },
         "LM5": {
           "class": "augment",
@@ -200,12 +205,55 @@
           "rationale": "declared naive statistic replacement/feature power control"
         }
       },
-      "evidence_status": "not_run",
+      "evidence_status": "two_dataset_three_seed_exploratory_pilot",
       "limitations": [
         "adapter absent",
         "dependency and version not pinned",
-        "no empirical result"
-      ]
+        "no empirical result",
+        "only Wine and Optdigits with three seeds per dataset",
+        "known class count used as the clustering count; held-out labels used only for ARI",
+        "no hyperparameter search or confirmatory inference",
+        "feature augmentation changes Euclidean geometry by design"
+      ],
+      "real_data_v3": {
+        "experiment_id": "cross_family_real_data_protocol_v3",
+        "status": "exploratory_two_dataset_pilot_executed",
+        "method": "MiniBatchKMeans",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "266f167050052c397c354212aae2145dac48ac651cce13907ae7f4bbbbf99e23",
+        "adapter_source_sha256": "b8665f0fb2bc2ce266d9fc0a450731a29f7fb48b61f9f4759c1df4d6375c8b10",
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "LM5": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "LM10": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          }
+        }
+      }
     },
     {
       "algorithm_id": "CL-03",
@@ -482,15 +530,15 @@
       "task_family": "clustering",
       "algorithm": "Birch",
       "original_reference": "sklearn.cluster.Birch",
-      "reference_status": "catalogued_not_yet_implemented_or_pinned",
-      "reference_fidelity": "contract only; implementation and version pin required",
-      "adapter_status": "planned",
+      "reference_status": "named_sklearn_reference_executed_on_two_real_datasets",
+      "reference_fidelity": "scikit-learn reference with fixed estimator settings and held-out predict",
+      "adapter_status": "real_data_pilot_v3",
       "pilot_experiment": null,
       "pilot_method": null,
       "variants": {
         "ORIGINAL": {
           "class": "reference",
-          "status": "planned"
+          "status": "pilot_executed"
         },
         "LM5": {
           "class": "augment",
@@ -515,12 +563,55 @@
           "rationale": "declared naive statistic replacement/feature power control"
         }
       },
-      "evidence_status": "not_run",
+      "evidence_status": "two_dataset_three_seed_exploratory_pilot",
       "limitations": [
         "adapter absent",
         "dependency and version not pinned",
-        "no empirical result"
-      ]
+        "no empirical result",
+        "only Wine and Optdigits with three seeds per dataset",
+        "known class count used as the clustering count; held-out labels used only for ARI",
+        "no hyperparameter search or confirmatory inference",
+        "feature augmentation changes Euclidean geometry by design"
+      ],
+      "real_data_v3": {
+        "experiment_id": "cross_family_real_data_protocol_v3",
+        "status": "exploratory_two_dataset_pilot_executed",
+        "method": "Birch",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "266f167050052c397c354212aae2145dac48ac651cce13907ae7f4bbbbf99e23",
+        "adapter_source_sha256": "b8665f0fb2bc2ce266d9fc0a450731a29f7fb48b61f9f4759c1df4d6375c8b10",
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "LM5": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "LM10": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          }
+        }
+      }
     },
     {
       "algorithm_id": "CL-09",

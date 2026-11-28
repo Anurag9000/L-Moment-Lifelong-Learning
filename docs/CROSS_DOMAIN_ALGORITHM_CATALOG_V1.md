@@ -37,7 +37,16 @@ type, three seeds, fixed detector parameters that were not calibrated to equal
 false-alarm rates, and no real time-series or downstream adaptation evidence.
 See [`docs/evidence/river-change-v1/REPORT.md`](evidence/river-change-v1/REPORT.md).
 
-The remaining 48 rows are candidate adapter contracts. Their reference API
+The real-data v3 pilot adds MiniBatchKMeans and Birch on Wine and Optdigits,
+with three seeds and six variants (324 total observations across all nine
+methods). Clustering uses the predeclared class count and scores held-out ARI;
+labels remain evaluator-only. Outcomes vary by dataset: LM10 MiniBatchKMeans
+ARI is competitive on Optdigits but much lower on Wine, and Birch ORIGINAL
+leads its variants in both datasets in this small pilot. No tuning or
+confirmatory inference was performed. See
+[`docs/evidence/cross-family-real-v3/REPORT.md`](evidence/cross-family-real-v3/REPORT.md).
+
+The remaining 46 rows are candidate adapter contracts. Their reference API
 identifies the intended original baseline; it does not assert that the
 dependency is installed, pinned, or validated in this repository. Before an
 adapter is implemented, pin the dependency and method version, record the
@@ -107,7 +116,7 @@ metrics and explicit mechanism activation/reasons, and emits a reasoned
 `not_applicable` row without invoking that variant. Adapter-specific code must
 still implement the reference method faithfully, define its data-access
 boundary, and compute task-specific metrics. The interface tests are not
-evidence that all 61 methods have adapters; 50 remain planned.
+evidence that all 61 methods have adapters; 46 remain planned.
 
 The first adapter using this shared contract has also executed: KMeans with
 ORIGINAL, LM5, LM10, MOM5, MOM10, and NAIVE on three synthetic seeds. Its run

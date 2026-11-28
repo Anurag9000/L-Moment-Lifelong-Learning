@@ -72,7 +72,7 @@ methods; the shared-protocol pilot covers eight methods, including one newly
 catalogued MLPRegressor autoencoder. The real-data pilots cover seven methods
 plus a separate GaussianMixture run. Page-Hinkley and ADWIN now have a
 controlled synthetic stream pilot, with mixed/negative outcomes and no
-real-time-series validation. Forty-eight other catalog rows remain planned
+real-time-series validation. Forty-six other catalog rows remain planned
 and do not imply implementation. Read the
 [legacy pilot report](docs/evidence/cross-family-lm-v1/REPORT.md) and the
 [shared-protocol report](docs/evidence/cross-family-lm-v4/REPORT.md).
