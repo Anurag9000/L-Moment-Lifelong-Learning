@@ -27,6 +27,23 @@ def test_lmoments_uniform_population():
     np.testing.assert_allclose(l[:,0],[.5,1/6,0,0],atol=1e-3)
 
 
+def test_uniform_population_lmoments_through_order_ten():
+    # Dense deterministic quantile grid approximates Q(u)=u; its population
+    # L-moments are lambda_1=1/2, lambda_2=1/6, and lambda_r=0 for r>=3.
+    x = np.linspace(0.0, 1.0, 50_001)
+    actual = lmoments(x, order=10)[:, 0]
+    expected = np.array([0.5, 1 / 6, *([0.0] * 8)])
+    np.testing.assert_allclose(actual, expected, atol=1e-5)
+
+
+def test_exponential_population_lmoments_through_order_ten():
+    # For Exp(scale=1), lambda_1=1 and lambda_r=1/(r*(r-1)), r>=2.
+    x = np.random.default_rng(123).exponential(size=100_000)
+    actual = lmoments(x, order=10)[:, 0]
+    expected = np.array([1.0, *[1 / (r * (r - 1)) for r in range(2, 11)]])
+    np.testing.assert_allclose(actual, expected, atol=3e-3)
+
+
 def test_affine_equivariance():
     rng=np.random.default_rng(0);x=rng.normal(size=(100,3))
     l=lmoments(x)

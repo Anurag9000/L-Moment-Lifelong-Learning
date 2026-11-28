@@ -80,6 +80,14 @@ maximum higher-order discrepancies were about `2.1e-9`. Torch gradient and
 diagonal-equality checks still pass. These are numerical checks, not empirical
 algorithm results.
 
+The ordinary order-10 engine also now has full-sequence analytic checks:
+Uniform(0,1) uses `lambda_1=1/2`, `lambda_2=1/6`, and zero higher moments;
+Exp(1) uses `lambda_1=1` and `lambda_r=1/(r(r-1))` for `r>=2`. The uniform
+check uses a dense deterministic quantile grid, and the exponential check is a
+single 100,000-sample seeded draw with an absolute `0.003` Monte Carlo
+tolerance. Both complement the exact unbiased-subset reference tests for L5
+and L10; they are statistical correctness checks rather than model results.
+
 ## Cross-domain research status update — 2026-11-29
 
 The separate cross-domain census now names 66 candidate methods across 10
