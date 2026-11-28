@@ -6,7 +6,7 @@ Regenerate it with `python experiments/build_algorithm_catalog_v1.py`.
 
 ## Scope and status
 
-This first-pass index now names **62 candidate methods across 10 domains**. It is a
+This first-pass index now names **63 candidate methods across 10 domains**. It is a
 bounded working catalog, not a claim that every machine-learning algorithm has
 been enumerated. It is separate from `experiments/research_families.json`, whose
 141 rows are research scenarios rather than reference algorithms.
@@ -98,6 +98,14 @@ independent definition-level reference test checks the implementation. See
 and the [v2 conformance audit](evidence/kmedoids-pam-real-v2/REPORT.md).
 The earlier v1 execution remains excluded because it ran from an uncommitted
 worktree; its exact source snapshot is retained in the [v1 attempt audit](evidence/kmedoids-pam-real-v1/ATTEMPT_AUDIT.md).
+
+CLARA (CL-12) is now represented as its own sampled-medoid method, not as a
+PAM alias. Each of five deterministic samples is fitted with the repository's
+PAM implementation; the resulting medoid sets are compared by total nearest-
+medoid Euclidean cost across all training rows. A two-dataset, three-split
+pilot records all six variants (36 cells). This is a custom implementation
+and exploratory evidence; it is not a reproduction of an upstream package.
+See [`docs/evidence/clara-real-v1/REPORT.md`](evidence/clara-real-v1/REPORT.md).
 
 The remaining 44 rows are candidate adapter contracts. Their reference API
 identifies the intended original baseline; it does not assert that the

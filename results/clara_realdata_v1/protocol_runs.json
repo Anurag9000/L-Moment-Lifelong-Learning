@@ -1,0 +1,1275 @@
+{
+  "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+  "datasets": {
+    "digits": {
+      "dataset_docs": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+      "dataset_id": "digits",
+      "dataset_shape": [
+        5620,
+        64
+      ],
+      "dataset_source": "UCI Optical Recognition of Handwritten Digits official train/test files",
+      "dataset_source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+      "feature_sha256": "725543de09dda657832e8fd07724fde285cf014ac984e4a53d1aee062741fa6a",
+      "preprocessing": "StandardScaler fit on train partition only",
+      "source_file_receipts": {
+        "test": {
+          "bytes": 264712,
+          "filename": "optdigits.tes",
+          "sha256": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8",
+          "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.tes"
+        },
+        "train": {
+          "bytes": 563639,
+          "filename": "optdigits.tra",
+          "sha256": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd",
+          "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.tra"
+        }
+      },
+      "split": "official UCI optdigits.tra/optdigits.tes partition; no reshuffling",
+      "training_rows_used": 800,
+      "training_subset_policy": "800-row seeded random subset without replacement from official training file; target-independent"
+    },
+    "wine": {
+      "dataset_docs": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html",
+      "dataset_id": "wine",
+      "dataset_shape": [
+        178,
+        13
+      ],
+      "dataset_source": "scikit-learn bundled copy of UCI Wine Data Set",
+      "dataset_source_url": "https://archive.ics.uci.edu/dataset/109/wine",
+      "feature_sha256": "9fcc8a69a98c4962bbd3e5e970348d75b88cb192fa62341e6cc7cb7800ffafba",
+      "preprocessing": "StandardScaler fit on train partition only",
+      "source_file_receipts": {},
+      "split": "70/30 stratified train/test split; labels are not passed to learners",
+      "training_rows_used": 124,
+      "training_subset_policy": "all rows in seeded stratified training partition"
+    }
+  },
+  "execution_resources": {
+    "device": "CPU",
+    "gpu_used": false,
+    "logical_cpu_count": 20
+  },
+  "experiment_id": "clara_realdata_v1",
+  "interpretation_notes": [
+    "CLARA fits PAM on five deterministic subsets, then selects the candidate with lowest Euclidean nearest-medoid cost over all training rows.",
+    "Three split seeds vary data splits; each CLARA fit also has five deterministic samples seeded from that split.",
+    "LM5/LM10/MOM5/MOM10/NAIVE variants change only train-fitted feature geometry; they do not replace the PAM objective.",
+    "Known dataset class counts are predeclared protocol settings. Test labels are evaluator-only and never passed to the clustering adapter.",
+    "This is a custom CLARA implementation using the repository PAM reference; it is not an original software reproduction."
+  ],
+  "limitations": [
+    "Only Wine and Optdigits are included, with three split seeds and no hyperparameter search or confirmatory inference.",
+    "Each sampled PAM fit stores a pairwise matrix sized by the declared sample; these small datasets do not establish large-scale throughput.",
+    "The feature augmentation is generic, not a canonical CLARA adaptation, and changes Euclidean geometry by design.",
+    "No objective-aware L-moment core replacement is mathematically claimed; medoids and original dissimilarity minimization remain intact."
+  ],
+  "methods": [
+    {
+      "algorithm_id": "CL-12",
+      "method": "CLARA",
+      "reference": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3"
+    }
+  ],
+  "numpy": "2.4.6",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+  "records": [
+    {
+      "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+      "algorithm_id": "WINE:CL-12",
+      "configuration_sha256": "2565384854bdf2482e9a8eec7dfc09bed56a1c0afe7d4be87c071fba57d68b6c",
+      "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+      "dataset_id": "wine",
+      "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+      "experiment_id": "clara_realdata_v1",
+      "family": "classical_medoid_clustering",
+      "method": "CLARA",
+      "observations": [
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean CLARA medoid objective"
+          },
+          "configuration_sha256": "2565384854bdf2482e9a8eec7dfc09bed56a1c0afe7d4be87c071fba57d68b6c",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged CLARA reference implementation",
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "medoid_objective": 345.65964963845545,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "de95b04c4da437a432b3f5050d93593eeea5e6993a2cb2ad737785c3f9247a29",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "8a0a0aaaefafe2f84b53f345f4adb3d9693287b777eea9716dc08a917100cc13",
+          "seed": 0,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARA objective unchanged"
+          },
+          "configuration_sha256": "2565384854bdf2482e9a8eec7dfc09bed56a1c0afe7d4be87c071fba57d68b6c",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "medoid_objective": 380.61614493925384,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "7742e717e17e5bd5375019ceaca0a81dec7c89fb1151428feb48ea97b2ce54d5",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "b243966e1cb6d70edf011b5fc2685c1273d25481ff6c30d7f66fbe0ea9325b92",
+          "seed": 0,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARA objective unchanged"
+          },
+          "configuration_sha256": "2565384854bdf2482e9a8eec7dfc09bed56a1c0afe7d4be87c071fba57d68b6c",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "medoid_objective": 408.8508316788501,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "3c89a7af89fa8409b1077f19235200844ada6c830cbc2652f2d86b22234f627c",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "1a96dc053451a81afc1b429b1b27ea96a9be0397f2b5884e3eea8f9f6271542d",
+          "seed": 0,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "2565384854bdf2482e9a8eec7dfc09bed56a1c0afe7d4be87c071fba57d68b6c",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "medoid_objective": 381.9504174617518,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "e4e733cb660740f2915032917663cb2bf664883a1edded1b975376962e288596",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "c73b380fdcc843b8a1604751cb4c6dacad018864a5a424aa0c4ba4248feca163",
+          "seed": 0,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "2565384854bdf2482e9a8eec7dfc09bed56a1c0afe7d4be87c071fba57d68b6c",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "medoid_objective": 423.53030996566787,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "75d8c648b1c1b402589b0c49e7879160532092a1aefc221b7c97c0c4ac060f39",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "938452d85f2a2701fbdf5ca61785adbb9e34bf3e4fc6cf38b75cbe9d24258551",
+          "seed": 0,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "2565384854bdf2482e9a8eec7dfc09bed56a1c0afe7d4be87c071fba57d68b6c",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "medoid_objective": 381.4844465776708,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "3c1f0694cac46e6fbc5101a0fb012b1e32a3192db3c12f46000437121d53ef48",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "17e8415d4aa44fa713d88d8239cd42fcb6a8d44e1d3dabdf1c9e531508a109b9",
+          "seed": 0,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 0,
+      "source_revision": "309b22356c407532cea60285384f4d73ae2922f6"
+    },
+    {
+      "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+      "algorithm_id": "WINE:CL-12",
+      "configuration_sha256": "da3ce6d893b57b2f58fff664f90d5f6402473d7a9da04b45fa4d9c19fb80fbf2",
+      "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+      "dataset_id": "wine",
+      "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+      "experiment_id": "clara_realdata_v1",
+      "family": "classical_medoid_clustering",
+      "method": "CLARA",
+      "observations": [
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean CLARA medoid objective"
+          },
+          "configuration_sha256": "da3ce6d893b57b2f58fff664f90d5f6402473d7a9da04b45fa4d9c19fb80fbf2",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged CLARA reference implementation",
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7289691677382697,
+            "medoid_objective": 346.12221601711565,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "539836cae9580ae3c65f4767ad3d9302514b666b8f5e30959f0126b75403d496",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "a1daa33e8a3f1e7a10683d530afbdef3378cd7d01c67670d0fc9289a907ad4dd",
+          "seed": 1,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARA objective unchanged"
+          },
+          "configuration_sha256": "da3ce6d893b57b2f58fff664f90d5f6402473d7a9da04b45fa4d9c19fb80fbf2",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7298134783390976,
+            "medoid_objective": 378.17382193275597,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "838060a76e780a6d72f561e2f67fb5732888abb3ab8996fad0e08f5fb6f49168",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "2504377d2d52b2f6a078861ab54104b8f1dc0037bb3cc9c8b89befbf619074b7",
+          "seed": 1,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARA objective unchanged"
+          },
+          "configuration_sha256": "da3ce6d893b57b2f58fff664f90d5f6402473d7a9da04b45fa4d9c19fb80fbf2",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7298134783390976,
+            "medoid_objective": 401.2568107466199,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "db11a5d1ed8673628221b6f1908a6da122907f2c52afc246249bdec7dd78590b",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "ed4e34ec82d8fcc05fc52b40427a34ab3fa080e72d5f583210106af7c0921abf",
+          "seed": 1,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "da3ce6d893b57b2f58fff664f90d5f6402473d7a9da04b45fa4d9c19fb80fbf2",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7298134783390976,
+            "medoid_objective": 383.34582799162894,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "be7d1afb5f7fb1215c4c249dd0c8bb9d6526aa83132b3f0cf1519fd29aa1a23a",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "385394e43bec5dd099c4064b118ef6f77dac90b9ca62f16bf524f9df66ec6051",
+          "seed": 1,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "da3ce6d893b57b2f58fff664f90d5f6402473d7a9da04b45fa4d9c19fb80fbf2",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.777493452749845,
+            "medoid_objective": 428.2164283876501,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "855b265fddd4332c4ab322f5d0329307d52dfa5a5eae5f9d5e7520a0734016e9",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "3ae4e95d729caed5e5c82053a8ae55cd97cfdfc05b5de95c6fcac2a34f72fc0f",
+          "seed": 1,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "da3ce6d893b57b2f58fff664f90d5f6402473d7a9da04b45fa4d9c19fb80fbf2",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7243653608576097,
+            "medoid_objective": 377.48779823092354,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "938d49810e4d4458211e78b1f2f150254e785688c0d5028f5d009992f579f853",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "61d2dbef7d33ad96bd382a0fa9a0bc4f4dd9f9c9d3de71c8a68b29b09d9ea0ec",
+          "seed": 1,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 1,
+      "source_revision": "309b22356c407532cea60285384f4d73ae2922f6"
+    },
+    {
+      "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+      "algorithm_id": "WINE:CL-12",
+      "configuration_sha256": "bbd53cbab6e3ff6eb3878ae80e9e96eba0d477ad9e7f7cab6d50750eb84296e3",
+      "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+      "dataset_id": "wine",
+      "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+      "experiment_id": "clara_realdata_v1",
+      "family": "classical_medoid_clustering",
+      "method": "CLARA",
+      "observations": [
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean CLARA medoid objective"
+          },
+          "configuration_sha256": "bbd53cbab6e3ff6eb3878ae80e9e96eba0d477ad9e7f7cab6d50750eb84296e3",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged CLARA reference implementation",
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8823893964534896,
+            "medoid_objective": 353.031515156818,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "bb71b6edb586c4775f61577a7e78fd8f92af1675c3f2f9382c00bf551232aaee",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "32bd566ef82e82d5c6f23be932d20258d3106f61c345bf49065351e4da0b5399",
+          "seed": 2,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARA objective unchanged"
+          },
+          "configuration_sha256": "bbd53cbab6e3ff6eb3878ae80e9e96eba0d477ad9e7f7cab6d50750eb84296e3",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8823893964534896,
+            "medoid_objective": 377.25301749144785,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "ffdf9f164c4b1478790b39f833f0c6949e429f992e82a7f956d2cf64998520e1",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "49a97b20c9bd31a5210f48f4ab290a01b3ed7817109504fcaeae088fbcfc5b8b",
+          "seed": 2,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARA objective unchanged"
+          },
+          "configuration_sha256": "bbd53cbab6e3ff6eb3878ae80e9e96eba0d477ad9e7f7cab6d50750eb84296e3",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7289691677382697,
+            "medoid_objective": 397.7658310036678,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "68a54534cb13ae3c73c025b323079b7c8d6e26320fe66ca8ca56273020983fd8",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "2154bcd0f551c1b8ff88038061d75082a76b224e8e9f083cd4f7965c072fec03",
+          "seed": 2,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "bbd53cbab6e3ff6eb3878ae80e9e96eba0d477ad9e7f7cab6d50750eb84296e3",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8823893964534896,
+            "medoid_objective": 385.18025056873597,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "ec36cf4e8bc437514003b48572f183f89e3459f08f44c45f95ca25d6b6116567",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "8fbcc4ffede5c0d70e658350cfde4b6dc7be7654d06abbd0011e961c4f16a28d",
+          "seed": 2,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "bbd53cbab6e3ff6eb3878ae80e9e96eba0d477ad9e7f7cab6d50750eb84296e3",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7782250029888813,
+            "medoid_objective": 413.51552197912355,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "ce70265204998ebfc07306fd40e7f302bd48bec697723aeaa5e9e30a353b4026",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "d4836a7a4ae09eba5e6544e18d8e7023f0dd585ad3e5e8000a19e4fb487ae3a3",
+          "seed": 2,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "WINE:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "bbd53cbab6e3ff6eb3878ae80e9e96eba0d477ad9e7f7cab6d50750eb84296e3",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8823893964534896,
+            "medoid_objective": 379.6918175793124,
+            "sample_count": 5,
+            "sample_size": 46
+          },
+          "output_sha256": "c50e801bd235d063dc684fec47fe42aca4cf908d7331a550cc36cf7d4fab1f49",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "34e90fb57f8113121c0747ead09e90bdb8b76e0f6a18c6485d8fd3e148edae46",
+          "seed": 2,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 2,
+      "source_revision": "309b22356c407532cea60285384f4d73ae2922f6"
+    },
+    {
+      "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+      "algorithm_id": "DIGITS:CL-12",
+      "configuration_sha256": "e9453fd48e925b615386c3984337c0b6042c98f92f4c6b35676d9f328d77672b",
+      "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+      "dataset_id": "digits",
+      "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+      "experiment_id": "clara_realdata_v1",
+      "family": "classical_medoid_clustering",
+      "method": "CLARA",
+      "observations": [
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean CLARA medoid objective"
+          },
+          "configuration_sha256": "e9453fd48e925b615386c3984337c0b6042c98f92f4c6b35676d9f328d77672b",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged CLARA reference implementation",
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.43493513995324934,
+            "medoid_objective": 5314.084153362071,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "f4fa285225900098cdea113f625c4747801babdd1ea75cb04781e251e2d56e0d",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "eedf60002a7a5112cbeb6f91bd95fddf4a560236623476e706153daa25fe45e1",
+          "seed": 0,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARA objective unchanged"
+          },
+          "configuration_sha256": "e9453fd48e925b615386c3984337c0b6042c98f92f4c6b35676d9f328d77672b",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4355130092958914,
+            "medoid_objective": 5324.6392376834565,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "a06dfda26d4fa36407fe5eee86d7ecde22078bde0710e7f2d2b0587c5130ff46",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "989ef53b8a731e9dea1ab5c24569750d1f0de8914a64d2066c4a142381d11aba",
+          "seed": 0,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARA objective unchanged"
+          },
+          "configuration_sha256": "e9453fd48e925b615386c3984337c0b6042c98f92f4c6b35676d9f328d77672b",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4355130092958914,
+            "medoid_objective": 5337.446625995205,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "694cf2acda5bb61d871bf875ff46db6a7c3a093161b6f584b9243f4b5cab177e",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "30fd45cf77c0c81c2451ecd29c9323aa647d7b03cb8a841771d5997a5fa39269",
+          "seed": 0,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "e9453fd48e925b615386c3984337c0b6042c98f92f4c6b35676d9f328d77672b",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4235545815207839,
+            "medoid_objective": 5362.544738381852,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "4911448e5b169c91ecaf5c68edf6b89d947d534010190698d467f06932dfd8ea",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "d12c6f767f7376724aa0859b51d827f30d9fc5744f69cede58111e3760f8a1e8",
+          "seed": 0,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "e9453fd48e925b615386c3984337c0b6042c98f92f4c6b35676d9f328d77672b",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4141156823159128,
+            "medoid_objective": 5517.884764664691,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "40f227f3e5e010889a00270b769e530a5b84d2c5675a02cb280fabcde27b5cfa",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "6b7d4c6ac5144c40a3024b48ec25404c7b3db60d27cc3749f6170de6c3b94dda",
+          "seed": 0,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "e9453fd48e925b615386c3984337c0b6042c98f92f4c6b35676d9f328d77672b",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4355130092958914,
+            "medoid_objective": 5324.802278040774,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "a694f2af286c7131879c36b60d486917431c957b65fed089b186e92ada48ad31",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "76e00f45ad237e6c34dc6841da645949796417bc37c4b37819cf5e5d20905d62",
+          "seed": 0,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 0,
+      "source_revision": "309b22356c407532cea60285384f4d73ae2922f6"
+    },
+    {
+      "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+      "algorithm_id": "DIGITS:CL-12",
+      "configuration_sha256": "5479c1338e6d640bd86f0ecdf0d3dfeee23d8c3e2f38c411c2b7f74aa9024bc1",
+      "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+      "dataset_id": "digits",
+      "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+      "experiment_id": "clara_realdata_v1",
+      "family": "classical_medoid_clustering",
+      "method": "CLARA",
+      "observations": [
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean CLARA medoid objective"
+          },
+          "configuration_sha256": "5479c1338e6d640bd86f0ecdf0d3dfeee23d8c3e2f38c411c2b7f74aa9024bc1",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged CLARA reference implementation",
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4551688389048017,
+            "medoid_objective": 5337.641957866417,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "08570d17ac9f7dd830b2f7a09b9ac5adfca55bfe0072715145fbce02d84b6f77",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "394bb559eb6983bbc06ee673657c0060e91ee14c8693e68e676af2526cacf47e",
+          "seed": 1,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARA objective unchanged"
+          },
+          "configuration_sha256": "5479c1338e6d640bd86f0ecdf0d3dfeee23d8c3e2f38c411c2b7f74aa9024bc1",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4551688389048017,
+            "medoid_objective": 5355.696702391443,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "02bf765c6013ed85b33e3d7d28f446bc64d88746a88bec4d2cb0ceaabab56308",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "c3dcac96bd98eea99edbcfd35c1401da2a944cfb13f56d916d944e7404d2dfab",
+          "seed": 1,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARA objective unchanged"
+          },
+          "configuration_sha256": "5479c1338e6d640bd86f0ecdf0d3dfeee23d8c3e2f38c411c2b7f74aa9024bc1",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4551688389048017,
+            "medoid_objective": 5370.155541117875,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "b64c5db516bc0b9c8e26fd18885f311df55106f51f425e29a32a4ec242968f8c",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "82512800e85f80ee45242fea7c4cb0e6314b3c9adee5ff12c29d07e126f13146",
+          "seed": 1,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "5479c1338e6d640bd86f0ecdf0d3dfeee23d8c3e2f38c411c2b7f74aa9024bc1",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.34176016024713,
+            "medoid_objective": 5478.06401960378,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "62385ce00b2b9884dc98bec3e2ae236923bd5878a28b84db0a6539956ff1caca",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "f9cc2fe1b0341882db0abe38fa7fc0def5684dbdd95f2b791c0e036b204e2bdd",
+          "seed": 1,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "5479c1338e6d640bd86f0ecdf0d3dfeee23d8c3e2f38c411c2b7f74aa9024bc1",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.3653340406859742,
+            "medoid_objective": 5685.734785108195,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "02f4cc570395c471fc58577ee47d83399e1a960de4065d5b0bd0dfaf84415911",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "b736503411066f6aca31dd55adb84bf6eef446191b3087be16200ec0ff34463e",
+          "seed": 1,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "5479c1338e6d640bd86f0ecdf0d3dfeee23d8c3e2f38c411c2b7f74aa9024bc1",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4551688389048017,
+            "medoid_objective": 5355.994824755704,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "94aaed11acb0ff66b648d43a0b80ff670659b6da59ecae2d00b6224dc0c865b7",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "0d2201fea0ab80cde218f1c1ab8988856454393fa1daa658a90e06eca16ec4ba",
+          "seed": 1,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 1,
+      "source_revision": "309b22356c407532cea60285384f4d73ae2922f6"
+    },
+    {
+      "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+      "algorithm_id": "DIGITS:CL-12",
+      "configuration_sha256": "00e3ded9c105b3db50bd161898d84f4791b3f79fb58770de06d8db1d85871318",
+      "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+      "dataset_id": "digits",
+      "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+      "experiment_id": "clara_realdata_v1",
+      "family": "classical_medoid_clustering",
+      "method": "CLARA",
+      "observations": [
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean CLARA medoid objective"
+          },
+          "configuration_sha256": "00e3ded9c105b3db50bd161898d84f4791b3f79fb58770de06d8db1d85871318",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged CLARA reference implementation",
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.335072289903442,
+            "medoid_objective": 5348.906841305932,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "cc2ac6f7168ccce9bf1eb5b672db3c2818987bd3bb660a4486fb9400364ee590",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "00e92082fa7dc0dc4518eadbaedc81796aca6ce4a003b88a4ed877bba0bc09df",
+          "seed": 2,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARA objective unchanged"
+          },
+          "configuration_sha256": "00e3ded9c105b3db50bd161898d84f4791b3f79fb58770de06d8db1d85871318",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.335072289903442,
+            "medoid_objective": 5361.323051239633,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "1f4252f2687fe50a1671dcbf3f748743a39a329dcb918128c118843725c29c82",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "e3022efb56d4a1c6ba8c6f066722bcaf5745eec3c2cf2c66a5e9600169d7f7d1",
+          "seed": 2,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; CLARA objective unchanged"
+          },
+          "configuration_sha256": "00e3ded9c105b3db50bd161898d84f4791b3f79fb58770de06d8db1d85871318",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.335072289903442,
+            "medoid_objective": 5374.59029787476,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "34a3c0c3a0aaa2523bef30b7f7af1f55eba01d69e9f8bb284ac62f6d8af8b7d5",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "95a28ef94a64ce383b9134cfe38a66dc5cb00a3966158734f56384fc9ebe3d80",
+          "seed": 2,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "00e3ded9c105b3db50bd161898d84f4791b3f79fb58770de06d8db1d85871318",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.34193973467137534,
+            "medoid_objective": 5413.459095238173,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "70c6fd74c439598504ebb7e171b84bd40258747e61de251251ed9bbc3d646f46",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "5bc40f67949a2dc677a9315b3f66bc384da04b774672bc9e6148cb84cf424a03",
+          "seed": 2,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "00e3ded9c105b3db50bd161898d84f4791b3f79fb58770de06d8db1d85871318",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.38138807391214324,
+            "medoid_objective": 5505.455494100974,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "1283881a93215db5e677e024cb2b89b9143fa245b1e4a31a888aa481356c0952",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "24b7752ab74a2db1b7e40b0254c7171e48f308efc84ecebbab9dc9dbaa64bb08",
+          "seed": 2,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "ebf5546c2b77cd81ad6d7c83e9ccad71201ece9abc022e56bd8889a39a06c254",
+          "algorithm_id": "DIGITS:CL-12",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "00e3ded9c105b3db50bd161898d84f4791b3f79fb58770de06d8db1d85871318",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "clara_realdata_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "CLARA",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.335072289903442,
+            "medoid_objective": 5361.491886216953,
+            "sample_count": 5,
+            "sample_size": 60
+          },
+          "output_sha256": "f26aa4286335a7ac78985dc38bc8f8985fb0fc89062de4953249b0c022502fc4",
+          "reference_implementation": "custom CLARA: repeated deterministic samples, PAM BUILD + SWAP per sample, full-training-set candidate scoring; Kaufman and Rousseeuw (1990), ch. 3",
+          "run_id": "9fa33c987d6a3b485aecfdc7da29a0c9d79ee671e4b9f9c3af087eba8843ef2b",
+          "seed": 2,
+          "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 2,
+      "source_revision": "309b22356c407532cea60285384f4d73ae2922f6"
+    }
+  ],
+  "schema": 1,
+  "scikit_learn": "1.9.1",
+  "scipy": "1.17.1",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_revision": "309b22356c407532cea60285384f4d73ae2922f6",
+  "status": "two_dataset_three_seed_exploratory_pilot_not_confirmatory",
+  "variants": [
+    "ORIGINAL",
+    "LM5",
+    "LM10",
+    "MOM5",
+    "MOM10",
+    "NAIVE"
+  ]
+}

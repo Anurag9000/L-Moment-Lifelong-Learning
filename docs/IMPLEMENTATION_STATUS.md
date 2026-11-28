@@ -61,12 +61,12 @@ A separately documented `lmoment-cifar10` runner supplies baseline and L-moment 
 
 ## Cross-domain research status update — 2026-11-28
 
-The separate cross-domain census now names 62 candidate methods across 10
+The separate cross-domain census now names 63 candidate methods across 10
 domains; 44 entries remain planned contracts. Named adapter evidence includes
 classical clustering, PCA/ICA, novelty detection, density estimation, online
-change detection, and a small MLP autoencoder. The new PAM implementation adds
-K-medoids BUILD/SWAP evidence on Wine and Optdigits (three split seeds, six
-variants). Its source tie behavior matches independent definition-level tests;
+change detection, and a small MLP autoencoder. The PAM and CLARA implementations
+add medoid evidence on Wine and Optdigits (three split seeds, six variants per
+method). PAM source tie behavior matches independent definition-level tests;
 the upstream package itself was not executed. A pinned NAB real-series pilot
 measures anomaly-window detection for Page-Hinkley and ADWIN, but NAB anomaly
 windows are not verified process-change labels.
@@ -75,5 +75,6 @@ Both pilots are exploratory and CPU-only. They do not close the 141 research
 scenarios, establish published baseline reproductions, provide multi-seed
 confirmatory evidence, or measure large-scale neural/resource behavior. See
 [`CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md`](CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md),
-the [PAM report](evidence/kmedoids-pam-real-v3/REPORT.md), and the
+the [PAM report](evidence/kmedoids-pam-real-v3/REPORT.md), the
+[CLARA report](evidence/clara-real-v1/REPORT.md), and the
 [NAB report](evidence/nab-real-series-v1/REPORT.md).

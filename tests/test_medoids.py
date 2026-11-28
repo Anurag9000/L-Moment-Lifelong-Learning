@@ -129,6 +129,18 @@ def test_clara_uses_deterministic_subsamples_and_scores_full_training_set():
     expected = np.linalg.norm(x[:, None, :] - first.medoids_[None, :, :], axis=2).min(axis=1).sum()
     assert first.inertia_ == pytest.approx(expected)
     np.testing.assert_array_equal(first.predict(x), second.predict(x))
+    rng_samples = np.random.default_rng(5)
+    costs = []
+    candidates = []
+    for _ in range(4):
+        indices = np.sort(rng_samples.choice(len(x), size=20, replace=False))
+        medoids = indices[PAM(2).fit(x[indices]).medoid_indices_]
+        candidates.append(medoids)
+        costs.append(np.linalg.norm(x[:, None, :] - x[medoids][None, :, :], axis=2)
+                     .min(axis=1).sum())
+    assert first.inertia_ == pytest.approx(min(costs))
+    assert any(np.array_equal(first.medoid_indices_, candidate)
+               for candidate, cost in zip(candidates, costs) if cost == min(costs))
 
 
 def test_clara_rejects_invalid_sample_configuration():

@@ -67,7 +67,7 @@ To enumerate immutable paired-seed smoke jobs, use `lmoment-sweep --studies E01 
 See [research plan](docs/RESEARCH_PLAN.md) for mechanism-by-mechanism completion criteria and the [limitations ledger](docs/IMPLEMENTATION_STATUS.md) for truthful current support.
 
 The [cross-domain algorithm catalog v1](docs/CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md)
-tracks 62 candidate methods across 10 domains. The legacy v1 pilot covers nine
+tracks 63 candidate methods across 10 domains. The legacy v1 pilot covers nine
 methods; the shared-protocol pilot covers eight methods, including one newly
 catalogued MLPRegressor autoencoder. The real-data pilots cover seven methods
 plus a separate GaussianMixture run. Page-Hinkley and ADWIN now have a
@@ -77,15 +77,19 @@ NAIVE observations. NAB anomaly windows are not verified process-change labels;
 that pilot is a single deterministic temporal split. K-medoids PAM adds another
 36 real-data observations on Wine and Optdigits across three data splits and six
 variants; LM5/LM10 match ORIGINAL on Optdigits while MOM5 is slightly higher on
-average, and ORIGINAL is slightly higher than LM5/LM10 on Wine. The custom PAM
-code is not a reproduction of the original software. Forty-four other catalog
-rows remain planned and do not imply implementation. Read the
+average, and ORIGINAL is slightly higher than LM5/LM10 on Wine. CLARA adds a
+separate 36-cell pilot using five sampled PAM fits per candidate selection; its
+results are mixed and exploratory. The custom PAM and CLARA code are not
+reproductions of original software. Forty-four other catalog rows remain
+planned and do not imply implementation. Read the
 [legacy pilot report](docs/evidence/cross-family-lm-v1/REPORT.md) and the
 [shared-protocol report](docs/evidence/cross-family-lm-v4/REPORT.md).
 Read the [NAB real-series report](docs/evidence/nab-real-series-v1/REPORT.md)
 for event recall, delay, false alarms, calibration, and data-source receipts.
 Read the [PAM real-data report](docs/evidence/kmedoids-pam-real-v3/REPORT.md)
 for per-split results, tie-order conformance checks, and implementation limits.
+Read the [CLARA real-data report](docs/evidence/clara-real-v1/REPORT.md) for
+sampled-medoid results, hashes, and limitations.
 The v2 report is retained as the superseded tie-order audit; its 36 output
 hashes match v3.
 The seven-method real-data protocol v2 pilot adds Wine and official UCI
