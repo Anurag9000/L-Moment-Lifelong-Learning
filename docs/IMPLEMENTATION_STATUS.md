@@ -91,14 +91,15 @@ and L10; they are statistical correctness checks rather than model results.
 DBSCAN (catalog CL-06) has a tested real-data adapter implementation for the
 Wine/Optdigits protocol. It preserves sklearn's training estimator and uses a
 predeclared label-free epsilon calibration plus a nearest-core held-out
-assignment extension. The extension test confirms abstention outside fitted
-epsilon. Production runs and result validation are still pending; the adapter
-does not yet count as empirical evidence.
+assignment extension. Three adapter tests pass. The 36-cell production pilot
+completed and validates its provenance, coverage, activation, and static
+prequential status. It is a negative result: every fit made one cluster and
+held-out ARI/NMI were zero. See [the v1 report](evidence/dbscan-real-v1/REPORT.md).
 
 ## Cross-domain research status update — 2026-11-29
 
 The separate cross-domain census now names 66 candidate methods across 10
-domains; 44 entries remain planned contracts. Named adapter evidence includes
+domains; 43 entries remain planned contracts. Named adapter evidence includes
 classical clustering, PCA/ICA, novelty detection, density estimation, online
 change detection, and a small MLP autoencoder. PAM, CLARA, and CLARANS add
 medoid evidence; Fuzzy C-means adds a matched fuzzy-partition comparison, a

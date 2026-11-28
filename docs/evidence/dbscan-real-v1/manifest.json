@@ -1,0 +1,46 @@
+{
+  "adapter_source_sha256": "66eb3ee578831794d9128ab67fae69592eac61b88307b519540a470642fd6d29",
+  "dataset_count": 2,
+  "derived_quality_audit": {
+    "all_training_fits_single_cluster": true,
+    "cell_count": 36,
+    "heldout_ari_nmi_both_zero_count": 36,
+    "interpretation": "The q90 fifth-neighbor epsilon rule percolated the training graph into a single cluster for every method/variant/seed cell; held-out ARI and NMI are zero throughout. The nonzero coverage does not indicate useful clustering.",
+    "per_dataset": {
+      "digits": {
+        "cell_count": 18,
+        "heldout_ari_nmi_both_zero_count": 18,
+        "mean_coverage": 0.9208248315093057,
+        "mean_full_mapped_accuracy": 0.09942496753849007,
+        "single_training_cluster_count": 18
+      },
+      "wine": {
+        "cell_count": 18,
+        "heldout_ari_nmi_both_zero_count": 18,
+        "mean_coverage": 0.9104938271604939,
+        "mean_full_mapped_accuracy": 0.3292181069958848,
+        "single_training_cluster_count": 18
+      }
+    }
+  },
+  "experiment_id": "dbscan_realdata_v1",
+  "logical_run_count": 36,
+  "method_count": 1,
+  "not_applicable_count": 0,
+  "report_bytes": 24277,
+  "report_path": "docs/evidence/dbscan-real-v1/REPORT.md",
+  "report_sha256": "2de88a8d33fa189be39f4cb952c404b60b53e4baed1710dc5344b52e53c21f70",
+  "result_bytes": 118457,
+  "result_path": "results/dbscan_realdata_v1/protocol_runs.json",
+  "result_sha256": "97fb67348c0cd67e718421a0f3a0df1ac7149a67377399b45db960ffa2f8e74d",
+  "seed_count": 3,
+  "source_revision": "f391b919f3b224c76925d7a19c633dd6c795bfa5",
+  "started_unix": 1795892930.6371632,
+  "status": "two_dataset_three_seed_exploratory_pilot_not_confirmatory",
+  "summary_bytes": 27098,
+  "summary_path": "docs/evidence/dbscan-real-v1/summary.csv",
+  "summary_sha256": "4d19422ee5d946a7978b3e86b5a4a84b8395a1fee21f49a111f177bb74f20a0e",
+  "summary_source_path": "scripts/summarize_real_data_protocol.py",
+  "summary_source_sha256": "03dbc953515772db9fd982f8094d531639175f5055c3a69ef8748d1f63cf0e88",
+  "variant_observation_count": 36
+}

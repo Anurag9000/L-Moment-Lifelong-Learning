@@ -120,6 +120,7 @@ CLARA_REAL_DATA_ALGORITHM_ID = "CL-12"
 CLARANS_REAL_DATA_ALGORITHM_ID = "CL-13"
 FUZZY_CMEANS_REAL_DATA_ALGORITHM_ID = "CL-14"
 FUZZY_CMEANS_PP_REAL_DATA_ALGORITHM_ID = "CL-15"
+DBSCAN_REAL_DATA_ALGORITHM_ID = "CL-06"
 
 
 def build_catalog() -> dict:
@@ -339,6 +340,29 @@ def build_catalog() -> dict:
     assert all(abs(item["metrics"]["fuzzy_partition_coefficient"] - 0.1) < 1e-8
                and abs(item["metrics"]["partition_entropy"] - math.log(10)) < 1e-8
                for item in pp_digits)
+    dbscan_manifest_path = ROOT / "docs/evidence/dbscan-real-v1/manifest.json"
+    dbscan_manifest = json.loads(dbscan_manifest_path.read_text())
+    dbscan_payload = json.loads((ROOT / dbscan_manifest["result_path"]).read_text())
+    assert hashlib.sha256((ROOT / dbscan_manifest["result_path"]).read_bytes()).hexdigest() == dbscan_manifest["result_sha256"]
+    assert dbscan_payload["source_revision"] == dbscan_manifest["source_revision"]
+    assert {item["method"] for item in dbscan_payload["methods"]} == {"DBSCAN"}
+    assert dbscan_manifest["variant_observation_count"] == 36
+    assert dbscan_manifest["derived_quality_audit"]["all_training_fits_single_cluster"] is True
+    assert dbscan_manifest["derived_quality_audit"]["heldout_ari_nmi_both_zero_count"] == 36
+    for key in ("summary", "report"):
+        artifact = ROOT / dbscan_manifest[f"{key}_path"]
+        assert hashlib.sha256(artifact.read_bytes()).hexdigest() == dbscan_manifest[f"{key}_sha256"]
+    expected_variants = {"ORIGINAL", "LM5", "LM10", "MOM5", "MOM10", "NAIVE"}
+    for record in dbscan_payload["records"]:
+        assert {item["variant"] for item in record["observations"]} == expected_variants
+        for observation in record["observations"]:
+            metrics = observation["metrics"]
+            assert observation["status"] == "executed"
+            assert metrics["prequential_status"] == "not_applicable"
+            assert metrics["configuration_comparable"] is True
+            assert metrics["training_cluster_count"] == 1
+            assert metrics["ari"] == 0.0 and metrics["nmi"] == 0.0
+            assert observation["mechanism_active"] is (observation["variant"] != "ORIGINAL")
     pam_v2_manifest = json.loads(
         (ROOT / "docs/evidence/kmedoids-pam-real-v2/manifest.json").read_text())
     assert pam_v2_manifest["audit_status"] == "superseded_for_exact_upstream_tie_order_conformance"
@@ -796,6 +820,34 @@ def build_catalog() -> dict:
         "the matched LM and MOM feature geometry changes the distance space",
         "exploratory outcomes only; no confirmatory inference",
     ]))
+    dbscan_manifest_sha = hashlib.sha256(dbscan_manifest_path.read_bytes()).hexdigest()
+    dbscan_row = next(item for item in rows if item["algorithm_id"] == DBSCAN_REAL_DATA_ALGORITHM_ID)
+    dbscan_row["adapter_status"] = "real_data_dbscan_pilot_v1_degenerate"
+    dbscan_row["reference_status"] = "sklearn_DBSCAN_training_reference_executed"
+    dbscan_row["reference_fidelity"] = (
+        "sklearn.cluster.DBSCAN fit on training features; held-out assignments use an explicit nearest-core extension"
+    )
+    dbscan_row["evidence_status"] = "two_dataset_three_seed_pilot_all_single_cluster_negative_result"
+    dbscan_row["variants"]["ORIGINAL"]["status"] = "pilot_executed"
+    dbscan_row["dbscan_real_v1"] = {
+        "experiment_id": dbscan_manifest["experiment_id"],
+        "status": dbscan_manifest["status"],
+        "source_revision": dbscan_manifest["source_revision"],
+        "dataset_ids": sorted(dbscan_payload["datasets"]),
+        "seed_count": dbscan_manifest["seed_count"],
+        "variant_observation_count": dbscan_manifest["variant_observation_count"],
+        "manifest_sha256": dbscan_manifest_sha,
+        "adapter_source_sha256": dbscan_manifest["adapter_source_sha256"],
+        "epsilon_policy": "training-only 90th percentile distance to the fifth nearest sample",
+        "heldout_assignment": "nearest fitted core point within epsilon, otherwise abstain",
+        "derived_quality_audit": dbscan_manifest["derived_quality_audit"],
+    }
+    dbscan_row["limitations"] = list(dict.fromkeys(dbscan_row["limitations"] + [
+        "q90 fifth-neighbor epsilon calibration yielded exactly one training cluster in all 36 cells",
+        "held-out ARI and NMI were zero for all 36 cells despite nonzero coverage",
+        "nearest-core test assignment is a declared wrapper, not part of sklearn DBSCAN",
+        "only two datasets and three split seeds; exploratory negative result",
+    ]))
     ids = [r["algorithm_id"] for r in rows]
     assert len(rows) >= 45 and len(ids) == len(set(ids))
     assert all(r["variants"]["LM5"]["class"] in CLASSES for r in rows)
@@ -837,6 +889,8 @@ def build_catalog() -> dict:
         "fuzzy_cmeans_multistart_result_sha256": fcm_multi_manifest["result_sha256"],
         "fuzzy_cmeans_pp_source_revision": fcm_pp_manifest["source_revision"],
         "fuzzy_cmeans_pp_result_sha256": fcm_pp_manifest["result_sha256"],
+        "dbscan_real_data_source_revision": dbscan_manifest["source_revision"],
+        "dbscan_real_data_result_sha256": dbscan_manifest["result_sha256"],
         "applicability_classes": sorted(CLASSES),
         "control_policy": {
             "MOM5_MOM10": "ordinary power-moment analogues; train-fitted, separately reported controls",
@@ -873,6 +927,8 @@ def build_catalog() -> dict:
             "fuzzy_cmeans_variant_observations": fcm_manifest["variant_observation_count"],
             "fuzzy_cmeans_multistart_variant_observations": fcm_multi_manifest["variant_observation_count"],
             "fuzzy_cmeans_pp_variant_observations": fcm_pp_manifest["variant_observation_count"],
+            "dbscan_real_data_adapters": 1,
+            "dbscan_real_data_variant_observations": dbscan_manifest["variant_observation_count"],
             "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
             "shared_protocol_manifest_sha256": hashlib.sha256(protocol_manifest_path.read_bytes()).hexdigest(),
             "real_data_protocol_manifest_sha256": real_manifest_sha,
@@ -888,6 +944,7 @@ def build_catalog() -> dict:
             "fuzzy_cmeans_manifest_sha256": fcm_manifest_sha,
             "fuzzy_cmeans_multistart_manifest_sha256": fcm_multi_manifest_sha,
             "fuzzy_cmeans_pp_manifest_sha256": fcm_pp_manifest_sha,
+            "dbscan_real_data_manifest_sha256": dbscan_manifest_sha,
             "not_claimed": ["broad reference reproduction", "general external-domain validation", "publication-level results"],
         },
         "algorithms": rows,

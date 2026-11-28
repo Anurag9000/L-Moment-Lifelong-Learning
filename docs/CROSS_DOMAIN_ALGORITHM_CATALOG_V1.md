@@ -66,14 +66,15 @@ score. It covers KMeans, MiniBatchKMeans, GaussianMixture, and Birch on both
 datasets and all three seeds (144 observations). See
 [`docs/evidence/clustering-discovery-reporting-v1/REPORT.md`](evidence/clustering-discovery-reporting-v1/REPORT.md).
 
-DBSCAN (CL-06) now has a separate real-data adapter contract. The named
+DBSCAN (CL-06) now has a separate real-data exploratory pilot. The named
 scikit-learn estimator is fitted on training features with a label-free
 training-only fifth-neighbor epsilon rule; a declared nearest-core extension
 assigns held-out samples or abstains. Noise coverage, full mapped accuracy,
 covered accuracy, ARI/NMI, activation, and configuration comparability are
-mandatory. This is a planned exploratory run until its versioned result and
-checksums are recorded; the nearest-core rule is an adapter and is not part of
-the sklearn DBSCAN API.
+recorded in [the v1 report](evidence/dbscan-real-v1/REPORT.md). All 36 fits
+produced one training cluster with zero held-out ARI/NMI; this negative result
+is retained. The nearest-core rule is an adapter and is not part of the sklearn
+DBSCAN API. CL-06 is no longer counted among the planned contracts.
 
 The normal-only anomaly pilot adds proper novelty-detection runs for
 IsolationForest, LocalOutlierFactor, OneClassSVM, and EllipticEnvelope (144
@@ -199,7 +200,7 @@ The catalog therefore does not force every method to run every variant.
 
 ## Next implementation gates
 
-1. Review the 44 planned contracts and prioritize a small, diverse set without
+1. Review the 43 planned contracts and prioritize a small, diverse set without
    changing the declared method semantics.
 2. Pin and validate each original reference before adding LM adapters.
 3. Add adapters only where the applicability contract permits them, with

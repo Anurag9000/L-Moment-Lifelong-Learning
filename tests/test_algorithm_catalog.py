@@ -22,7 +22,7 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
              if row["pilot_experiment"] == builder.PILOT_EXPERIMENT]
     planned = [row for row in catalog["algorithms"] if row["adapter_status"] == "planned"]
     assert len(pilot) == 9
-    assert len(planned) == 44
+    assert len(planned) == 43
     assert all(row["evidence_status"] == "not_run" for row in planned)
     shared = [row for row in catalog["algorithms"] if "shared_protocol_v2" in row]
     assert len(shared) == 8
@@ -80,6 +80,12 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     assert fcm_pp["fuzzy_cmeans_pp_real_v1"]["variant_observation_count"] == 36
     assert fcm_pp["fuzzy_cmeans_pp_real_v1"]["derived_quality_audit"][
         "optdigits_all_variants_near_uniform_membership"] is True
+    dbscan = next(row for row in catalog["algorithms"] if row["algorithm_id"] == "CL-06")
+    assert dbscan["algorithm"] == "DBSCAN"
+    assert dbscan["adapter_status"] == "real_data_dbscan_pilot_v1_degenerate"
+    assert dbscan["dbscan_real_v1"]["variant_observation_count"] == 36
+    assert dbscan["dbscan_real_v1"]["derived_quality_audit"][
+        "all_training_fits_single_cluster"] is True
     real_v3 = [row for row in catalog["algorithms"] if "real_data_v3" in row]
     assert {row["algorithm"] for row in real_v3} == {"MiniBatchKMeans", "Birch"}
     assert all(row["real_data_v3"]["variant_observation_count"] == 36 for row in real_v3)
@@ -98,7 +104,8 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
         "IsolationForest", "LocalOutlierFactor novelty", "OneClassSVM", "EllipticEnvelope"}
     assert all(row["normal_only_anomaly_v2"]["normal_only_training"] for row in normal_anomaly)
     assert catalog["implementation_summary"]["normal_only_anomaly_variant_observations"] == 144
-    assert catalog["implementation_summary"]["planned_adapters"] == 44
+    assert catalog["implementation_summary"]["dbscan_real_data_variant_observations"] == 36
+    assert catalog["implementation_summary"]["planned_adapters"] == 43
     for row in catalog["algorithms"]:
         for variant in ("LM5", "LM10", "MOM5", "MOM10", "NAIVE"):
             assert row["variants"][variant]["class"] in builder.CLASSES
