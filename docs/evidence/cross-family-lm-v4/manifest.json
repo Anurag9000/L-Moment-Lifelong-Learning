@@ -1,0 +1,23 @@
+{
+  "adapter_source_sha256": "368b867d5ddc723e6f6bf943a23090a4be30878f6dc49c2fc080f73db794e82f",
+  "experiment_id": "cross_family_protocol_v2",
+  "logical_run_count": 144,
+  "method_count": 8,
+  "not_applicable_count": 0,
+  "report_bytes": 12161,
+  "report_path": "docs/evidence/cross-family-lm-v4/REPORT.md",
+  "report_sha256": "c11e4b476ac140948a85688508e169b7710dac7dda96dff42c5d0666b369a58d",
+  "result_bytes": 211002,
+  "result_path": "results/cross_family_lm_v4/protocol_pilot.json",
+  "result_sha256": "1b24df7aa01451a3fe3566263d75a8643febb75b68244fdaebbaa16fbbc4c353",
+  "seed_count": 3,
+  "source_revision": "719ec995b3d4a5975205d3f5424f52d538170ae0",
+  "started_unix": 1795875695.6619918,
+  "status": "synthetic_cross_family_pilot_not_confirmatory",
+  "summary_bytes": 11533,
+  "summary_path": "docs/evidence/cross-family-lm-v4/summary.csv",
+  "summary_sha256": "0293ddcbe0e76bfdb64dc27b02aa141fa11513a0afd69e7bd0fd90857640fe5c",
+  "summary_source_path": "scripts/summarize_cross_family_protocol.py",
+  "summary_source_sha256": "3c38e9d1f7172bfc865e2b8316eb13db49041cfd82d9542d8743121ee6eb8964",
+  "variant_observation_count": 144
+}

@@ -4,7 +4,7 @@
   "scope": "bounded first-pass candidate catalog; not an exhaustive enumeration of all ML methods",
   "pilot_source_revision": "4dfb21f2da4200493f85e1415d33c7e0dbb5816f",
   "pilot_manifest_sha256": "76185ea96ff2d96fbfb18d823efa4ee6e16476fb571ba5d3f8afdb8c6dcf774b",
-  "candidate_algorithm_count": 60,
+  "candidate_algorithm_count": 61,
   "domain_count": 10,
   "domains": [
     "anomaly_detection",
@@ -18,6 +18,8 @@
     "representation",
     "temporal_modeling"
   ],
+  "shared_protocol_source_revision": "719ec995b3d4a5975205d3f5424f52d538170ae0",
+  "shared_protocol_result_sha256": "1b24df7aa01451a3fe3566263d75a8643febb75b68244fdaebbaa16fbbc4c353",
   "applicability_classes": [
     "augment",
     "control",
@@ -33,7 +35,10 @@
   "implementation_summary": {
     "pilot_adapters": 9,
     "planned_adapters": 51,
-    "pilot_scope": "9 methods, 6 families, 3 synthetic seeds; see cross-family-lm-v1 manifest",
+    "shared_protocol_adapters": 8,
+    "shared_protocol_variant_observations": 144,
+    "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
+    "shared_protocol_manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8",
     "not_claimed": [
       "broad reference reproduction",
       "external-domain validation",
@@ -85,7 +90,15 @@
         "synthetic data only",
         "three seeds",
         "not confirmatory"
-      ]
+      ],
+      "shared_protocol_v2": {
+        "experiment_id": "cross_family_protocol_v2",
+        "method": "KMeans",
+        "status": "synthetic_pilot_executed",
+        "seed_count": 3,
+        "variant_observation_count": 18,
+        "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      }
     },
     {
       "algorithm_id": "CL-02",
@@ -545,7 +558,15 @@
         "synthetic data only",
         "three seeds",
         "not confirmatory"
-      ]
+      ],
+      "shared_protocol_v2": {
+        "experiment_id": "cross_family_protocol_v2",
+        "method": "PCA",
+        "status": "synthetic_pilot_executed",
+        "seed_count": 3,
+        "variant_observation_count": 18,
+        "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      }
     },
     {
       "algorithm_id": "DR-02",
@@ -591,7 +612,15 @@
         "synthetic data only",
         "three seeds",
         "not confirmatory"
-      ]
+      ],
+      "shared_protocol_v2": {
+        "experiment_id": "cross_family_protocol_v2",
+        "method": "FastICA",
+        "status": "synthetic_pilot_executed",
+        "seed_count": 3,
+        "variant_observation_count": 18,
+        "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      }
     },
     {
       "algorithm_id": "DR-03",
@@ -821,7 +850,15 @@
         "synthetic data only",
         "three seeds",
         "not confirmatory"
-      ]
+      ],
+      "shared_protocol_v2": {
+        "experiment_id": "cross_family_protocol_v2",
+        "method": "IsolationForest",
+        "status": "synthetic_pilot_executed",
+        "seed_count": 3,
+        "variant_observation_count": 18,
+        "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      }
     },
     {
       "algorithm_id": "AD-02",
@@ -867,7 +904,15 @@
         "synthetic data only",
         "three seeds",
         "not confirmatory"
-      ]
+      ],
+      "shared_protocol_v2": {
+        "experiment_id": "cross_family_protocol_v2",
+        "method": "LocalOutlierFactor",
+        "status": "synthetic_pilot_executed",
+        "seed_count": 3,
+        "variant_observation_count": 18,
+        "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      }
     },
     {
       "algorithm_id": "AD-03",
@@ -1097,7 +1142,15 @@
         "synthetic data only",
         "three seeds",
         "not confirmatory"
-      ]
+      ],
+      "shared_protocol_v2": {
+        "experiment_id": "cross_family_protocol_v2",
+        "method": "window_statistic_shift",
+        "status": "synthetic_pilot_executed",
+        "seed_count": 3,
+        "variant_observation_count": 18,
+        "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      }
     },
     {
       "algorithm_id": "CD-02",
@@ -1419,7 +1472,15 @@
         "synthetic data only",
         "three seeds",
         "not confirmatory"
-      ]
+      ],
+      "shared_protocol_v2": {
+        "experiment_id": "cross_family_protocol_v2",
+        "method": "KernelDensity",
+        "status": "synthetic_pilot_executed",
+        "seed_count": 3,
+        "variant_observation_count": 18,
+        "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      }
     },
     {
       "algorithm_id": "DE-02",
@@ -2064,6 +2125,60 @@
         "dependency and version not pinned",
         "no empirical result"
       ]
+    },
+    {
+      "algorithm_id": "DL-06",
+      "domain": "deep_learning",
+      "task_family": "representation_learning",
+      "algorithm": "MLPRegressor autoencoder",
+      "original_reference": "sklearn.neural_network.MLPRegressor",
+      "reference_status": "executed_in_synthetic_pilot",
+      "reference_fidelity": "named_original_branch; synthetic pilot only",
+      "adapter_status": "synthetic_pilot_v2_protocol",
+      "pilot_experiment": null,
+      "pilot_method": null,
+      "variants": {
+        "ORIGINAL": {
+          "class": "reference",
+          "status": "planned"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "Use input-as-target reconstruction with a fixed MLP architecture; report convergence and the effect of added input dimensions.",
+          "input_condition": "small numeric feature vectors with train-only reconstruction targets"
+        },
+        "LM10": {
+          "class": "augment",
+          "rationale": "Use input-as-target reconstruction with a fixed MLP architecture; report convergence and the effect of added input dimensions.",
+          "input_condition": "small numeric feature vectors with train-only reconstruction targets"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary raw-moment analogue; fit on training data only"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary raw-moment analogue; fit on training data only"
+        },
+        "NAIVE": {
+          "class": "control",
+          "rationale": "declared naive statistic replacement/feature power control"
+        }
+      },
+      "evidence_status": "synthetic_3_seed_pilot",
+      "limitations": [
+        "adapter absent",
+        "dependency and version not pinned",
+        "no empirical result"
+      ],
+      "shared_protocol_v2": {
+        "experiment_id": "cross_family_protocol_v2",
+        "method": "MLPRegressor_autoencoder",
+        "status": "synthetic_pilot_executed",
+        "seed_count": 3,
+        "variant_observation_count": 18,
+        "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      }
     },
     {
       "algorithm_id": "GR-01",

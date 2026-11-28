@@ -91,11 +91,19 @@ declared naive control only where the intervention is meaningful. Record
 inapplicable cells rather than forcing a moment-based modification. This
 catalog is a staged scope, not a completed benchmark. The first synthetic
 cross-family pilot has now executed nine methods in six task families for
-three seeds. A separate bounded catalog v1 names 60 candidate algorithms over
-10 domains: nine pilot methods and 51 planned adapters. See
+three seeds. The first catalog snapshot named 60 candidate algorithms over
+10 domains; an additive MLPRegressor autoencoder entry now brings it to 61.
+The legacy ledger still records nine v1 pilot methods and 51 planned adapters. See
 [`docs/CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md`](CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md)
 and its JSON ledger. The 51 planned rows are not implemented reference
 adapters, and the synthetic pilot is not external-domain validation.
+
+A second, shared-protocol pilot now covers eight methods in six task families
+with ORIGINAL, LM5, LM10, MOM5, MOM10, and NAIVE variants over three seeds
+(144 run records). It uses separated learner/evaluator inputs and binds each
+record to source, configuration, data, evaluator, and output hashes. See the
+[v2 protocol report](evidence/cross-family-lm-v4/REPORT.md). This improves
+execution and provenance coverage; it remains synthetic exploratory evidence.
 
 ## Scalable artifact policy
 
@@ -114,8 +122,11 @@ reproducibility unavailable rather than implying the checksum restores it.
 ## Evidence labels
 
 Implementation, unit tests, static audit, smoke execution, full experiment,
-and empirical validation are separate statuses. The order-10 path and focused
-unit tests are implemented and tested. No broad benchmark has yet run, and
-the family catalog above is a proposed execution matrix rather than evidence
-of cross-domain results. Do not report historical STL-10 outcomes as evidence
-for general LM5/LM10 performance.
+and empirical validation are separate statuses. Exact unbiased ordinary and
+one-trimmed order-5/order-10 estimators now match definition-level subset
+references in focused tests. The protocol-backed synthetic pilot executed
+eight methods across six task families for three seeds and six variants (144
+variant records). It is not a broad real-data benchmark or confirmatory
+result. The 60-method catalog, 45-family minimum research census, and
+141-entry plan remain incomplete. Do not report historical STL-10 or
+synthetic pilot outcomes as evidence for general LM5/LM10 performance.

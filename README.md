@@ -67,10 +67,12 @@ To enumerate immutable paired-seed smoke jobs, use `lmoment-sweep --studies E01 
 See [research plan](docs/RESEARCH_PLAN.md) for mechanism-by-mechanism completion criteria and the [limitations ledger](docs/IMPLEMENTATION_STATUS.md) for truthful current support.
 
 The [cross-domain algorithm catalog v1](docs/CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md)
-tracks 60 candidate methods across 10 domains. Nine have synthetic pilot
-adapters; the other 51 are planned and do not imply implementation. The pilot
-results and applicability decisions are recorded in
-[`docs/evidence/cross-family-lm-v1/REPORT.md`](docs/evidence/cross-family-lm-v1/REPORT.md).
+tracks 61 candidate methods across 10 domains. The legacy v1 pilot covers nine
+methods; the shared-protocol pilot covers eight methods, including one newly
+catalogued MLPRegressor autoencoder. Fifty-one other catalog rows remain
+planned and do not imply implementation. Read the
+[legacy pilot report](docs/evidence/cross-family-lm-v1/REPORT.md) and the
+[shared-protocol report](docs/evidence/cross-family-lm-v4/REPORT.md).
 New adapters can use the shared `lmoment_lifelong.benchmark_protocol` record
 contract for stable data/config hashes and variant activation metadata.
 

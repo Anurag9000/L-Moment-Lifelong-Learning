@@ -6,7 +6,7 @@ Regenerate it with `python experiments/build_algorithm_catalog_v1.py`.
 
 ## Scope and status
 
-This first-pass index names **60 candidate methods across 10 domains**. It is a
+This first-pass index now names **61 candidate methods across 10 domains**. It is a
 bounded working catalog, not a claim that every machine-learning algorithm has
 been enumerated. It is separate from `experiments/research_families.json`, whose
 141 rows are research scenarios rather than reference algorithms.
@@ -18,6 +18,13 @@ autoencoder. They were run for three generated-data seeds with ORIGINAL, LM5,
 LM10, MOM5, and MOM10 observations where the pilot contract applied. This is
 implementation and synthetic pilot evidence only; it does not reproduce the
 published methods broadly or establish performance on external domains.
+
+A second, shared-protocol pilot executes eight methods across six task families
+with ORIGINAL, LM5, LM10, MOM5, MOM10, and NAIVE variants for three seeds. It
+reuses seven methods from the legacy pilot and adds a separately catalogued
+MLPRegressor autoencoder. Per-method status and the protocol manifest hash are
+in the JSON catalog. The complete run report and seed-level statistics are in
+[`docs/evidence/cross-family-lm-v4/REPORT.md`](evidence/cross-family-lm-v4/REPORT.md).
 
 The remaining 51 rows are candidate adapter contracts. Their reference API
 identifies the intended original baseline; it does not assert that the
@@ -70,7 +77,7 @@ metrics and explicit mechanism activation/reasons, and emits a reasoned
 `not_applicable` row without invoking that variant. Adapter-specific code must
 still implement the reference method faithfully, define its data-access
 boundary, and compute task-specific metrics. The interface tests are not
-evidence that all 60 methods have adapters; 51 remain planned.
+evidence that all 61 methods have adapters; 51 remain planned.
 
 The first adapter using this shared contract has also executed: KMeans with
 ORIGINAL, LM5, LM10, MOM5, MOM10, and NAIVE on three synthetic seeds. Its run

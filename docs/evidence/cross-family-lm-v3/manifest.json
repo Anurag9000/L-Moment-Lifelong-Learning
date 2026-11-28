@@ -1,0 +1,20 @@
+{
+  "adapter_source_sha256": "726a079c9772f6bfc875e8721c9e60582d1203addcea140a433d9ba5a0bf8322",
+  "experiment_id": "cross_family_protocol_v1",
+  "logical_run_count": 144,
+  "method_count": 8,
+  "not_applicable_count": 0,
+  "report_bytes": 1700,
+  "report_path": "docs/evidence/cross-family-lm-v3/REPORT.md",
+  "report_sha256": "08d04824c95b61b789d1e6a836cd2c2c5487abfe9fee11237e47d8fabba88ced",
+  "result_bytes": 212095,
+  "result_hash_verified": true,
+  "result_path": "results/cross_family_lm_v3/protocol_pilot.json",
+  "result_sha256": "a5095fb930408e7592fb2a502ef2b4134ebef4ce815b9f86df86e0d4297b776a",
+  "seed_count": 3,
+  "source_revision": "517c9f3c3fcd937388689ba7bf08e79f6f200cd8",
+  "started_unix": 1795875541.8829703,
+  "status": "superseded_exploratory_run_excluded_from_variant_comparisons",
+  "superseded_by": "cross_family_protocol_v2",
+  "variant_observation_count": 144
+}

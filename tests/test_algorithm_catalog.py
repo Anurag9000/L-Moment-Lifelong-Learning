@@ -13,7 +13,7 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     path = ROOT / "experiments/cross_domain_algorithm_catalog_v1.json"
     catalog = json.loads(path.read_text())
     assert catalog == builder.build_catalog()
-    assert catalog["candidate_algorithm_count"] == len(catalog["algorithms"]) == 60
+    assert catalog["candidate_algorithm_count"] == len(catalog["algorithms"]) == 61
     assert catalog["domain_count"] == len(catalog["domains"]) == 10
 
     ids = [row["algorithm_id"] for row in catalog["algorithms"]]
@@ -24,6 +24,11 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     assert len(pilot) == 9
     assert len(planned) == 51
     assert all(row["evidence_status"] == "not_run" for row in planned)
+    shared = [row for row in catalog["algorithms"] if "shared_protocol_v2" in row]
+    assert len(shared) == 8
+    protocol_only = [row for row in catalog["algorithms"]
+                     if row["adapter_status"] == "synthetic_pilot_v2_protocol"]
+    assert len(protocol_only) == 1
     for row in catalog["algorithms"]:
         for variant in ("LM5", "LM10", "MOM5", "MOM10", "NAIVE"):
             assert row["variants"][variant]["class"] in builder.CLASSES

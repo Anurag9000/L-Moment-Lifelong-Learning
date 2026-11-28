@@ -56,6 +56,7 @@ METHODS = [
     ("DL-03", "deep_learning", "representation_learning", "Variational autoencoder", "custom PyTorch VAE reference (planned)", "augment", "Use an explicit distributional regularizer or encoder features; preserve the evidence lower bound baseline.", "small numeric or image representation with fixed decoder budget", None),
     ("DL-04", "deep_learning", "deep_clustering", "DeepCluster", "custom PyTorch DeepCluster reference (planned)", "augment", "Add moment constraints only to a declared clustering or representation objective; preserve pseudo-label updates.", "unlabeled image/feature dataset", None),
     ("DL-05", "deep_learning", "contrastive_learning", "SimCLR", "custom PyTorch SimCLR reference (planned)", "augment", "Test moment matching as an auxiliary embedding-distribution term while retaining NT-Xent and augmentations.", "unlabeled image dataset with fixed views", None),
+    ("DL-06", "deep_learning", "representation_learning", "MLPRegressor autoencoder", "sklearn.neural_network.MLPRegressor", "augment", "Use input-as-target reconstruction with a fixed MLP architecture; report convergence and the effect of added input dimensions.", "small numeric feature vectors with train-only reconstruction targets", None),
     ("GR-01", "graph_learning", "community_detection", "Louvain", "networkx.community.louvain_communities", "not_applicable", "Graph topology alone has no sample-vector L-moment target; only reconsider when node or edge features are part of the declared task.", "featureless graph", None),
     ("GR-02", "graph_learning", "community_detection", "Leiden", "igraph + leidenalg community detection", "not_applicable", "Pure topology partitioning is driven by graph quality objectives; do not force a feature-statistic intervention.", "featureless graph", None),
     ("GR-03", "graph_learning", "graph_clustering", "Spectral graph clustering", "scipy.sparse.linalg.eigsh + sklearn.cluster.KMeans", "wrapper", "A moment-based selection wrapper may score node-feature groups; retain graph Laplacian and clustering reference.", "graph with numeric node features", None),
@@ -77,10 +78,25 @@ METHODS = [
 PILOT_EXPERIMENT = "cross_family_lm_synthetic_v1"
 CLASSES = {"core", "augment", "wrapper", "control", "not_applicable"}
 ROOT = Path(__file__).resolve().parents[1]
+PROTOCOL_ALGORITHM_IDS = {
+    "KMeans": "CL-01",
+    "PCA": "DR-01",
+    "FastICA": "DR-02",
+    "IsolationForest": "AD-01",
+    "LocalOutlierFactor": "AD-02",
+    "window_statistic_shift": "CD-01",
+    "KernelDensity": "DE-01",
+    "MLPRegressor_autoencoder": "DL-06",
+}
 
 
 def build_catalog() -> dict:
     pilot_manifest = json.loads((ROOT / "docs/evidence/cross-family-lm-v1/manifest.json").read_text())
+    protocol_manifest_path = ROOT / "docs/evidence/cross-family-lm-v4/manifest.json"
+    protocol_manifest = json.loads(protocol_manifest_path.read_text())
+    protocol_payload = json.loads((ROOT / protocol_manifest["result_path"]).read_text())
+    protocol_methods = {row["method"] for row in protocol_payload["methods"]}
+    assert protocol_methods == set(PROTOCOL_ALGORITHM_IDS)
     pilot_methods = {row["method"] for row in pilot_manifest["config_hashes"]}
     expected_pilot_methods = {row[-1] for row in METHODS if row[-1] is not None}
     assert expected_pilot_methods == pilot_methods
@@ -122,6 +138,24 @@ def build_catalog() -> dict:
             "limitations": (["synthetic data only", "three seeds", "not confirmatory"] if pilot else
                             ["adapter absent", "dependency and version not pinned", "no empirical result"]),
         })
+    for row in rows:
+        protocol_method = next((method for method, identifier in PROTOCOL_ALGORITHM_IDS.items()
+                                if identifier == row["algorithm_id"]), None)
+        if protocol_method is None:
+            continue
+        row["shared_protocol_v2"] = {
+            "experiment_id": protocol_manifest["experiment_id"],
+            "method": protocol_method,
+            "status": "synthetic_pilot_executed",
+            "seed_count": protocol_manifest["seed_count"],
+            "variant_observation_count": 18,
+            "manifest_sha256": hashlib.sha256(protocol_manifest_path.read_bytes()).hexdigest(),
+        }
+        if row["adapter_status"] == "planned":
+            row["adapter_status"] = "synthetic_pilot_v2_protocol"
+            row["evidence_status"] = "synthetic_3_seed_pilot"
+            row["reference_status"] = "executed_in_synthetic_pilot"
+            row["reference_fidelity"] = "named_original_branch; synthetic pilot only"
     ids = [r["algorithm_id"] for r in rows]
     assert len(rows) >= 45 and len(ids) == len(set(ids))
     assert all(r["variants"]["LM5"]["class"] in CLASSES for r in rows)
@@ -135,6 +169,8 @@ def build_catalog() -> dict:
         "candidate_algorithm_count": len(rows),
         "domain_count": len({r["domain"] for r in rows}),
         "domains": sorted({r["domain"] for r in rows}),
+        "shared_protocol_source_revision": protocol_manifest["source_revision"],
+        "shared_protocol_result_sha256": protocol_manifest["result_sha256"],
         "applicability_classes": sorted(CLASSES),
         "control_policy": {
             "MOM5_MOM10": "ordinary power-moment analogues; train-fitted, separately reported controls",
@@ -144,7 +180,10 @@ def build_catalog() -> dict:
         "implementation_summary": {
             "pilot_adapters": sum(r["adapter_status"] == "synthetic_pilot_v1" for r in rows),
             "planned_adapters": sum(r["adapter_status"] == "planned" for r in rows),
-            "pilot_scope": "9 methods, 6 families, 3 synthetic seeds; see cross-family-lm-v1 manifest",
+            "shared_protocol_adapters": sum("shared_protocol_v2" in r for r in rows),
+            "shared_protocol_variant_observations": protocol_manifest["variant_observation_count"],
+            "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
+            "shared_protocol_manifest_sha256": hashlib.sha256(protocol_manifest_path.read_bytes()).hexdigest(),
             "not_claimed": ["broad reference reproduction", "external-domain validation", "publication-level results"],
         },
         "algorithms": rows,
