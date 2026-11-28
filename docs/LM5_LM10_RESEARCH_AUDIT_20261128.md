@@ -141,11 +141,17 @@ retains every seed and convergence receipt. FastICA and MLP iteration warnings
 remain explicit in the seven-method run. The earlier unbounded real-data pilot
 is retained as superseded evidence, including its numerical failure mode.
 
-The algorithm catalog still names 61 methods, with 11 distinct methods having
-an adapter recorded in at least one synthetic or real-data scope; 50 candidate
-adapters remain planned. This method catalog does not fulfill the separate
-141 research-family ledger. Change detection is represented by the synthetic
-window-shift pilot only; Page-Hinkley and ADWIN remain unimplemented. See the
+The algorithm catalog still names 61 methods. Page-Hinkley and ADWIN now have
+unchanged River reference implementations and exploratory synthetic-stream
+adapters, bringing the distinct methods with at least one recorded adapter to
+13 and the catalog's planned rows to 48. Their 36 observations cover one
+equal-mean/equal-variance shape shift and three seeds. Page-Hinkley ORIGINAL
+detected one seed; LM5 and LM10 detected none. MOM5/MOM10 detected all three
+seeds but raised alarms before the change, while ADWIN detected none for any
+variant. Parameters were not calibrated to matched false-alarm rates. This is
+negative/mixed synthetic evidence, not real-time-series validation. The
+separate 141 research-family ledger remains incomplete. See the
 [`cross-family-real-v2`](evidence/cross-family-real-v2/REPORT.md),
-[`gmm-real-v1`](evidence/gmm-real-v1/REPORT.md), and updated
+[`gmm-real-v1`](evidence/gmm-real-v1/REPORT.md),
+[`river-change-v1`](evidence/river-change-v1/REPORT.md), and updated
 [`catalog`](CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md).

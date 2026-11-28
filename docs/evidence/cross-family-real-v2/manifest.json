@@ -5,9 +5,9 @@
   "logical_run_count": 252,
   "method_count": 7,
   "not_applicable_count": 0,
-  "report_bytes": 22775,
+  "report_bytes": 22757,
   "report_path": "docs/evidence/cross-family-real-v2/REPORT.md",
-  "report_sha256": "f040ce12899ec66a4144e31a5a0c78f71ff5f58d59c382692c51de5194dc0646",
+  "report_sha256": "30337c47e13f3c94d64c0ae324320e71e3e65f534e73d559234bc6b9d375532c",
   "result_bytes": 382188,
   "result_path": "results/cross_family_real_v2/protocol_runs.json",
   "result_sha256": "edbc84361a3461c285592276140cc484d454c43e7220b359f3963b9bf31e8cb3",
@@ -19,6 +19,6 @@
   "summary_path": "docs/evidence/cross-family-real-v2/summary.csv",
   "summary_sha256": "2b567c31b32f19a2aa1d3267a3763db8bc232a7a43087e346fc43f817e515fde",
   "summary_source_path": "scripts/summarize_real_data_protocol.py",
-  "summary_source_sha256": "eca8f8ef6114272afa3bfbf36e3895163abbe0293c68e76ac455fde2d4ef9b31",
+  "summary_source_sha256": "dea36201b9224df8ec7607ec9dd7e8ed62bb1decb7622f725ffc99deb6180e27",
   "variant_observation_count": 252
 }

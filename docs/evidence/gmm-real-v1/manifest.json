@@ -5,9 +5,9 @@
   "logical_run_count": 36,
   "method_count": 1,
   "not_applicable_count": 0,
-  "report_bytes": 9019,
+  "report_bytes": 8956,
   "report_path": "docs/evidence/gmm-real-v1/REPORT.md",
-  "report_sha256": "568de1aa33d095c0a4ffa32031a32b933cc0fd6e6432562e4d2467d6c2429052",
+  "report_sha256": "018541316717afc2b81434b65f1b7b051599c4a73bf1d8234a38e5ec1b3f5784",
   "result_bytes": 61418,
   "result_path": "results/gmm_real_v1/protocol_runs.json",
   "result_sha256": "b996db44b4001571ca3c2bf1f412a7b6ed9f69903488a62da5132c487f6e858e",
@@ -19,6 +19,6 @@
   "summary_path": "docs/evidence/gmm-real-v1/summary.csv",
   "summary_sha256": "72a3c2bf76f1fbf414dd66857b5f16ee623ab81a801974b68756aba4944a17af",
   "summary_source_path": "scripts/summarize_real_data_protocol.py",
-  "summary_source_sha256": "eca8f8ef6114272afa3bfbf36e3895163abbe0293c68e76ac455fde2d4ef9b31",
+  "summary_source_sha256": "dea36201b9224df8ec7607ec9dd7e8ed62bb1decb7622f725ffc99deb6180e27",
   "variant_observation_count": 36
 }

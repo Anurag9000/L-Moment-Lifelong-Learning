@@ -69,8 +69,13 @@ def _fmt(value):
 
 
 def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
+    version = payload["experiment_id"].rsplit("_v", 1)[-1]
+    scope = "controlled synthetic stream" if any(
+        str(spec.get("dataset_source", "")).lower().startswith("seeded ")
+        for spec in payload["datasets"].values()
+    ) else "dataset"
     lines = [
-        f"# Real-data cross-family LM protocol {payload['experiment_id'].rsplit('_v', 1)[-1]} — exploratory pilot",
+        f"# Cross-family protocol v{version} — exploratory pilot",
         "",
         f"Executed on Kakarot from source commit `{payload['source_revision']}`.",
         f"Adapter/statistics source SHA-256: `{payload['adapter_source_sha256']}`.",
@@ -81,7 +86,7 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
         f"and {manifest['seed_count']} seeds. All run/evaluator metrics are kept separate "
         "by dataset; no cross-dataset metric averaging is performed."),
         "",
-        "## Dataset provenance",
+        f"## {scope.title()} provenance",
         "",
         "| Dataset | Shape | Source description | Source record | Dataset documentation |",
         "|---|---:|---|---|---|",
@@ -89,7 +94,7 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
     for name, spec in payload["datasets"].items():
         lines.append(
             f"| {name} | {spec['dataset_shape'][0]} × {spec['dataset_shape'][1]} | "
-            f"{spec['dataset_source']} | [UCI record]({spec['dataset_source_url']}) | "
+            f"{spec['dataset_source']} | [source record]({spec['dataset_source_url']}) | "
             f"[documentation]({spec['dataset_docs']}) |"
         )
     lines.append("")
@@ -129,6 +134,10 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
         for record in payload["records"] for observation in record["observations"]
         if observation.get("metrics", {}).get("converged") is False
     )
+    has_iteration_limit_metric = any(
+        "hit_iteration_limit" in observation.get("metrics", {})
+        for record in payload["records"] for observation in record["observations"]
+    )
     iteration_limited = sum(
         observation.get("metrics", {}).get("hit_iteration_limit") is True
         for record in payload["records"] for observation in record["observations"]
@@ -143,7 +152,8 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
     nonconvergence_text = (", ".join(f"{method}: {count}" for method, count in sorted(nonconverged.items()))
                            if nonconverged else "none")
     lines.append(f"- Estimator non-convergence flags by method: {nonconvergence_text}.")
-    lines.append(f"- MLP iteration-limit flags: {iteration_limited} observations.")
+    if has_iteration_limit_metric:
+        lines.append(f"- MLP iteration-limit flags: {iteration_limited} observations.")
     if extreme_reconstruction:
         examples = ", ".join(
             f"{dataset}/{method}/{variant}={value:.3g}"
@@ -163,6 +173,29 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
         "their distributions and scales are not directly comparable."),
         "",
     ])
+    metric_names = {row["metric"] for row in rows}
+    if {"detected", "detection_delay_blocks", "stable_false_alarms"} <= metric_names:
+        lines.extend([
+            "### Change-detection outcomes",
+            "",
+            "Detection rate is the mean of the per-seed detected flag. Delay is averaged only over detected seeds; false alarms count alarms before the evaluator-only change boundary.",
+            "",
+            "| Method | Variant | Detection rate | Delay among detections (blocks) | Stable false alarms |",
+            "|---|---|---:|---:|---:|",
+        ])
+        for method in payload["methods"]:
+            for variant in sorted(EXPECTED_VARIANTS):
+                selected = [row for row in rows if row["method"] == method["method"]
+                            and row["variant"] == variant]
+                values = {row["metric"]: row for row in selected}
+                if not {"detected", "detection_delay_blocks", "stable_false_alarms"} <= values.keys():
+                    continue
+                lines.append(
+                    f"| {method['method']} | {variant} | {_fmt(values['detected']['mean'])} | "
+                    f"{_fmt(values['detection_delay_blocks']['mean'])} | "
+                    f"{_fmt(values['stable_false_alarms']['mean'])} |"
+                )
+        lines.extend([""])
     for dataset in payload["datasets"]:
         lines.extend([f"### {dataset}", "",
                       "| Method | Variant | Metric | n | Mean ± sample SD | Min | Max |",
@@ -182,11 +215,11 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
     for limitation in payload["limitations"]:
         lines.append(f"- Limitation: {limitation}")
     lines.extend([
-        ("- No result here is a publication-grade or confirmatory claim. The datasets are "
-        "small, source-specific, and the run matrix has only three seeds per cell."),
+        (f"- No result here is a publication-grade or confirmatory claim. The {scope} scope "
+        "is limited, and the run matrix has only three seeds per cell."),
         ("- The full raw run records include unique IDs, applicability, activation receipts, "
-        "config/data/evaluator/output hashes, and source/environment provenance. The manifest "
-        "also hashes the downloaded UCI files and their exact source URLs."),
+        "config/data/evaluator/output hashes, and source/environment provenance. Dataset "
+        "source-file receipts are included when the run uses downloaded files."),
         "",
         "## Artifact hashes",
         "",

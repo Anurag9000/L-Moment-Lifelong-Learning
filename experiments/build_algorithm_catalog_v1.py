@@ -98,6 +98,7 @@ REAL_DATA_ALGORITHM_IDS = {
     "MLPRegressor_autoencoder": "DL-06",
 }
 GMM_REAL_DATA_ALGORITHM_ID = "CL-03"
+RIVER_CHANGE_ALGORITHM_IDS = {"PageHinkley": "CD-02", "ADWIN": "CD-03"}
 
 
 def build_catalog() -> dict:
@@ -122,6 +123,12 @@ def build_catalog() -> dict:
     gmm_payload = json.loads((ROOT / gmm_manifest["result_path"]).read_text())
     assert {item["method"] for item in gmm_payload["methods"]} == {"GaussianMixture"}
     assert gmm_manifest["variant_observation_count"] == 36
+    river_manifest_path = ROOT / "docs/evidence/river-change-v1/manifest.json"
+    river_manifest = json.loads(river_manifest_path.read_text())
+    river_payload = json.loads((ROOT / river_manifest["result_path"]).read_text())
+    river_methods = {item["method"] for item in river_payload["methods"]}
+    assert river_methods == set(RIVER_CHANGE_ALGORITHM_IDS)
+    assert river_manifest["variant_observation_count"] == 36
     rows = []
     for (identifier, domain, family, name, reference, applicability, rationale,
          condition, pilot_name) in METHODS:
@@ -242,6 +249,40 @@ def build_catalog() -> dict:
             for item in gmm_payload["records"][0]["observations"]
         },
     }
+    river_manifest_sha = hashlib.sha256(river_manifest_path.read_bytes()).hexdigest()
+    for method, identifier in RIVER_CHANGE_ALGORITHM_IDS.items():
+        row = next(item for item in rows if item["algorithm_id"] == identifier)
+        method_records = [record for record in river_payload["records"]
+                          if record["method"] == method]
+        nonconverged = sum(
+            observation.get("metrics", {}).get("converged") is False
+            for record in method_records for observation in record["observations"]
+        )
+        row["adapter_status"] = "controlled_synthetic_pilot_v1"
+        row["reference_status"] = "river_reference_executed_on_controlled_stream"
+        row["reference_fidelity"] = f"River {river_payload['river']} {method} reference; score adapter is synthetic and exploratory"
+        row["evidence_status"] = "controlled_equal_mean_variance_shape_shift_pilot"
+        row["variants"]["ORIGINAL"]["status"] = "pilot_executed"
+        row["river_change_v1"] = {
+            "experiment_id": river_manifest["experiment_id"],
+            "status": "controlled_synthetic_three_seed_pilot_executed",
+            "method": method,
+            "reference_version": river_payload["river"],
+            "seed_count": river_manifest["seed_count"],
+            "variant_observation_count": 18,
+            "manifest_sha256": river_manifest_sha,
+            "adapter_source_sha256": river_manifest["adapter_source_sha256"],
+            "nonconverged_observations": nonconverged,
+            "variant_applicability": {
+                item["variant"]: item["applicability"]
+                for item in method_records[0]["observations"]
+            },
+        }
+        row["limitations"] = list(dict.fromkeys(row["limitations"] + [
+            "one synthetic equal-mean/equal-variance skew shift only",
+            "three seeds; detector parameters not matched by false-alarm calibration",
+            "no downstream adaptation utility or real time-series evidence",
+        ]))
     ids = [r["algorithm_id"] for r in rows]
     assert len(rows) >= 45 and len(ids) == len(set(ids))
     assert all(r["variants"]["LM5"]["class"] in CLASSES for r in rows)
@@ -261,6 +302,8 @@ def build_catalog() -> dict:
         "real_data_protocol_result_sha256": real_manifest["result_sha256"],
         "gmm_real_data_source_revision": gmm_manifest["source_revision"],
         "gmm_real_data_result_sha256": gmm_manifest["result_sha256"],
+        "river_change_source_revision": river_manifest["source_revision"],
+        "river_change_result_sha256": river_manifest["result_sha256"],
         "applicability_classes": sorted(CLASSES),
         "control_policy": {
             "MOM5_MOM10": "ordinary power-moment analogues; train-fitted, separately reported controls",
@@ -277,10 +320,13 @@ def build_catalog() -> dict:
             "real_data_protocol_variant_observations": real_manifest["variant_observation_count"],
             "gmm_real_data_adapters": 1,
             "gmm_real_data_variant_observations": gmm_manifest["variant_observation_count"],
+            "river_change_detection_adapters": len(RIVER_CHANGE_ALGORITHM_IDS),
+            "river_change_detection_variant_observations": river_manifest["variant_observation_count"],
             "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
             "shared_protocol_manifest_sha256": hashlib.sha256(protocol_manifest_path.read_bytes()).hexdigest(),
             "real_data_protocol_manifest_sha256": real_manifest_sha,
             "gmm_real_data_manifest_sha256": hashlib.sha256(gmm_manifest_path.read_bytes()).hexdigest(),
+            "river_change_manifest_sha256": river_manifest_sha,
             "not_claimed": ["broad reference reproduction", "general external-domain validation", "publication-level results"],
         },
         "algorithms": rows,

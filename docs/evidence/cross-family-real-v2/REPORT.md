@@ -1,4 +1,4 @@
-# Real-data cross-family LM protocol 2 — exploratory pilot
+# Cross-family protocol v2 — exploratory pilot
 
 Executed on Kakarot from source commit `a3fccc59532a937e86a3b624f74fcbe4bcf87f21`.
 Adapter/statistics source SHA-256: `31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74`.
@@ -9,8 +9,8 @@ The run contains **252 unique variant run IDs** across 2 datasets, 7 methods, an
 
 | Dataset | Shape | Source description | Source record | Dataset documentation |
 |---|---:|---|---|---|
-| digits | 5620 × 64 | UCI Optical Recognition of Handwritten Digits official train/test files | [UCI record](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) | [documentation](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) |
-| wine | 178 × 13 | scikit-learn bundled copy of UCI Wine Data Set | [UCI record](https://archive.ics.uci.edu/dataset/109/wine) | [documentation](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html) |
+| digits | 5620 × 64 | UCI Optical Recognition of Handwritten Digits official train/test files | [source record](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) | [documentation](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) |
+| wine | 178 × 13 | scikit-learn bundled copy of UCI Wine Data Set | [source record](https://archive.ics.uci.edu/dataset/109/wine) | [documentation](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html) |
 
 Wine is scikit-learn's bundled copy of UCI Wine and uses a fixed seed-specific stratified split. Digits uses the official UCI optdigits.tra and optdigits.tes partitions without reshuffling; those partitions were collected from disjoint groups of contributors. Each seed uses 800 rows sampled without replacement from the official training partition using indices independent of target values, while retaining the complete official test partition. Features are standardized using only the training partition. Target arrays are not passed to estimator adapters; Wine targets affect only split stratification and held-out scoring.
 
@@ -268,11 +268,11 @@ Values are mean ± sample SD across the three seeds. `summary.csv` includes n, m
 - Limitation: Moment interventions are generic train-fitted feature augmentation or a fixed density-bandwidth wrapper, not canonical adaptations.
 - Limitation: The change-detection family remains evaluated only on the earlier synthetic controlled stream, not a real time series.
 - Limitation: Large-scale vision, graph, NLP, generative, temporal, and self-supervised methods remain unimplemented or unvalidated.
-- No result here is a publication-grade or confirmatory claim. The datasets are small, source-specific, and the run matrix has only three seeds per cell.
-- The full raw run records include unique IDs, applicability, activation receipts, config/data/evaluator/output hashes, and source/environment provenance. The manifest also hashes the downloaded UCI files and their exact source URLs.
+- No result here is a publication-grade or confirmatory claim. The dataset scope is limited, and the run matrix has only three seeds per cell.
+- The full raw run records include unique IDs, applicability, activation receipts, config/data/evaluator/output hashes, and source/environment provenance. Dataset source-file receipts are included when the run uses downloaded files.
 
 ## Artifact hashes
 
 - Raw result: `results/cross_family_real_v2/protocol_runs.json`
 - Raw SHA-256: `edbc84361a3461c285592276140cc484d454c43e7220b359f3963b9bf31e8cb3`
-- Summary source: `scripts/summarize_real_data_protocol.py` (SHA-256 `eca8f8ef6114272afa3bfbf36e3895163abbe0293c68e76ac455fde2d4ef9b31`).
+- Summary source: `scripts/summarize_real_data_protocol.py` (SHA-256 `dea36201b9224df8ec7607ec9dd7e8ed62bb1decb7622f725ffc99deb6180e27`).

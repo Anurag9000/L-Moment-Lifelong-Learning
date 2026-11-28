@@ -26,7 +26,18 @@ MLPRegressor autoencoder. Per-method status and the protocol manifest hash are
 in the JSON catalog. The complete run report and seed-level statistics are in
 [`docs/evidence/cross-family-lm-v4/REPORT.md`](evidence/cross-family-lm-v4/REPORT.md).
 
-The remaining 50 rows are candidate adapter contracts. Their reference API
+The machine catalog now has a further controlled synthetic change-detection
+pilot for River Page-Hinkley and ADWIN (36 variant observations: two detectors,
+six variants, three seeds). The reference detectors are unchanged; moment
+variants replace only the causal scalar score supplied to them. Page-Hinkley
+detected the shift in 1/3 ORIGINAL seeds and 0/3 LM5/LM10 seeds; MOM5/MOM10
+detected 3/3 but also raised pre-change alarms. ADWIN detected no shift for any
+variant in this short stream. This is a negative/mixed result, with one shift
+type, three seeds, fixed detector parameters that were not calibrated to equal
+false-alarm rates, and no real time-series or downstream adaptation evidence.
+See [`docs/evidence/river-change-v1/REPORT.md`](evidence/river-change-v1/REPORT.md).
+
+The remaining 48 rows are candidate adapter contracts. Their reference API
 identifies the intended original baseline; it does not assert that the
 dependency is installed, pinned, or validated in this repository. Before an
 adapter is implemented, pin the dependency and method version, record the

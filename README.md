@@ -70,8 +70,10 @@ The [cross-domain algorithm catalog v1](docs/CROSS_DOMAIN_ALGORITHM_CATALOG_V1.m
 tracks 61 candidate methods across 10 domains. The legacy v1 pilot covers nine
 methods; the shared-protocol pilot covers eight methods, including one newly
 catalogued MLPRegressor autoencoder. The real-data pilots cover seven methods
-plus a separate GaussianMixture run. Fifty other catalog rows remain
-planned and do not imply implementation. Read the
+plus a separate GaussianMixture run. Page-Hinkley and ADWIN now have a
+controlled synthetic stream pilot, with mixed/negative outcomes and no
+real-time-series validation. Forty-eight other catalog rows remain planned
+and do not imply implementation. Read the
 [legacy pilot report](docs/evidence/cross-family-lm-v1/REPORT.md) and the
 [shared-protocol report](docs/evidence/cross-family-lm-v4/REPORT.md).
 The seven-method real-data protocol v2 pilot adds Wine and official UCI
@@ -80,6 +82,8 @@ exploratory, and convergence/iteration-limit flags are retained in its
 [report](docs/evidence/cross-family-real-v2/REPORT.md).
 GaussianMixture has its own matched real-data report at
 [gmm-real-v1](docs/evidence/gmm-real-v1/REPORT.md).
+The [River change-detection pilot](docs/evidence/river-change-v1/REPORT.md)
+records detection delay, pre-change alarms, and all six variants per detector.
 New adapters can use the shared `lmoment_lifelong.benchmark_protocol` record
 contract for stable data/config hashes and variant activation metadata.
 
