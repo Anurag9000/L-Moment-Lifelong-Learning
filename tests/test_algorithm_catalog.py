@@ -1,0 +1,39 @@
+import importlib.util
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+_BUILDER = ROOT / "experiments/build_algorithm_catalog_v1.py"
+_SPEC = importlib.util.spec_from_file_location("build_algorithm_catalog_v1", _BUILDER)
+builder = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(builder)
+
+
+def test_cross_domain_catalog_is_noninflated_and_regenerable():
+    path = ROOT / "experiments/cross_domain_algorithm_catalog_v1.json"
+    catalog = json.loads(path.read_text())
+    assert catalog == builder.build_catalog()
+    assert catalog["candidate_algorithm_count"] == len(catalog["algorithms"]) == 60
+    assert catalog["domain_count"] == len(catalog["domains"]) == 10
+
+    ids = [row["algorithm_id"] for row in catalog["algorithms"]]
+    assert len(ids) == len(set(ids))
+    pilot = [row for row in catalog["algorithms"]
+             if row["adapter_status"] == "synthetic_pilot_v1"]
+    planned = [row for row in catalog["algorithms"] if row["adapter_status"] == "planned"]
+    assert len(pilot) == 9
+    assert len(planned) == 51
+    assert all(row["evidence_status"] == "not_run" for row in planned)
+    for row in catalog["algorithms"]:
+        for variant in ("LM5", "LM10", "MOM5", "MOM10", "NAIVE"):
+            assert row["variants"][variant]["class"] in builder.CLASSES
+
+
+def test_pure_topology_algorithms_are_not_forced_into_moment_variants():
+    catalog = json.loads((ROOT / "experiments/cross_domain_algorithm_catalog_v1.json").read_text())
+    rows = {row["algorithm"]: row for row in catalog["algorithms"]}
+    for method in ("Louvain", "Leiden"):
+        assert rows[method]["variants"]["LM5"]["class"] == "not_applicable"
+        assert rows[method]["variants"]["LM10"]["class"] == "not_applicable"
+        assert rows[method]["variants"]["LM5"]["input_condition"] == "featureless graph"

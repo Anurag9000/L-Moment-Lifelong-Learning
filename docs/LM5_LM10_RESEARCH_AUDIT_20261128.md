@@ -89,7 +89,13 @@ and expose adapters with fixed data splits, seeds, preprocessing, budgets,
 and metric protocols. Run ORIGINAL, LM5, LM10, ordinary-MOM5/MOM10 and a
 declared naive control only where the intervention is meaningful. Record
 inapplicable cells rather than forcing a moment-based modification. This
-catalog is a staged scope; it is not yet an implemented or executed benchmark.
+catalog is a staged scope, not a completed benchmark. The first synthetic
+cross-family pilot has now executed nine methods in six task families for
+three seeds. A separate bounded catalog v1 names 60 candidate algorithms over
+10 domains: nine pilot methods and 51 planned adapters. See
+[`docs/CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md`](CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md)
+and its JSON ledger. The 51 planned rows are not implemented reference
+adapters, and the synthetic pilot is not external-domain validation.
 
 ## Scalable artifact policy
 

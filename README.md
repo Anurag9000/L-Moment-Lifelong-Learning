@@ -66,6 +66,12 @@ To enumerate immutable paired-seed smoke jobs, use `lmoment-sweep --studies E01 
 
 See [research plan](docs/RESEARCH_PLAN.md) for mechanism-by-mechanism completion criteria and the [limitations ledger](docs/IMPLEMENTATION_STATUS.md) for truthful current support.
 
+The [cross-domain algorithm catalog v1](docs/CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md)
+tracks 60 candidate methods across 10 domains. Nine have synthetic pilot
+adapters; the other 51 are planned and do not imply implementation. The pilot
+results and applicability decisions are recorded in
+[`docs/evidence/cross-family-lm-v1/REPORT.md`](docs/evidence/cross-family-lm-v1/REPORT.md).
+
 ## CIFAR-10 reference-experiment runners (E01--E14)
 
 The optional trainable CIFAR-10 reference suite adds `lmoment-cifar10` and `lmoment-cifar10-report`. See [CIFAR-10 execution and caveats](docs/CIFAR10_EXECUTION.md) and [remaining research closure](docs/CIFAR10_REMAINING.md). The fourteen experiment IDs are *reference/diagnostic* variants; they do not indicate that the 141 planned families or original published baselines are complete. No CIFAR-10 dataset or GPU result is bundled.

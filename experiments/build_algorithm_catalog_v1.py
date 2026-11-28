@@ -1,0 +1,163 @@
+"""Build the first cross-domain algorithm catalog without implying coverage.
+
+Each row is a candidate baseline contract. Only rows explicitly linked to the
+synthetic pilot have an executed adapter; all other adapters remain planned.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+
+# id, domain, task family, canonical method, reference API, applicability,
+# rationale, input condition, pilot method name
+METHODS = [
+    ("CL-01", "classical_ml", "clustering", "KMeans", "sklearn.cluster.KMeans", "augment", "Append train-fitted L-shape features while preserving Euclidean KMeans and its original branch.", "numeric feature vectors", "KMeans"),
+    ("CL-02", "classical_ml", "clustering", "MiniBatchKMeans", "sklearn.cluster.MiniBatchKMeans", "augment", "Use a matched train-fitted feature augmentation; preserve mini-batch updates and initialization.", "numeric feature vectors", None),
+    ("CL-03", "classical_ml", "clustering", "GaussianMixture", "sklearn.mixture.GaussianMixture", "augment", "Augment input coordinates; keep the original covariance model and EM objective intact.", "numeric feature vectors", None),
+    ("CL-04", "classical_ml", "clustering", "AgglomerativeClustering", "sklearn.cluster.AgglomerativeClustering", "augment", "Augment numeric inputs under a declared metric; preserve linkage and cut rule.", "numeric feature vectors", None),
+    ("CL-05", "classical_ml", "clustering", "SpectralClustering", "sklearn.cluster.SpectralClustering", "augment", "Apply moments only through declared input features; preserve affinity construction and eigensolver.", "numeric features and fixed affinity protocol", None),
+    ("CL-06", "classical_ml", "clustering", "DBSCAN", "sklearn.cluster.DBSCAN", "augment", "Refit distance scale on training data after feature augmentation; report noise coverage.", "numeric feature vectors", None),
+    ("CL-07", "classical_ml", "clustering", "OPTICS", "sklearn.cluster.OPTICS", "augment", "Preserve reachability ordering and report the exact cluster extraction rule.", "numeric feature vectors", None),
+    ("CL-08", "classical_ml", "clustering", "Birch", "sklearn.cluster.Birch", "augment", "Keep the clustering-feature-tree update rule; report memory and threshold selection.", "numeric feature vectors", None),
+    ("CL-09", "classical_ml", "clustering", "MeanShift", "sklearn.cluster.MeanShift", "augment", "Use a matched bandwidth procedure after the declared feature transform.", "numeric feature vectors", None),
+    ("CL-10", "classical_ml", "clustering", "AffinityPropagation", "sklearn.cluster.AffinityPropagation", "augment", "Preserve preference and damping selection, fitted without evaluation labels.", "numeric feature vectors", None),
+    ("DR-01", "representation", "dimensionality_reduction", "PCA", "sklearn.decomposition.PCA", "wrapper", "L-moments may rank or select a PCA representation; the covariance-eigenvector reference remains unchanged.", "numeric feature vectors", "PCA"),
+    ("DR-02", "representation", "dimensionality_reduction", "FastICA", "sklearn.decomposition.FastICA", "wrapper", "L-moments may select components or score held-out projections; do not replace the ICA objective silently.", "numeric feature vectors", "FastICA"),
+    ("DR-03", "representation", "dimensionality_reduction", "KernelPCA", "sklearn.decomposition.KernelPCA", "wrapper", "Use L-moments only for declared component selection or downstream features; preserve the kernel eigensystem.", "numeric feature vectors and fixed kernel", None),
+    ("DR-04", "representation", "dimensionality_reduction", "SparsePCA", "sklearn.decomposition.SparsePCA", "wrapper", "Keep the sparse reconstruction objective and evaluate any moment-based component-selection wrapper separately.", "numeric feature vectors", None),
+    ("DR-05", "representation", "dimensionality_reduction", "NMF", "sklearn.decomposition.NMF", "wrapper", "Preserve nonnegative factorization; moments may select components only when input constraints hold.", "nonnegative numeric features", None),
+    ("DR-06", "representation", "dimensionality_reduction", "TruncatedSVD", "sklearn.decomposition.TruncatedSVD", "wrapper", "Retain the low-rank reference and restrict moment use to downstream feature selection.", "sparse or numeric feature matrix", None),
+    ("AD-01", "anomaly_detection", "outlier_detection", "IsolationForest", "sklearn.ensemble.IsolationForest", "augment", "Append train-fitted distribution-shape features and preserve the tree isolation score.", "numeric feature vectors with held-out anomaly labels", "IsolationForest"),
+    ("AD-02", "anomaly_detection", "outlier_detection", "LocalOutlierFactor novelty", "sklearn.neighbors.LocalOutlierFactor(novelty=True)", "augment", "Preserve neighborhood scoring; fit all transforms and reference neighborhoods on training data only.", "numeric feature vectors with train and held-out splits", "LocalOutlierFactor"),
+    ("AD-03", "anomaly_detection", "outlier_detection", "OneClassSVM", "sklearn.svm.OneClassSVM", "augment", "Keep the one-class margin objective and tune kernel parameters on a separate validation split.", "numeric feature vectors", None),
+    ("AD-04", "anomaly_detection", "outlier_detection", "EllipticEnvelope", "sklearn.covariance.EllipticEnvelope", "augment", "Preserve robust covariance fitting and distinguish moment features from robust location/scatter.", "numeric feature vectors with adequate support", None),
+    ("AD-05", "anomaly_detection", "outlier_detection", "HBOS", "pyod.models.hbos.HBOS", "augment", "Keep the histogram score intact; moment features must be fitted on normal training data only.", "numeric feature vectors", None),
+    ("AD-06", "anomaly_detection", "outlier_detection", "ECOD", "pyod.models.ecod.ECOD", "augment", "Preserve empirical tail scoring and compare feature augmentation under matched calibration.", "numeric feature vectors", None),
+    ("CD-01", "change_detection", "stream_monitoring", "Window statistic shift pilot", "experiments/cross_family_lm_benchmark.py:window_statistic_shift", "wrapper", "Compare windows with L-shape statistics while matching window, threshold calibration, and alarm policy.", "ordered numeric streams with known change times", "window_statistic_shift"),
+    ("CD-02", "change_detection", "stream_monitoring", "Page-Hinkley", "river.drift.PageHinkley", "wrapper", "Use an L-moment discrepancy as a separately calibrated gate; preserve the Page-Hinkley baseline.", "ordered scalar or vector residual stream", None),
+    ("CD-03", "change_detection", "stream_monitoring", "ADWIN", "river.drift.ADWIN", "wrapper", "Keep adaptive-window logic intact; compare moment alarms at matched false-alarm targets.", "ordered scalar or vector stream", None),
+    ("CD-04", "change_detection", "stream_monitoring", "DDM", "river.drift.binary.DDM", "wrapper", "Apply only to a declared error stream or augment its inputs; do not reinterpret the Bernoulli detector as a vector test.", "ordered binary error stream", None),
+    ("CD-05", "change_detection", "stream_monitoring", "EDDM", "river.drift.binary.EDDM", "wrapper", "Preserve error-distance detector state; use moments only on a separately declared residual window.", "ordered binary error stream", None),
+    ("CD-06", "change_detection", "stream_monitoring", "KSWIN", "river.drift.KSWIN", "wrapper", "Retain the rank-based window test and calibrate any L-moment wrapper independently.", "ordered scalar stream", None),
+    ("CD-07", "change_detection", "stream_monitoring", "CUSUM", "custom reference: two-sided tabular CUSUM", "wrapper", "Keep cumulative-sum recursion fixed; test an L-moment trigger as a separate decision channel.", "ordered residual stream with fixed reference target", None),
+    ("DE-01", "density_estimation", "density_model", "KernelDensity", "sklearn.neighbors.KernelDensity", "augment", "Use train-only L-shape information to choose or augment bandwidth features; retain held-out log-density scoring.", "numeric samples with a fixed train/validation/test split", "KernelDensity"),
+    ("DE-02", "density_estimation", "density_model", "Gaussian KDE", "scipy.stats.gaussian_kde", "core", "Fit or diagnose a distribution under explicit support and bandwidth assumptions using L-moment constraints.", "continuous numeric samples and non-singular covariance", None),
+    ("DE-03", "density_estimation", "density_model", "Gaussian mixture density", "sklearn.mixture.GaussianMixture.score_samples", "augment", "Retain the mixture likelihood and compare moment-based initialization or calibration as a separate adapter.", "numeric samples with fixed component-selection protocol", None),
+    ("DE-04", "density_estimation", "density_model", "Bayesian Gaussian mixture", "sklearn.mixture.BayesianGaussianMixture.score_samples", "augment", "Preserve variational mixture inference; test moment-based priors or features without changing the baseline silently.", "numeric samples with fixed prior and component cap", None),
+    ("DE-05", "density_estimation", "density_model", "Multivariate histogram density", "numpy.histogramdd", "control", "Use as a coarse density control; L-moments can summarize bins but do not replace the histogram estimator.", "low-dimensional numeric support", None),
+    ("SU-01", "classical_ml", "supervised_prediction", "LogisticRegression", "sklearn.linear_model.LogisticRegression", "augment", "Append train-fitted class-conditional moment summaries or features; keep train/test separation strict.", "labeled training data and fixed feature representation", None),
+    ("SU-02", "classical_ml", "supervised_prediction", "RandomForestClassifier", "sklearn.ensemble.RandomForestClassifier", "augment", "Use moment features as additional inputs; preserve forest fitting and matched tuning budgets.", "labeled training data", None),
+    ("SU-03", "classical_ml", "supervised_prediction", "SVC", "sklearn.svm.SVC", "augment", "Keep the margin method and tune its kernel on validation only after any feature augmentation.", "labeled training data", None),
+    ("SU-04", "classical_ml", "supervised_prediction", "GaussianNB", "sklearn.naive_bayes.GaussianNB", "augment", "Compare explicit distribution summaries while retaining the Gaussian conditional reference.", "labeled training data", None),
+    ("SU-05", "classical_ml", "supervised_prediction", "HistGradientBoostingClassifier", "sklearn.ensemble.HistGradientBoostingClassifier", "augment", "Add fixed train-fitted statistics as features; do not change tree split objectives.", "labeled tabular or embedding data", None),
+    ("DL-01", "deep_learning", "neural_prediction", "MLPClassifier", "sklearn.neural_network.MLPClassifier", "augment", "Append standardized train-fitted L-moment features; match architecture, optimizer, and update budget.", "small labeled numeric dataset", "MLPClassifier"),
+    ("DL-02", "deep_learning", "representation_learning", "TorchAutoencoder", "experiments/cross_family_lm_benchmark.py:TorchAutoencoder", "augment", "Test auxiliary moment features or loss while preserving the original reconstruction objective and reporting input-dimension effects.", "small numeric feature stream", "TorchAutoencoder"),
+    ("DL-03", "deep_learning", "representation_learning", "Variational autoencoder", "custom PyTorch VAE reference (planned)", "augment", "Use an explicit distributional regularizer or encoder features; preserve the evidence lower bound baseline.", "small numeric or image representation with fixed decoder budget", None),
+    ("DL-04", "deep_learning", "deep_clustering", "DeepCluster", "custom PyTorch DeepCluster reference (planned)", "augment", "Add moment constraints only to a declared clustering or representation objective; preserve pseudo-label updates.", "unlabeled image/feature dataset", None),
+    ("DL-05", "deep_learning", "contrastive_learning", "SimCLR", "custom PyTorch SimCLR reference (planned)", "augment", "Test moment matching as an auxiliary embedding-distribution term while retaining NT-Xent and augmentations.", "unlabeled image dataset with fixed views", None),
+    ("GR-01", "graph_learning", "community_detection", "Louvain", "networkx.community.louvain_communities", "not_applicable", "Graph topology alone has no sample-vector L-moment target; only reconsider when node or edge features are part of the declared task.", "featureless graph", None),
+    ("GR-02", "graph_learning", "community_detection", "Leiden", "igraph + leidenalg community detection", "not_applicable", "Pure topology partitioning is driven by graph quality objectives; do not force a feature-statistic intervention.", "featureless graph", None),
+    ("GR-03", "graph_learning", "graph_clustering", "Spectral graph clustering", "scipy.sparse.linalg.eigsh + sklearn.cluster.KMeans", "wrapper", "A moment-based selection wrapper may score node-feature groups; retain graph Laplacian and clustering reference.", "graph with numeric node features", None),
+    ("GR-04", "graph_learning", "node_classification", "GCN", "torch_geometric.nn.GCNConv", "augment", "Use numeric node features or an auxiliary group-distribution loss; preserve message passing and split masks.", "graph with numeric node features and leakage-safe masks", None),
+    ("GR-05", "graph_learning", "node_classification", "GraphSAGE", "torch_geometric.nn.SAGEConv", "augment", "Test statistics on sampled neighborhood features; preserve sampling and inductive evaluation protocol.", "graph with numeric node features and inductive split", None),
+    ("NL-01", "natural_language", "document_clustering", "TF-IDF + KMeans", "sklearn.feature_extraction.text.TfidfVectorizer + sklearn.cluster.KMeans", "augment", "Apply train-fitted moment summaries to document embeddings or declared sparse features; preserve tokenizer/vocabulary split.", "text documents with train-only vocabulary", None),
+    ("NL-02", "natural_language", "topic_modeling", "LatentDirichletAllocation", "sklearn.decomposition.LatentDirichletAllocation", "not_applicable", "Topic-count and word-count likelihoods are discrete; continuous L-moment feature augmentation requires a separately stated embedding task.", "raw count topic model", None),
+    ("NL-03", "natural_language", "topic_modeling", "BERTopic", "bertopic.BERTopic", "augment", "Test moments on document embeddings or topic embedding groups; preserve embedding, clustering, and c-TF-IDF stages.", "documents with fixed embedding model and training corpus", None),
+    ("NL-04", "natural_language", "embedding_model", "Word2Vec + clustering", "gensim.models.Word2Vec", "augment", "Use moment summaries over token/context embeddings; retain vocabulary and negative-sampling controls.", "tokenized text with fixed train vocabulary", None),
+    ("GN-01", "generative_modeling", "generative_model", "GAN", "custom PyTorch GAN reference (planned)", "augment", "Compare L-moment feature matching as an auxiliary loss to the unchanged adversarial objective.", "continuous generated features with fixed critic and data split", None),
+    ("GN-02", "generative_modeling", "generative_model", "Normalizing flow", "nflows (planned reference adapter)", "augment", "Use moment matching only as an auxiliary fit diagnostic or loss; retain exact likelihood objective.", "continuous data and invertible architecture", None),
+    ("GN-03", "generative_modeling", "generative_model", "DDPM", "custom PyTorch denoising diffusion reference (planned)", "augment", "Evaluate moment constraints on denoised feature distributions separately from the noise-prediction baseline.", "continuous features or small images with fixed noise schedule", None),
+    ("TS-01", "temporal_modeling", "sequence_model", "GaussianHMM", "hmmlearn.hmm.GaussianHMM", "augment", "Add state-conditioned residual or emission summaries without changing the HMM transition contract.", "ordered continuous sequence with fixed state-selection policy", None),
+    ("TS-02", "temporal_modeling", "forecasting", "ARIMA", "statsmodels.tsa.arima.model.ARIMA", "wrapper", "Use moments on rolling forecast residual windows as a monitoring wrapper; preserve ARIMA fitting.", "ordered univariate time series", None),
+    ("TS-03", "temporal_modeling", "state_estimation", "Kalman filter", "filterpy.kalman.KalmanFilter (planned adapter)", "not_applicable", "Linear-Gaussian state updates are defined by first and second moments; higher orders are not an automatic replacement.", "linear-Gaussian state-space model", None),
+    ("TS-04", "temporal_modeling", "forecasting", "LSTM forecaster", "custom PyTorch LSTM reference (planned)", "augment", "Test window-distribution features or a separate moment loss; preserve sequence order and forecasting horizon.", "ordered numeric sequences with fixed train/validation/test times", None),
+]
+
+PILOT_EXPERIMENT = "cross_family_lm_synthetic_v1"
+CLASSES = {"core", "augment", "wrapper", "control", "not_applicable"}
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def build_catalog() -> dict:
+    pilot_manifest = json.loads((ROOT / "docs/evidence/cross-family-lm-v1/manifest.json").read_text())
+    pilot_methods = {row["method"] for row in pilot_manifest["config_hashes"]}
+    expected_pilot_methods = {row[-1] for row in METHODS if row[-1] is not None}
+    assert expected_pilot_methods == pilot_methods
+    assert len(expected_pilot_methods) == 9
+    rows = []
+    for (identifier, domain, family, name, reference, applicability, rationale,
+         condition, pilot_name) in METHODS:
+        pilot = pilot_name is not None
+        applicability_record = {
+            "class": applicability,
+            "rationale": rationale,
+            "input_condition": condition,
+        }
+        rows.append({
+            "algorithm_id": identifier,
+            "domain": domain,
+            "task_family": family,
+            "algorithm": name,
+            "original_reference": reference,
+            "reference_status": ("executed_in_synthetic_pilot" if pilot
+                                 else "catalogued_not_yet_implemented_or_pinned"),
+            "reference_fidelity": ("named_original_branch; synthetic pilot only" if pilot
+                                   else "contract only; implementation and version pin required"),
+            "adapter_status": ("synthetic_pilot_v1" if pilot else "planned"),
+            "pilot_experiment": PILOT_EXPERIMENT if pilot else None,
+            "pilot_method": pilot_name,
+            "variants": {
+                "ORIGINAL": {"class": "reference", "status": "pilot_executed" if pilot else "planned"},
+                "LM5": applicability_record,
+                "LM10": {**applicability_record},
+                "MOM5": {"class": "control" if applicability != "not_applicable" else "not_applicable",
+                         "rationale": "ordinary raw-moment analogue; fit on training data only" if applicability != "not_applicable" else rationale},
+                "MOM10": {"class": "control" if applicability != "not_applicable" else "not_applicable",
+                          "rationale": "ordinary raw-moment analogue; fit on training data only" if applicability != "not_applicable" else rationale},
+                "NAIVE": {"class": "control" if applicability != "not_applicable" else "not_applicable",
+                          "rationale": "declared naive statistic replacement/feature power control" if applicability != "not_applicable" else rationale},
+            },
+            "evidence_status": "synthetic_3_seed_pilot" if pilot else "not_run",
+            "limitations": (["synthetic data only", "three seeds", "not confirmatory"] if pilot else
+                            ["adapter absent", "dependency and version not pinned", "no empirical result"]),
+        })
+    ids = [r["algorithm_id"] for r in rows]
+    assert len(rows) >= 45 and len(ids) == len(set(ids))
+    assert all(r["variants"]["LM5"]["class"] in CLASSES for r in rows)
+    return {
+        "schema": 1,
+        "catalog_id": "cross_domain_algorithm_catalog_v1",
+        "scope": "bounded first-pass candidate catalog; not an exhaustive enumeration of all ML methods",
+        "pilot_source_revision": pilot_manifest["source_commit"],
+        "pilot_manifest_sha256": hashlib.sha256(
+            (ROOT / "docs/evidence/cross-family-lm-v1/manifest.json").read_bytes()).hexdigest(),
+        "candidate_algorithm_count": len(rows),
+        "domain_count": len({r["domain"] for r in rows}),
+        "domains": sorted({r["domain"] for r in rows}),
+        "applicability_classes": sorted(CLASSES),
+        "control_policy": {
+            "MOM5_MOM10": "ordinary power-moment analogues; train-fitted, separately reported controls",
+            "NAIVE": "declared naive moment replacement or power-feature control; method-specific rationale required",
+            "not_applicable": "record the reason and input condition; do not force a moment variant",
+        },
+        "implementation_summary": {
+            "pilot_adapters": sum(r["adapter_status"] == "synthetic_pilot_v1" for r in rows),
+            "planned_adapters": sum(r["adapter_status"] == "planned" for r in rows),
+            "pilot_scope": "9 methods, 6 families, 3 synthetic seeds; see cross-family-lm-v1 manifest",
+            "not_claimed": ["broad reference reproduction", "external-domain validation", "publication-level results"],
+        },
+        "algorithms": rows,
+    }
+
+
+def main() -> None:
+    path = Path(__file__).with_name("cross_domain_algorithm_catalog_v1.json")
+    payload = build_catalog()
+    path.write_text(json.dumps(payload, indent=2) + "\n")
+    print(f"wrote {payload['candidate_algorithm_count']} candidate algorithms across {payload['domain_count']} domains")
+
+
+if __name__ == "__main__":
+    main()
