@@ -81,3 +81,16 @@ def test_discovery_report_requires_causal_metrics_and_flags_configuration():
     assert result["mechanism_active"] is False
     assert result["configuration_comparable"] is False
     assert result["configuration_differences"] == ["order"]
+
+
+def test_saved_discovery_metric_helpers_name_full_and_covered_accuracy():
+    from lmoment_lifelong.cifar10_suite import _cluster_metrics as suite_metrics
+    from lmoment_lifelong.cifar10_advanced import _cluster_metrics as advanced_metrics
+
+    y = np.array([0, 0, 1, 1])
+    p = np.array([10, 10, -1, 20])
+    for scorer in (suite_metrics, advanced_metrics):
+        result = scorer(y, p, {10: 0, 20: 1})
+        assert result["full_mapped_accuracy"] == 0.75
+        assert result["covered_mapped_accuracy"] == 1.0
+        assert result["coverage"] == 0.75

@@ -389,8 +389,12 @@ def _cluster_metrics(truth, predictions, mapping=None):
         mapping = _cluster_alignment(truth, predictions)
     covered = predictions >= 0
     mapped = np.asarray([mapping.get(int(p), -1) for p in predictions])
-    return {"fixed_mapping_accuracy": float(np.mean(mapped == truth)),
-            "covered_accuracy": float(np.mean(mapped[covered] == truth[covered])) if covered.any() else 0.,
+    full_accuracy = float(np.mean(mapped == truth))
+    covered_accuracy = float(np.mean(mapped[covered] == truth[covered])) if covered.any() else 0.
+    return {"fixed_mapping_accuracy": full_accuracy,
+            "full_mapped_accuracy": full_accuracy,
+            "covered_accuracy": covered_accuracy,
+            "covered_mapped_accuracy": covered_accuracy,
             "coverage": float(np.mean(covered)),
             "ari": float(adjusted_rand_score(truth[covered], predictions[covered])) if covered.sum() >= 2 else 0.,
             "nmi": float(normalized_mutual_info_score(truth[covered], predictions[covered])) if covered.sum() >= 2 else 0.,

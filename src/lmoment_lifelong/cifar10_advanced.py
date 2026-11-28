@@ -137,6 +137,8 @@ def _cluster_metrics(y, p, mapping=None):
     correct = (mapped == truth)
     return {
         "fixed_mapping_accuracy": float(correct.mean()),
+        "full_mapped_accuracy": float(correct.mean()),
+        "covered_mapped_accuracy": float(correct[cover].mean()) if cover.any() else 0.0,
         "coverage": float(cover.mean()),
         "discovered_clusters": int(np.unique(pseudo[cover]).size),
         "ari_covered": float(adjusted_rand_score(truth[cover], pseudo[cover]))

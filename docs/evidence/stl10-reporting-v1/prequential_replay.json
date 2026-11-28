@@ -1,0 +1,148 @@
+{
+  "audit_id": "stl10_prequential_replay_v1",
+  "audit_source_commit": "d16c04e819e1c6a3cbed3b356d29b82d7a3c1221",
+  "comparison_path": "results/stl10_baseline_independent_v1/best_vs_best_comparison.json",
+  "comparison_sha256": "d2bb5ed2b30ba3d6fac9b7b59573bf7f919523254d2a10f9f9ff7322ff058133",
+  "historical_artifacts_modified": false,
+  "records": [
+    {
+      "corrected_prequential_metrics": {
+        "abstentions": 3653,
+        "ari": 0.6090806218036908,
+        "coverage": 0.08675,
+        "covered_mapped_accuracy": 0.590778097982709,
+        "full_mapped_accuracy": 0.05125,
+        "mapping_protocol": "one_to_one_hungarian_refit_from_prior_emissions_only",
+        "nmi": 0.8343774975642619,
+        "predictions_scored_before_current_label_reveal": true
+      },
+      "feature_partition_sizes": {
+        "test": 8000,
+        "train": 4000,
+        "validation": 1000
+      },
+      "historical_posthoc_metric_reproduction": {
+        "ari": true,
+        "coverage": true,
+        "full_mapped_accuracy": true,
+        "nmi": true
+      },
+      "historical_result_path": "results/stl10_baseline_independent_v1/final/O-E02/runs/original/E02/e489c1c55da3_seed0/result.json",
+      "historical_result_sha256": "3159554cc03fc5cdbe2f9147d845cb86448857fcb60197c3852a32bf776220c4",
+      "historical_source_commit": "c58f0a6a99e831994e0c015127dc63011f32ce9a",
+      "method": "baseline",
+      "prequential_partition": "training feature stream; evaluator labels scored online",
+      "raw_emissions_replay_matches_final_alias_historical_predictions": true,
+      "split_manifest_path": "results/stl10_baseline_independent_v1/final/O-E02/runs/original/E02/e489c1c55da3_seed0/split_manifest.json",
+      "split_manifest_sha256": "0bad359e2c069b3076c89414c385f17bc4df5ad9fe85b7baf2372e4eb502c577",
+      "split_match_verified": true,
+      "stream_labels_and_order_match": true,
+      "track": "O-E02"
+    },
+    {
+      "corrected_prequential_metrics": {
+        "abstentions": 3938,
+        "ari": 0.42014013917216864,
+        "coverage": 0.0155,
+        "covered_mapped_accuracy": 0.3387096774193548,
+        "full_mapped_accuracy": 0.00525,
+        "mapping_protocol": "one_to_one_hungarian_refit_from_prior_emissions_only",
+        "nmi": 0.7482957273158063,
+        "predictions_scored_before_current_label_reveal": true
+      },
+      "feature_partition_sizes": {
+        "test": 8000,
+        "train": 4000,
+        "validation": 1000
+      },
+      "historical_posthoc_metric_reproduction": {
+        "ari": true,
+        "coverage": true,
+        "full_mapped_accuracy": true,
+        "nmi": true
+      },
+      "historical_result_path": "results/stl10_hypothesis26_multifidelity_v4/final/O-E02/runs/original/E02/9abb3906e907_seed0/result.json",
+      "historical_result_sha256": "595a05932298aba1a25d45b4fc2bb7fbefddd64afd581bdceda5ed1962c63c3b",
+      "historical_source_commit": "1de53e241edab2fc1c3f3800e57fb829b18f1abe",
+      "method": "lmoment",
+      "prequential_partition": "training feature stream; evaluator labels scored online",
+      "raw_emissions_replay_matches_final_alias_historical_predictions": true,
+      "split_manifest_path": "results/stl10_hypothesis26_multifidelity_v4/final/O-E02/runs/original/E02/9abb3906e907_seed0/split_manifest.json",
+      "split_manifest_sha256": "0bad359e2c069b3076c89414c385f17bc4df5ad9fe85b7baf2372e4eb502c577",
+      "split_match_verified": true,
+      "stream_labels_and_order_match": true,
+      "track": "O-E02"
+    },
+    {
+      "corrected_prequential_metrics": {
+        "abstentions": 3919,
+        "ari": 0.8187082621878968,
+        "coverage": 0.02025,
+        "covered_mapped_accuracy": 0.7530864197530864,
+        "full_mapped_accuracy": 0.01525,
+        "mapping_protocol": "one_to_one_hungarian_refit_from_prior_emissions_only",
+        "nmi": 0.8635567370343954,
+        "predictions_scored_before_current_label_reveal": true
+      },
+      "feature_partition_sizes": {
+        "test": 8000,
+        "train": 4000,
+        "validation": 1000
+      },
+      "historical_posthoc_metric_reproduction": {
+        "ari": true,
+        "coverage": true,
+        "full_mapped_accuracy": true,
+        "nmi": true
+      },
+      "historical_result_path": "results/stl10_baseline_independent_v1/final/O-E05/runs/original/E05/d1141aa04845_seed0/result.json",
+      "historical_result_sha256": "0f84d10cff9ce9e37ae60016c7bae208360f2db117ffbb657a10c81de98054cf",
+      "historical_source_commit": "c58f0a6a99e831994e0c015127dc63011f32ce9a",
+      "method": "baseline",
+      "prequential_partition": "training feature stream; evaluator labels scored online",
+      "raw_emissions_replay_matches_final_alias_historical_predictions": true,
+      "split_manifest_path": "results/stl10_baseline_independent_v1/final/O-E05/runs/original/E05/d1141aa04845_seed0/split_manifest.json",
+      "split_manifest_sha256": "0bad359e2c069b3076c89414c385f17bc4df5ad9fe85b7baf2372e4eb502c577",
+      "split_match_verified": true,
+      "stream_labels_and_order_match": true,
+      "track": "O-E05"
+    },
+    {
+      "corrected_prequential_metrics": {
+        "abstentions": 3609,
+        "ari": 0.3221797849770202,
+        "coverage": 0.09775,
+        "covered_mapped_accuracy": 0.37084398976982097,
+        "full_mapped_accuracy": 0.03625,
+        "mapping_protocol": "one_to_one_hungarian_refit_from_prior_emissions_only",
+        "nmi": 0.6880691460194686,
+        "predictions_scored_before_current_label_reveal": true
+      },
+      "feature_partition_sizes": {
+        "test": 8000,
+        "train": 4000,
+        "validation": 1000
+      },
+      "historical_posthoc_metric_reproduction": {
+        "ari": true,
+        "coverage": true,
+        "full_mapped_accuracy": true,
+        "nmi": true
+      },
+      "historical_result_path": "results/stl10_hypothesis26_multifidelity_v4/final/O-E05/runs/original/E05/5499d697a390_seed0/result.json",
+      "historical_result_sha256": "c745bdf9f2e3e2cc8e72deb8786879d8d2f26b402597b456c0d30fa1d52625bc",
+      "historical_source_commit": "1de53e241edab2fc1c3f3800e57fb829b18f1abe",
+      "method": "lmoment",
+      "prequential_partition": "training feature stream; evaluator labels scored online",
+      "raw_emissions_replay_matches_final_alias_historical_predictions": true,
+      "split_manifest_path": "results/stl10_hypothesis26_multifidelity_v4/final/O-E05/runs/original/E05/5499d697a390_seed0/split_manifest.json",
+      "split_manifest_sha256": "0bad359e2c069b3076c89414c385f17bc4df5ad9fe85b7baf2372e4eb502c577",
+      "split_match_verified": true,
+      "stream_labels_and_order_match": true,
+      "track": "O-E05"
+    }
+  ],
+  "replay_script_sha256": "b3cd4d7fad5adaeecc31de2b3d05bd5f5c697232b4efd31ae48601430d3a8cf8",
+  "retraining_performed": false,
+  "schema": 1
+}
