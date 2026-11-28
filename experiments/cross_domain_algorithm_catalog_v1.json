@@ -4,7 +4,7 @@
   "scope": "bounded first-pass candidate catalog; not an exhaustive enumeration of all ML methods",
   "pilot_source_revision": "4dfb21f2da4200493f85e1415d33c7e0dbb5816f",
   "pilot_manifest_sha256": "76185ea96ff2d96fbfb18d823efa4ee6e16476fb571ba5d3f8afdb8c6dcf774b",
-  "candidate_algorithm_count": 61,
+  "candidate_algorithm_count": 62,
   "domain_count": 10,
   "domains": [
     "anomaly_detection",
@@ -34,6 +34,8 @@
   "clustering_discovery_reporting_result_sha256": "7751763c2e3d867953f8537c68b9cc1f248017fb8a7fdf8ae6dcd45b097dbb35",
   "normal_only_anomaly_source_revision": "e905c0cb1581fdb1d49055406b036cbd31ea9a2e",
   "normal_only_anomaly_result_sha256": "8d092d7b6c11a763699dd0640a79725bb21aed9099362b3f0f792524687a1d8e",
+  "kmedoids_pam_source_revision": "85187ca55774bdde2dfe707127ca906d5a2baf2e",
+  "kmedoids_pam_result_sha256": "e707c6ff376d37d423de7b7724155042cd4b45c17832298b07dbb3c6687e546d",
   "applicability_classes": [
     "augment",
     "control",
@@ -66,6 +68,8 @@
     "clustering_discovery_reporting_variant_observations": 144,
     "normal_only_anomaly_adapters": 4,
     "normal_only_anomaly_variant_observations": 144,
+    "kmedoids_pam_adapters": 1,
+    "kmedoids_pam_variant_observations": 36,
     "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
     "shared_protocol_manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8",
     "real_data_protocol_manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
@@ -75,6 +79,7 @@
     "real_data_v3_manifest_sha256": "c8b9fdaf089c8579415d95cbfb4bd1f2be02058664cf591586eceb5220b2e733",
     "clustering_discovery_reporting_manifest_sha256": "9ffe1383d00e14f9cdf798180e4bfbfa2240d131122d50102385e7ea9c756054",
     "normal_only_anomaly_manifest_sha256": "c8f155f03e9ae6e79d9e3ef352699289fa8bfba4a3a744984ac0419ba5bdb77b",
+    "kmedoids_pam_manifest_sha256": "2c545ae9a4bfb1238760ca10dae948bbdae677ea3b2fb29db5437c3654605793",
     "not_claimed": [
       "broad reference reproduction",
       "general external-domain validation",
@@ -811,6 +816,78 @@
         "dependency and version not pinned",
         "no empirical result"
       ]
+    },
+    {
+      "algorithm_id": "CL-11",
+      "domain": "classical_ml",
+      "task_family": "clustering",
+      "algorithm": "K-medoids PAM",
+      "original_reference": "custom PAM BUILD + exhaustive SWAP; Kaufman and Rousseeuw (1990), ch. 2",
+      "reference_status": "custom_PAM_BUILD_SWAP_implementation_executed",
+      "reference_fidelity": "Kaufman-Rousseeuw PAM BUILD and exhaustive improving SWAP procedure; custom Python implementation, not original software reproduction",
+      "adapter_status": "real_data_pam_pilot_v2",
+      "pilot_experiment": null,
+      "pilot_method": null,
+      "variants": {
+        "ORIGINAL": {
+          "class": "reference",
+          "status": "pilot_executed"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "Retain the medoid objective and dissimilarity; evaluate train-fitted L-moment feature geometry as an explicit augmentation.",
+          "input_condition": "numeric feature vectors with n small enough for a full pairwise distance matrix"
+        },
+        "LM10": {
+          "class": "augment",
+          "rationale": "Retain the medoid objective and dissimilarity; evaluate train-fitted L-moment feature geometry as an explicit augmentation.",
+          "input_condition": "numeric feature vectors with n small enough for a full pairwise distance matrix"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary raw-moment analogue; fit on training data only"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary raw-moment analogue; fit on training data only"
+        },
+        "NAIVE": {
+          "class": "control",
+          "rationale": "declared naive statistic replacement/feature power control"
+        }
+      },
+      "evidence_status": "two_dataset_three_seed_exploratory_pilot",
+      "limitations": [
+        "adapter absent",
+        "dependency and version not pinned",
+        "no empirical result"
+      ],
+      "pam_real_v2": {
+        "experiment_id": "kmedoids_pam_realdata_v2",
+        "status": "two_dataset_three_seed_exploratory_pilot_not_confirmatory",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "2c545ae9a4bfb1238760ca10dae948bbdae677ea3b2fb29db5437c3654605793",
+        "adapter_source_sha256": "e9bf0e12d70be389014b440115000ac4931c246806bf5fcc7878a2bdfcb72dc3",
+        "reference_citation": "Kaufman and Rousseeuw (1990), Finding Groups in Data, chapter 2, doi:10.1002/9780470316801.ch2",
+        "metrics": [
+          "heldout_ari",
+          "coverage",
+          "medoid_objective",
+          "swap_count",
+          "converged"
+        ],
+        "limitations": [
+          "small two-dataset pilot; known K and held-out labels used only by the scorer",
+          "full distance matrix limits sample scale",
+          "feature augmentations alter Euclidean geometry and do not replace PAM's objective",
+          "custom method implementation; not a reproduction of the original PAM software"
+        ]
+      }
     },
     {
       "algorithm_id": "DR-01",

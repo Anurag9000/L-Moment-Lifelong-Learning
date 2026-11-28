@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from pathlib import Path
 
 # id, domain, task family, canonical method, reference API, applicability,
@@ -22,6 +23,7 @@ METHODS = [
     ("CL-08", "classical_ml", "clustering", "Birch", "sklearn.cluster.Birch", "augment", "Keep the clustering-feature-tree update rule; report memory and threshold selection.", "numeric feature vectors", None),
     ("CL-09", "classical_ml", "clustering", "MeanShift", "sklearn.cluster.MeanShift", "augment", "Use a matched bandwidth procedure after the declared feature transform.", "numeric feature vectors", None),
     ("CL-10", "classical_ml", "clustering", "AffinityPropagation", "sklearn.cluster.AffinityPropagation", "augment", "Preserve preference and damping selection, fitted without evaluation labels.", "numeric feature vectors", None),
+    ("CL-11", "classical_ml", "clustering", "K-medoids PAM", "custom PAM BUILD + exhaustive SWAP; Kaufman and Rousseeuw (1990), ch. 2", "augment", "Retain the medoid objective and dissimilarity; evaluate train-fitted L-moment feature geometry as an explicit augmentation.", "numeric feature vectors with n small enough for a full pairwise distance matrix", None),
     ("DR-01", "representation", "dimensionality_reduction", "PCA", "sklearn.decomposition.PCA", "wrapper", "L-moments may rank or select a PCA representation; the covariance-eigenvector reference remains unchanged.", "numeric feature vectors", "PCA"),
     ("DR-02", "representation", "dimensionality_reduction", "FastICA", "sklearn.decomposition.FastICA", "wrapper", "L-moments may select components or score held-out projections; do not replace the ICA objective silently.", "numeric feature vectors", "FastICA"),
     ("DR-03", "representation", "dimensionality_reduction", "KernelPCA", "sklearn.decomposition.KernelPCA", "wrapper", "Use L-moments only for declared component selection or downstream features; preserve the kernel eigensystem.", "numeric feature vectors and fixed kernel", None),
@@ -109,6 +111,7 @@ NORMAL_ONLY_ANOMALY_IDS = {
     "IsolationForest": "AD-01", "LocalOutlierFactor": "AD-02",
     "OneClassSVM": "AD-03", "EllipticEnvelope": "AD-04",
 }
+PAM_REAL_DATA_ALGORITHM_ID = "CL-11"
 
 
 def build_catalog() -> dict:
@@ -162,6 +165,26 @@ def build_catalog() -> dict:
     anomaly_methods = {row["method"] for row in anomaly_payload["methods"]}
     assert anomaly_methods == set(NORMAL_ONLY_ANOMALY_IDS)
     assert anomaly_manifest["variant_observation_count"] == 144
+    pam_manifest_path = ROOT / "docs/evidence/kmedoids-pam-real-v2/manifest.json"
+    pam_manifest = json.loads(pam_manifest_path.read_text())
+    pam_payload = json.loads((ROOT / pam_manifest["result_path"]).read_text())
+    assert {item["method"] for item in pam_payload["methods"]} == {"KMedoids_PAM"}
+    assert pam_manifest["variant_observation_count"] == 36
+    assert len(pam_payload["records"]) == 6
+    expected_pam_variants = {"ORIGINAL", "LM5", "LM10", "MOM5", "MOM10", "NAIVE"}
+    pam_run_ids = set()
+    for record in pam_payload["records"]:
+        observations = record["observations"]
+        assert {item["variant"] for item in observations} == expected_pam_variants
+        for observation in observations:
+            assert observation["status"] == "executed"
+            assert observation["run_id"] not in pam_run_ids
+            pam_run_ids.add(observation["run_id"])
+            assert observation["mechanism_active"] is (observation["variant"] != "ORIGINAL")
+            metrics = observation["metrics"]
+            assert metrics["coverage"] == 1.0 and metrics["converged"] is True
+            assert all(math.isfinite(value) for value in metrics.values()
+                       if isinstance(value, (int, float)) and not isinstance(value, bool))
     rows = []
     for (identifier, domain, family, name, reference, applicability, rationale,
          condition, pilot_name) in METHODS:
@@ -436,6 +459,33 @@ def build_catalog() -> dict:
             "normal training subset is selected by the predeclared class label at protocol construction; detector receives features only",
             "generic pooled higher-order augmentation is not a canonical estimator adaptation",
         ]))
+    pam_manifest_sha = hashlib.sha256(pam_manifest_path.read_bytes()).hexdigest()
+    pam_row = next(item for item in rows if item["algorithm_id"] == PAM_REAL_DATA_ALGORITHM_ID)
+    pam_row["adapter_status"] = "real_data_pam_pilot_v2"
+    pam_row["reference_status"] = "custom_PAM_BUILD_SWAP_implementation_executed"
+    pam_row["reference_fidelity"] = (
+        "Kaufman-Rousseeuw PAM BUILD and exhaustive improving SWAP procedure; "
+        "custom Python implementation, not original software reproduction"
+    )
+    pam_row["evidence_status"] = "two_dataset_three_seed_exploratory_pilot"
+    pam_row["variants"]["ORIGINAL"]["status"] = "pilot_executed"
+    pam_row["pam_real_v2"] = {
+        "experiment_id": pam_manifest["experiment_id"],
+        "status": pam_manifest["status"],
+        "dataset_ids": sorted(pam_payload["datasets"]),
+        "seed_count": pam_manifest["seed_count"],
+        "variant_observation_count": pam_manifest["variant_observation_count"],
+        "manifest_sha256": pam_manifest_sha,
+        "adapter_source_sha256": pam_manifest["adapter_source_sha256"],
+        "reference_citation": "Kaufman and Rousseeuw (1990), Finding Groups in Data, chapter 2, doi:10.1002/9780470316801.ch2",
+        "metrics": ["heldout_ari", "coverage", "medoid_objective", "swap_count", "converged"],
+        "limitations": [
+            "small two-dataset pilot; known K and held-out labels used only by the scorer",
+            "full distance matrix limits sample scale",
+            "feature augmentations alter Euclidean geometry and do not replace PAM's objective",
+            "custom method implementation; not a reproduction of the original PAM software",
+        ],
+    }
     ids = [r["algorithm_id"] for r in rows]
     assert len(rows) >= 45 and len(ids) == len(set(ids))
     assert all(r["variants"]["LM5"]["class"] in CLASSES for r in rows)
@@ -465,6 +515,8 @@ def build_catalog() -> dict:
         "clustering_discovery_reporting_result_sha256": cluster_report_manifest["result_sha256"],
         "normal_only_anomaly_source_revision": anomaly_manifest["source_revision"],
         "normal_only_anomaly_result_sha256": anomaly_manifest["result_sha256"],
+        "kmedoids_pam_source_revision": pam_manifest["source_revision"],
+        "kmedoids_pam_result_sha256": pam_manifest["result_sha256"],
         "applicability_classes": sorted(CLASSES),
         "control_policy": {
             "MOM5_MOM10": "ordinary power-moment analogues; train-fitted, separately reported controls",
@@ -491,6 +543,8 @@ def build_catalog() -> dict:
             "clustering_discovery_reporting_variant_observations": cluster_report_manifest["variant_observation_count"],
             "normal_only_anomaly_adapters": len(NORMAL_ONLY_ANOMALY_IDS),
             "normal_only_anomaly_variant_observations": anomaly_manifest["variant_observation_count"],
+            "kmedoids_pam_adapters": 1,
+            "kmedoids_pam_variant_observations": pam_manifest["variant_observation_count"],
             "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
             "shared_protocol_manifest_sha256": hashlib.sha256(protocol_manifest_path.read_bytes()).hexdigest(),
             "real_data_protocol_manifest_sha256": real_manifest_sha,
@@ -500,6 +554,7 @@ def build_catalog() -> dict:
             "real_data_v3_manifest_sha256": real_v3_manifest_sha,
             "clustering_discovery_reporting_manifest_sha256": cluster_report_manifest_sha,
             "normal_only_anomaly_manifest_sha256": anomaly_manifest_sha,
+            "kmedoids_pam_manifest_sha256": pam_manifest_sha,
             "not_claimed": ["broad reference reproduction", "general external-domain validation", "publication-level results"],
         },
         "algorithms": rows,

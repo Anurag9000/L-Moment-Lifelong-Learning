@@ -6,7 +6,7 @@ Regenerate it with `python experiments/build_algorithm_catalog_v1.py`.
 
 ## Scope and status
 
-This first-pass index now names **61 candidate methods across 10 domains**. It is a
+This first-pass index now names **62 candidate methods across 10 domains**. It is a
 bounded working catalog, not a claim that every machine-learning algorithm has
 been enumerated. It is separate from `experiments/research_families.json`, whose
 141 rows are research scenarios rather than reference algorithms.
@@ -79,6 +79,21 @@ not assigned to specific observations. See
 [`docs/evidence/normal-only-anomaly-real-v2/REPORT.md`](evidence/normal-only-anomaly-real-v2/REPORT.md)
 and the v1 [superseded attempt](evidence/normal-only-anomaly-real-v1/REPORT.md).
 
+K-medoids PAM (CL-11) now has a separate custom BUILD + exhaustive SWAP
+implementation and a real-data exploratory comparison on Wine and Optdigits,
+with three train/test split seeds and all six variants (36 observations). The
+method minimizes the Euclidean sum-of-dissimilarities objective with observed
+samples as medoids; variants only alter train-fitted feature geometry. This
+implementation follows the published PAM procedure but does not reproduce the
+authors' original software; the source method is Kaufman and Rousseeuw's
+[PAM chapter](https://doi.org/10.1002/9780470316801.ch2). ORIGINAL leads LM5/LM10 on Wine by a small mean ARI
+margin; on Optdigits the L-moment variants match ORIGINAL in this pilot, while
+MOM5 has a slightly higher mean. These results are descriptive, with three
+splits and no tuning or confirmatory inference. See
+[`docs/evidence/kmedoids-pam-real-v2/REPORT.md`](evidence/kmedoids-pam-real-v2/REPORT.md).
+The preceding v1 execution is retained with an exact source snapshot and
+excluded from catalog evidence because it ran from an uncommitted worktree.
+
 The remaining 44 rows are candidate adapter contracts. Their reference API
 identifies the intended original baseline; it does not assert that the
 dependency is installed, pinned, or validated in this repository. Before an
@@ -149,7 +164,7 @@ metrics and explicit mechanism activation/reasons, and emits a reasoned
 `not_applicable` row without invoking that variant. Adapter-specific code must
 still implement the reference method faithfully, define its data-access
 boundary, and compute task-specific metrics. The interface tests are not
-evidence that all 61 methods have adapters; 44 remain planned.
+evidence that all 62 methods have adapters; 44 remain planned.
 
 The first adapter using this shared contract has also executed: KMeans with
 ORIGINAL, LM5, LM10, MOM5, MOM10, and NAIVE on three synthetic seeds. Its run

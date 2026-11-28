@@ -13,7 +13,7 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     path = ROOT / "experiments/cross_domain_algorithm_catalog_v1.json"
     catalog = json.loads(path.read_text())
     assert catalog == builder.build_catalog()
-    assert catalog["candidate_algorithm_count"] == len(catalog["algorithms"]) == 61
+    assert catalog["candidate_algorithm_count"] == len(catalog["algorithms"]) == 62
     assert catalog["domain_count"] == len(catalog["domains"]) == 10
 
     ids = [row["algorithm_id"] for row in catalog["algorithms"]]
@@ -48,6 +48,11 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     assert all(row["nab_real_series_v1"]["seed_semantics"].startswith("deterministic")
                for row in nab)
     assert catalog["implementation_summary"]["nab_real_series_variant_observations"] == 24
+    pam = next(row for row in catalog["algorithms"] if row["algorithm_id"] == "CL-11")
+    assert pam["algorithm"] == "K-medoids PAM"
+    assert pam["adapter_status"] == "real_data_pam_pilot_v2"
+    assert pam["pam_real_v2"]["variant_observation_count"] == 36
+    assert "not original software reproduction" in pam["reference_fidelity"]
     real_v3 = [row for row in catalog["algorithms"] if "real_data_v3" in row]
     assert {row["algorithm"] for row in real_v3} == {"MiniBatchKMeans", "Birch"}
     assert all(row["real_data_v3"]["variant_observation_count"] == 36 for row in real_v3)

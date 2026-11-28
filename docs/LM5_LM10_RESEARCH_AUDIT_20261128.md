@@ -209,3 +209,18 @@ manifest. Results are exploratory anomaly-window detection, not verified
 process-change detection. There is one deterministic temporal split, six
 annotated events, and no downstream task utility. See
 [`nab-real-series-v1`](evidence/nab-real-series-v1/REPORT.md).
+
+## Classical medoid clustering extension
+
+Added a deterministic PAM BUILD + exhaustive SWAP implementation and a
+committed-source real-data pilot on Wine and Optdigits (three split seeds, six
+variants, 36 observations). This is a custom implementation of the published
+procedure, not a reproduction of the original software. LM5/LM10 matched the
+ORIGINAL mean held-out ARI on Optdigits (0.5825); MOM5 was slightly higher
+(0.5874). On Wine, ORIGINAL was slightly higher than LM5/LM10 (0.7677 vs.
+0.7658/0.7648); MOM5 and MOM10 were higher (0.7813/0.7828). These small-sample
+descriptive means do not establish a general benefit. The first uncommitted
+execution is frozen with its exact source snapshot and marked non-authoritative;
+only v2 is counted. The census now has 62 methods and 44 planned adapters. See
+[`kmedoids-pam-real-v2`](evidence/kmedoids-pam-real-v2/REPORT.md) and the
+[`v1 attempt audit`](evidence/kmedoids-pam-real-v1/ATTEMPT_AUDIT.md).
