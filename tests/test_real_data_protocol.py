@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE = runpy.run_path(str(ROOT / "experiments/run_real_data_protocol_v1.py"))
+MODULE = runpy.run_path(str(ROOT / "experiments/run_real_data_protocol_v2.py"))
 
 
 def test_bundled_wine_split_keeps_features_finite_and_hashable():
@@ -62,6 +62,14 @@ def test_order_five_and_ten_feature_adapters_are_train_fitted_and_finite():
             assert augmented_train.shape[1] == expected_dimensions
         else:
             assert augmented_train.shape[1] > train.shape[1]
+
+
+def test_high_order_adapter_bounds_extreme_heldout_power_features():
+    train, test, _, _ = MODULE["_dataset_split"]("wine", seed=3)
+    _, transformed = MODULE["_augment"](train, test * 1e6, "LM10")
+    higher_order = transformed[:, train.shape[1]:]
+    assert np.isfinite(higher_order).all()
+    assert np.max(np.abs(higher_order)) <= 8.0
 
 
 def test_kmeans_reference_does_not_require_reconstruction_dimensions():

@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import importlib.metadata
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -120,7 +121,8 @@ def _augment(train: np.ndarray, other: np.ndarray, variant: str):
         power_scales.append(term_scale if np.isfinite(term_scale) and term_scale > 1e-8 else 1.0)
 
     def apply(x):
-        higher = [term / power_scales[i] for i, term in enumerate(power_terms(x))]
+        higher = [np.clip(term / power_scales[i], -8.0, 8.0)
+                  for i, term in enumerate(power_terms(x))]
         if not all(np.isfinite(term).all() for term in higher):
             raise FloatingPointError("Non-finite train-scaled higher-moment feature")
         return np.concatenate([x, *higher], axis=1)
@@ -390,17 +392,17 @@ def main():
                     if method == "KMeans":
                         evaluator = {"test_labels": test_y}
                         config = {"dataset": dataset, **learner_metadata, "n_init": 10,
-                                  "moment_feature_scaling": "per-order weighted power pooled across features; scaled by training standard deviation"}
+                                  "moment_feature_scaling": "per-order weighted power pooled across features; training-standard-deviation scaled and clipped at 8"}
                     elif method in ("PCA", "FastICA"):
                         evaluator = {"test_features": test}
                         config = {"dataset": dataset, **learner_metadata,
                                   "raw_dim": int(train.shape[1]),
-                                  "moment_feature_scaling": "per-order weighted power pooled across features; scaled by training standard deviation"}
+                                  "moment_feature_scaling": "per-order weighted power pooled across features; training-standard-deviation scaled and clipped at 8"}
                     elif method in ("IsolationForest", "LocalOutlierFactor"):
                         evaluator = {"anomaly_labels": (test_y == anomaly_label).astype(np.int64)}
                         config = {"dataset": dataset, **learner_metadata,
                                   "n_estimators": 120, "n_neighbors": 25,
-                                  "moment_feature_scaling": "per-order weighted power pooled across features; scaled by training standard deviation",
+                                  "moment_feature_scaling": "per-order weighted power pooled across features; training-standard-deviation scaled and clipped at 8",
                                   "anomaly_target_selection": "evaluator-only one-class-versus-rest"}
                     else:
                         evaluator = {"test_features": test}
@@ -408,7 +410,7 @@ def main():
                         config = {"dataset": dataset, **learner_metadata,
                                   "raw_dim": int(train.shape[1]),
                                   "hidden_layer_sizes": [hidden, max(2, hidden // 4), hidden],
-                                  "moment_feature_scaling": "per-order weighted power pooled across features; scaled by training standard deviation",
+                                  "moment_feature_scaling": "per-order weighted power pooled across features; training-standard-deviation scaled and clipped at 8",
                                   "training_target": "input-as-target reconstruction",
                                   "max_iter": 250}
                     runner = _estimator_runner(method)
@@ -431,12 +433,14 @@ def main():
                 records.append(record)
     payload = {
         "schema": 1,
-        "experiment_id": "cross_family_real_data_protocol_v1",
+        "experiment_id": "cross_family_real_data_protocol_v2",
         "status": "real_bundled_dataset_exploratory_pilot_not_confirmatory",
         "source_revision": source_revision,
         "adapter_source_sha256": source_sha,
         "python": sys.version,
         "platform": platform.platform(),
+        "execution_resources": {"device": "CPU", "gpu_used": False,
+                                 "logical_cpu_count": os.cpu_count()},
         "numpy": np.__version__,
         "scipy": importlib.metadata.version("scipy"),
         "scikit_learn": importlib.metadata.version("scikit-learn"),
@@ -453,18 +457,35 @@ def main():
             "MLPRegressor is a small input-as-target reconstruction baseline; convergence and iteration-limit flags are reported.",
         ],
         "limitations": [
-            "Wine and Digits are small datasets bundled by scikit-learn; only two datasets and two broad data types are covered.",
+            "Wine is a small scikit-learn copy of UCI Wine and Digits is the official UCI Optdigits source; only two small datasets and two broad data types are covered.",
             "Digits uses official UCI train/test files; each run takes a target-independent 800-row sample from the official training file, retaining the complete official test file.",
             "Three seeds per dataset-method, no hyperparameter search, and no confirmatory inference.",
             "Moment interventions are generic train-fitted feature augmentation or a fixed density-bandwidth wrapper, not canonical adaptations.",
             "The change-detection family remains evaluated only on the earlier synthetic controlled stream, not a real time series.",
             "Large-scale vision, graph, NLP, generative, temporal, and self-supervised methods remain unimplemented or unvalidated.",
         ],
+        "prior_attempt_history": [
+            {
+                "source_revision": "e3b26ea6bfdb4295c9f63f506307896e5027a668",
+                "status": "failed_before_artifact_creation",
+                "diagnostic": "KeyError: raw_dim while dispatching KMeans; shared fit helper accessed a reconstruction-only setting.",
+            },
+            {
+                "source_revision": "c850bab9702d7f747f09384f7aec776a91b5debb",
+                "status": "failed_before_artifact_creation",
+                "diagnostic": "FastICA failed with a NaN entry on the high-dimensional Digits LM10 expansion.",
+            },
+            {
+                "source_revision": "aea7fccec22eab275a46ebf7a2563432b4f6cf83",
+                "status": "completed_but_superseded",
+                "diagnostic": "Unbounded held-out higher-order features yielded extremely large Digits NAIVE reconstruction errors; retained in cross_family_real_v1.",
+            },
+        ],
         "started_unix": started,
         "records": records,
     }
-    result_path = ROOT / "results/cross_family_real_v1/protocol_runs.json"
-    manifest_path = ROOT / "docs/evidence/cross-family-real-v1/manifest.json"
+    result_path = ROOT / "results/cross_family_real_v2/protocol_runs.json"
+    manifest_path = ROOT / "docs/evidence/cross-family-real-v2/manifest.json"
     if result_path.exists() or manifest_path.exists():
         raise FileExistsError("Versioned real-data pilot artifacts already exist")
     result_path.parent.mkdir(parents=True, exist_ok=True)

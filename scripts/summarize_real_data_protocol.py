@@ -70,10 +70,12 @@ def _fmt(value):
 
 def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
     lines = [
-        "# Real-data cross-family LM protocol v1 — exploratory pilot",
+        f"# Real-data cross-family LM protocol {payload['experiment_id'].rsplit('_v', 1)[-1]} — exploratory pilot",
         "",
         f"Executed on Kakarot from source commit `{payload['source_revision']}`.",
         f"Adapter/statistics source SHA-256: `{payload['adapter_source_sha256']}`.",
+        (f"Execution resources: {payload.get('execution_resources', {}).get('device', 'CPU; legacy manifest')} "
+         f"(GPU used: {payload.get('execution_resources', {}).get('gpu_used', False)})."),
         (f"The run contains **{manifest['logical_run_count']} unique variant run IDs** "
         f"across {manifest['dataset_count']} datasets, {manifest['method_count']} methods, "
         f"and {manifest['seed_count']} seeds. All run/evaluator metrics are kept separate "
@@ -100,6 +102,51 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
         "while retaining the complete official test partition. Features are standardized using only the training "
         "partition. Target arrays are not passed to estimator adapters; Wine targets "
         "affect only split stratification and held-out scoring."),
+        "",
+    ])
+    if any("both bundled" in str(item).lower() or "bundled by scikit-learn" in str(item).lower()
+           for item in payload.get("limitations", [])):
+        lines.extend([
+            "**Provenance erratum:** The raw v1 limitations list incorrectly described both datasets as scikit-learn-bundled. The dataset table and file receipts are authoritative: Wine is the scikit-learn copy; Digits uses the official UCI files. No measured observations were changed.",
+            "",
+        ])
+    attempts = manifest.get("prior_attempt_history", payload.get("prior_attempt_history", []))
+    if attempts:
+        lines.extend(["## Attempt history", ""])
+        for attempt in attempts:
+            lines.append(
+                f"- `{attempt['source_revision'][:12]}` — {attempt['status']}: "
+                f"{attempt['diagnostic']}"
+            )
+        lines.append("")
+    nonconverged = sum(
+        observation.get("metrics", {}).get("converged") is False
+        for record in payload["records"] for observation in record["observations"]
+    )
+    iteration_limited = sum(
+        observation.get("metrics", {}).get("hit_iteration_limit") is True
+        for record in payload["records"] for observation in record["observations"]
+    )
+    extreme_reconstruction = [
+        (record["dataset_id"], record["method"], observation["variant"],
+         observation["metrics"]["reconstruction_mse"])
+        for record in payload["records"] for observation in record["observations"]
+        if observation.get("metrics", {}).get("reconstruction_mse", 0) > 1e6
+    ]
+    lines.extend(["## Execution quality flags", ""])
+    lines.append(f"- FastICA non-convergence flags: {nonconverged} observations.")
+    lines.append(f"- MLP iteration-limit flags: {iteration_limited} observations.")
+    if extreme_reconstruction:
+        examples = ", ".join(
+            f"{dataset}/{method}/{variant}={value:.3g}"
+            for dataset, method, variant, value in extreme_reconstruction[:5]
+        )
+        lines.append(
+            f"- Reconstruction MSE above 1e6: {len(extreme_reconstruction)} observations "
+            f"(examples: {examples}). These outputs remain recorded and should not be "
+            "interpreted as stable estimator performance without a separate numerical audit."
+        )
+    lines.extend([
         "",
         "## Results",
         "",
@@ -147,9 +194,9 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--result", type=Path,
-                        default=Path("results/cross_family_real_v1/protocol_runs.json"))
+                        default=Path("results/cross_family_real_v2/protocol_runs.json"))
     parser.add_argument("--manifest", type=Path,
-                        default=Path("docs/evidence/cross-family-real-v1/manifest.json"))
+                        default=Path("docs/evidence/cross-family-real-v2/manifest.json"))
     args = parser.parse_args()
     payload = json.loads(args.result.read_text())
     manifest = json.loads(args.manifest.read_text())
