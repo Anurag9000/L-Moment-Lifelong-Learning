@@ -84,6 +84,9 @@ GaussianMixture has its own matched real-data report at
 [gmm-real-v1](docs/evidence/gmm-real-v1/REPORT.md).
 The [River change-detection pilot](docs/evidence/river-change-v1/REPORT.md)
 records detection delay, pre-change alarms, and all six variants per detector.
+The fresh [clustering discovery-metrics report](docs/evidence/clustering-discovery-reporting-v1/REPORT.md)
+adds full mapped accuracy and covered accuracy alongside coverage, ARI, and NMI;
+its held-out Hungarian mapping and static prequential N/A are explicitly labeled.
 New adapters can use the shared `lmoment_lifelong.benchmark_protocol` record
 contract for stable data/config hashes and variant activation metadata.
 

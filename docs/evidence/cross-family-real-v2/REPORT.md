@@ -275,4 +275,4 @@ Values are mean ± sample SD across the three seeds. `summary.csv` includes n, m
 
 - Raw result: `results/cross_family_real_v2/protocol_runs.json`
 - Raw SHA-256: `edbc84361a3461c285592276140cc484d454c43e7220b359f3963b9bf31e8cb3`
-- Summary source: `scripts/summarize_real_data_protocol.py` (SHA-256 `dea36201b9224df8ec7607ec9dd7e8ed62bb1decb7622f725ffc99deb6180e27`).
+- Summary source: `scripts/summarize_real_data_protocol.py` (SHA-256 `4ec0148338fa3aee9f0874050e599613a8370ccde0057bd4c2c37cc61677df25`).

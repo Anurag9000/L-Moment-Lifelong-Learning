@@ -167,3 +167,15 @@ on Wine; Birch ORIGINAL leads its variants on both datasets. This is a small,
 untuned exploratory run; FastICA non-convergence and MLP iteration-limit
 warnings recur in nine observations each. The catalog now has 46 planned rows.
 See [`cross-family-real-v3`](evidence/cross-family-real-v3/REPORT.md).
+
+## Discovery metric completeness pass
+
+A fresh 144-observation static clustering run now reports coverage, full
+Hungarian mapped accuracy, covered mapped accuracy, ARI, and NMI for KMeans,
+MiniBatchKMeans, GaussianMixture, and Birch across Wine and Optdigits with
+three seeds and six variants. It also records mechanism activity,
+configuration comparability, and explicit prequential N/A. The mapping is
+fitted post hoc on held-out evaluator labels; therefore mapped accuracy is
+optimistic and is not comparable to causal prequential mapping. The older
+v1/v2/v3 results remain frozen and unchanged. See
+[`clustering-discovery-reporting-v1`](evidence/clustering-discovery-reporting-v1/REPORT.md).

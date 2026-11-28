@@ -28,6 +28,8 @@
   "river_change_result_sha256": "09f8ec4bf63d7f7cbde9dece9bb0eb657bf6232db4bd191886714d98c76f36cb",
   "real_data_v3_source_revision": "481d4625540a960cd74bf03fed61130acd5660b7",
   "real_data_v3_result_sha256": "079d94a75fc5276834dda5699f50122a5d76d04a3fe2207d857a86ae728748b4",
+  "clustering_discovery_reporting_source_revision": "84dd9fee701ffeaebbed8490e96b33fd4c9dca0f",
+  "clustering_discovery_reporting_result_sha256": "7751763c2e3d867953f8537c68b9cc1f248017fb8a7fdf8ae6dcd45b097dbb35",
   "applicability_classes": [
     "augment",
     "control",
@@ -54,12 +56,15 @@
     "river_change_detection_variant_observations": 36,
     "real_data_v3_adapters": 2,
     "real_data_v3_variant_observations": 324,
+    "clustering_discovery_reporting_adapters": 4,
+    "clustering_discovery_reporting_variant_observations": 144,
     "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
     "shared_protocol_manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8",
-    "real_data_protocol_manifest_sha256": "b81f55f9b2a240875675847b93a6baa916dd62fcb90751c34051c81aec44677a",
-    "gmm_real_data_manifest_sha256": "bdee3feaed62f28bd99ed87b69d7a2554300d9f5da96569a40e700af31f240ed",
-    "river_change_manifest_sha256": "eca1bb21335b8eaf7e4e2b74c29ff20b25d17bfdb8186191d4f1f4907d5e35ef",
-    "real_data_v3_manifest_sha256": "266f167050052c397c354212aae2145dac48ac651cce13907ae7f4bbbbf99e23",
+    "real_data_protocol_manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
+    "gmm_real_data_manifest_sha256": "65d67c3d0495e0dff4ff653f7cc28ac4d23731e4146425e76a91be4d2b842608",
+    "river_change_manifest_sha256": "04bea31ec271edb2ca16fab211c9912fc8b6c770dd1fa62048860e6f0578f66a",
+    "real_data_v3_manifest_sha256": "11ff03e580dc262873faee613cc3696974d6e6d72b13b9c7008e4944d1ba7a4b",
+    "clustering_discovery_reporting_manifest_sha256": "533decd0a2152340cf705cf439fc69bc1c9dda4be36f51ad0557df0ede5aaa5d",
     "not_claimed": [
       "broad reference reproduction",
       "general external-domain validation",
@@ -134,7 +139,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "b81f55f9b2a240875675847b93a6baa916dd62fcb90751c34051c81aec44677a",
+        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {
@@ -164,6 +169,29 @@
         },
         "fastica_nonconvergence_observations": 0,
         "mlp_iteration_limit_observations": 0
+      },
+      "clustering_discovery_reporting_v1": {
+        "experiment_id": "clustering_discovery_reporting_v1",
+        "status": "four_reference_complete_discovery_metrics_executed",
+        "method": "KMeans",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "533decd0a2152340cf705cf439fc69bc1c9dda4be36f51ad0557df0ede5aaa5d",
+        "required_metrics": [
+          "coverage",
+          "full_mapped_accuracy",
+          "covered_mapped_accuracy",
+          "ari",
+          "nmi"
+        ],
+        "prequential_status": "not_applicable_static_batch",
+        "mapping_protocol": "evaluation_set_hungarian_posthoc",
+        "configuration_comparable": true,
+        "all_variant_cells_executed": true
       }
     },
     {
@@ -225,7 +253,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "266f167050052c397c354212aae2145dac48ac651cce13907ae7f4bbbbf99e23",
+        "manifest_sha256": "11ff03e580dc262873faee613cc3696974d6e6d72b13b9c7008e4944d1ba7a4b",
         "adapter_source_sha256": "b8665f0fb2bc2ce266d9fc0a450731a29f7fb48b61f9f4759c1df4d6375c8b10",
         "variant_applicability": {
           "ORIGINAL": {
@@ -253,6 +281,29 @@
             "rationale": "unweighted standardized signed-power features"
           }
         }
+      },
+      "clustering_discovery_reporting_v1": {
+        "experiment_id": "clustering_discovery_reporting_v1",
+        "status": "four_reference_complete_discovery_metrics_executed",
+        "method": "MiniBatchKMeans",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "533decd0a2152340cf705cf439fc69bc1c9dda4be36f51ad0557df0ede5aaa5d",
+        "required_metrics": [
+          "coverage",
+          "full_mapped_accuracy",
+          "covered_mapped_accuracy",
+          "ari",
+          "nmi"
+        ],
+        "prequential_status": "not_applicable_static_batch",
+        "mapping_protocol": "evaluation_set_hungarian_posthoc",
+        "configuration_comparable": true,
+        "all_variant_cells_executed": true
       }
     },
     {
@@ -309,7 +360,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "bdee3feaed62f28bd99ed87b69d7a2554300d9f5da96569a40e700af31f240ed",
+        "manifest_sha256": "65d67c3d0495e0dff4ff653f7cc28ac4d23731e4146425e76a91be4d2b842608",
         "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
         "nonconverged_observations": 0,
         "variant_applicability": {
@@ -338,6 +389,29 @@
             "rationale": "unweighted standardized signed-power features"
           }
         }
+      },
+      "clustering_discovery_reporting_v1": {
+        "experiment_id": "clustering_discovery_reporting_v1",
+        "status": "four_reference_complete_discovery_metrics_executed",
+        "method": "GaussianMixture",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "533decd0a2152340cf705cf439fc69bc1c9dda4be36f51ad0557df0ede5aaa5d",
+        "required_metrics": [
+          "coverage",
+          "full_mapped_accuracy",
+          "covered_mapped_accuracy",
+          "ari",
+          "nmi"
+        ],
+        "prequential_status": "not_applicable_static_batch",
+        "mapping_protocol": "evaluation_set_hungarian_posthoc",
+        "configuration_comparable": true,
+        "all_variant_cells_executed": true
       }
     },
     {
@@ -583,7 +657,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "266f167050052c397c354212aae2145dac48ac651cce13907ae7f4bbbbf99e23",
+        "manifest_sha256": "11ff03e580dc262873faee613cc3696974d6e6d72b13b9c7008e4944d1ba7a4b",
         "adapter_source_sha256": "b8665f0fb2bc2ce266d9fc0a450731a29f7fb48b61f9f4759c1df4d6375c8b10",
         "variant_applicability": {
           "ORIGINAL": {
@@ -611,6 +685,29 @@
             "rationale": "unweighted standardized signed-power features"
           }
         }
+      },
+      "clustering_discovery_reporting_v1": {
+        "experiment_id": "clustering_discovery_reporting_v1",
+        "status": "four_reference_complete_discovery_metrics_executed",
+        "method": "Birch",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "533decd0a2152340cf705cf439fc69bc1c9dda4be36f51ad0557df0ede5aaa5d",
+        "required_metrics": [
+          "coverage",
+          "full_mapped_accuracy",
+          "covered_mapped_accuracy",
+          "ari",
+          "nmi"
+        ],
+        "prequential_status": "not_applicable_static_batch",
+        "mapping_protocol": "evaluation_set_hungarian_posthoc",
+        "configuration_comparable": true,
+        "all_variant_cells_executed": true
       }
     },
     {
@@ -772,7 +869,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "b81f55f9b2a240875675847b93a6baa916dd62fcb90751c34051c81aec44677a",
+        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {
@@ -871,7 +968,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "b81f55f9b2a240875675847b93a6baa916dd62fcb90751c34051c81aec44677a",
+        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {
@@ -1154,7 +1251,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "b81f55f9b2a240875675847b93a6baa916dd62fcb90751c34051c81aec44677a",
+        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {
@@ -1253,7 +1350,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "b81f55f9b2a240875675847b93a6baa916dd62fcb90751c34051c81aec44677a",
+        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {
@@ -1578,7 +1675,7 @@
         "reference_version": "0.27.0",
         "seed_count": 3,
         "variant_observation_count": 18,
-        "manifest_sha256": "eca1bb21335b8eaf7e4e2b74c29ff20b25d17bfdb8186191d4f1f4907d5e35ef",
+        "manifest_sha256": "04bea31ec271edb2ca16fab211c9912fc8b6c770dd1fa62048860e6f0578f66a",
         "adapter_source_sha256": "d5ce61a17f41a9f42a2b2125635673c646bd79736b6657125235be377041d034",
         "nonconverged_observations": 0,
         "variant_applicability": {
@@ -1664,7 +1761,7 @@
         "reference_version": "0.27.0",
         "seed_count": 3,
         "variant_observation_count": 18,
-        "manifest_sha256": "eca1bb21335b8eaf7e4e2b74c29ff20b25d17bfdb8186191d4f1f4907d5e35ef",
+        "manifest_sha256": "04bea31ec271edb2ca16fab211c9912fc8b6c770dd1fa62048860e6f0578f66a",
         "adapter_source_sha256": "d5ce61a17f41a9f42a2b2125635673c646bd79736b6657125235be377041d034",
         "nonconverged_observations": 0,
         "variant_applicability": {
@@ -1946,7 +2043,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "b81f55f9b2a240875675847b93a6baa916dd62fcb90751c34051c81aec44677a",
+        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {
@@ -2689,7 +2786,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "b81f55f9b2a240875675847b93a6baa916dd62fcb90751c34051c81aec44677a",
+        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {

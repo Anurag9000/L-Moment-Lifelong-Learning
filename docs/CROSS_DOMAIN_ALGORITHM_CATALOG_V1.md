@@ -46,6 +46,16 @@ leads its variants in both datasets in this small pilot. No tuning or
 confirmatory inference was performed. See
 [`docs/evidence/cross-family-real-v3/REPORT.md`](evidence/cross-family-real-v3/REPORT.md).
 
+A separate, fresh four-method clustering report pass records the discovery
+metrics previously absent from the v1/v2/v3 clustering pilot records:
+coverage, full and covered mapped accuracy, ARI, NMI, activation, configuration
+comparability, and explicit prequential N/A for static batch evaluation. The
+Hungarian mapping is fitted post hoc on the held-out evaluator labels, so the
+mapped accuracy is optimistic and must not be confused with a causal online
+score. It covers KMeans, MiniBatchKMeans, GaussianMixture, and Birch on both
+datasets and all three seeds (144 observations). See
+[`docs/evidence/clustering-discovery-reporting-v1/REPORT.md`](evidence/clustering-discovery-reporting-v1/REPORT.md).
+
 The remaining 46 rows are candidate adapter contracts. Their reference API
 identifies the intended original baseline; it does not assert that the
 dependency is installed, pinned, or validated in this repository. Before an

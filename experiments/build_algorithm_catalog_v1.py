@@ -100,6 +100,10 @@ REAL_DATA_ALGORITHM_IDS = {
 GMM_REAL_DATA_ALGORITHM_ID = "CL-03"
 RIVER_CHANGE_ALGORITHM_IDS = {"PageHinkley": "CD-02", "ADWIN": "CD-03"}
 REAL_DATA_V3_ALGORITHM_IDS = {"MiniBatchKMeans": "CL-02", "Birch": "CL-08"}
+CLUSTER_REPORT_ALGORITHM_IDS = {
+    "KMeans": "CL-01", "MiniBatchKMeans": "CL-02",
+    "GaussianMixture": "CL-03", "Birch": "CL-08",
+}
 
 
 def build_catalog() -> dict:
@@ -136,6 +140,12 @@ def build_catalog() -> dict:
     real_v3_methods = {row["method"] for row in real_v3_payload["methods"]}
     assert set(REAL_DATA_V3_ALGORITHM_IDS) <= real_v3_methods
     assert real_v3_manifest["variant_observation_count"] == 324
+    cluster_report_manifest_path = ROOT / "docs/evidence/clustering-discovery-reporting-v1/manifest.json"
+    cluster_report_manifest = json.loads(cluster_report_manifest_path.read_text())
+    cluster_report_payload = json.loads((ROOT / cluster_report_manifest["result_path"]).read_text())
+    cluster_report_methods = {row["method"] for row in cluster_report_payload["methods"]}
+    assert cluster_report_methods == set(CLUSTER_REPORT_ALGORITHM_IDS)
+    assert cluster_report_manifest["variant_observation_count"] == 144
     rows = []
     for (identifier, domain, family, name, reference, applicability, rationale,
          condition, pilot_name) in METHODS:
@@ -321,6 +331,24 @@ def build_catalog() -> dict:
             "no hyperparameter search or confirmatory inference",
             "feature augmentation changes Euclidean geometry by design",
         ]))
+    cluster_report_manifest_sha = hashlib.sha256(cluster_report_manifest_path.read_bytes()).hexdigest()
+    for method, identifier in CLUSTER_REPORT_ALGORITHM_IDS.items():
+        row = next(item for item in rows if item["algorithm_id"] == identifier)
+        row["clustering_discovery_reporting_v1"] = {
+            "experiment_id": cluster_report_manifest["experiment_id"],
+            "status": "four_reference_complete_discovery_metrics_executed",
+            "method": method,
+            "dataset_ids": sorted(cluster_report_payload["datasets"]),
+            "seed_count": cluster_report_manifest["seed_count"],
+            "variant_observation_count": 36,
+            "manifest_sha256": cluster_report_manifest_sha,
+            "required_metrics": ["coverage", "full_mapped_accuracy",
+                                 "covered_mapped_accuracy", "ari", "nmi"],
+            "prequential_status": "not_applicable_static_batch",
+            "mapping_protocol": "evaluation_set_hungarian_posthoc",
+            "configuration_comparable": True,
+            "all_variant_cells_executed": True,
+        }
     ids = [r["algorithm_id"] for r in rows]
     assert len(rows) >= 45 and len(ids) == len(set(ids))
     assert all(r["variants"]["LM5"]["class"] in CLASSES for r in rows)
@@ -344,6 +372,8 @@ def build_catalog() -> dict:
         "river_change_result_sha256": river_manifest["result_sha256"],
         "real_data_v3_source_revision": real_v3_manifest["source_revision"],
         "real_data_v3_result_sha256": real_v3_manifest["result_sha256"],
+        "clustering_discovery_reporting_source_revision": cluster_report_manifest["source_revision"],
+        "clustering_discovery_reporting_result_sha256": cluster_report_manifest["result_sha256"],
         "applicability_classes": sorted(CLASSES),
         "control_policy": {
             "MOM5_MOM10": "ordinary power-moment analogues; train-fitted, separately reported controls",
@@ -364,12 +394,15 @@ def build_catalog() -> dict:
             "river_change_detection_variant_observations": river_manifest["variant_observation_count"],
             "real_data_v3_adapters": len(REAL_DATA_V3_ALGORITHM_IDS),
             "real_data_v3_variant_observations": real_v3_manifest["variant_observation_count"],
+            "clustering_discovery_reporting_adapters": len(CLUSTER_REPORT_ALGORITHM_IDS),
+            "clustering_discovery_reporting_variant_observations": cluster_report_manifest["variant_observation_count"],
             "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
             "shared_protocol_manifest_sha256": hashlib.sha256(protocol_manifest_path.read_bytes()).hexdigest(),
             "real_data_protocol_manifest_sha256": real_manifest_sha,
             "gmm_real_data_manifest_sha256": hashlib.sha256(gmm_manifest_path.read_bytes()).hexdigest(),
             "river_change_manifest_sha256": river_manifest_sha,
             "real_data_v3_manifest_sha256": real_v3_manifest_sha,
+            "clustering_discovery_reporting_manifest_sha256": cluster_report_manifest_sha,
             "not_claimed": ["broad reference reproduction", "general external-domain validation", "publication-level results"],
         },
         "algorithms": rows,

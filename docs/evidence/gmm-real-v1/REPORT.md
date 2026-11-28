@@ -120,4 +120,4 @@ Values are mean ± sample SD across the three seeds. `summary.csv` includes n, m
 
 - Raw result: `results/gmm_real_v1/protocol_runs.json`
 - Raw SHA-256: `b996db44b4001571ca3c2bf1f412a7b6ed9f69903488a62da5132c487f6e858e`
-- Summary source: `scripts/summarize_real_data_protocol.py` (SHA-256 `dea36201b9224df8ec7607ec9dd7e8ed62bb1decb7622f725ffc99deb6180e27`).
+- Summary source: `scripts/summarize_real_data_protocol.py` (SHA-256 `4ec0148338fa3aee9f0874050e599613a8370ccde0057bd4c2c37cc61677df25`).

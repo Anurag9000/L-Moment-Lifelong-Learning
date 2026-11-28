@@ -24,7 +24,7 @@
   ],
   "report_bytes": 23280,
   "report_path": "docs/evidence/cross-family-real-v1/REPORT.md",
-  "report_sha256": "28816f8e1da8ce3d3419924c2529c9fb32a90f6d341752f89e1f4c0b6201d1bf",
+  "report_sha256": "bea52fbe41d1c2ec629b0585d6616439f7f8a9f5c93e90e0681dac40c42c05d5",
   "result_bytes": 381248,
   "result_path": "results/cross_family_real_v1/protocol_runs.json",
   "result_sha256": "7a5ef9acf7213ab5f22a0cc0d7e205ced76ec73889df90108896d609d7a424af",
@@ -36,6 +36,6 @@
   "summary_path": "docs/evidence/cross-family-real-v1/summary.csv",
   "summary_sha256": "57202e221e0ee8f8596fa43c421df213cb6afaeb1759b5d7e661180049ae22ce",
   "summary_source_path": "scripts/summarize_real_data_protocol.py",
-  "summary_source_sha256": "dea36201b9224df8ec7607ec9dd7e8ed62bb1decb7622f725ffc99deb6180e27",
+  "summary_source_sha256": "4ec0148338fa3aee9f0874050e599613a8370ccde0057bd4c2c37cc61677df25",
   "variant_observation_count": 252
 }

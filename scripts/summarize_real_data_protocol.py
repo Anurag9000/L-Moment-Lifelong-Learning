@@ -164,8 +164,46 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
             f"(examples: {examples}). These outputs remain recorded and should not be "
             "interpreted as stable estimator performance without a separate numerical audit."
         )
+    lines.extend([""])
+    metric_names = {row["metric"] for row in rows}
+    discovery_metrics = {"coverage", "full_mapped_accuracy", "covered_mapped_accuracy", "ari", "nmi"}
+    if discovery_metrics <= metric_names:
+        lines.extend([
+            "## Discovery metric summary",
+            "",
+            "Coverage and full mapped accuracy use every held-out example. Mapping is evaluation-set Hungarian assignment after predictions are fixed; it is an optimistic post-hoc clustering score, not a learner signal or causal stream map. Prequential scoring is explicitly not applicable to these static batch methods.",
+            "",
+            "| Dataset | Method | Variant | Coverage | Full mapped accuracy | Covered mapped accuracy | ARI | NMI | Prequential | Config comparable | Mechanism active |",
+            "|---|---|---|---:|---:|---:|---:|---:|---|---|---|",
+        ])
+        report_lookup = {(row["dataset"], row["method"], row["variant"], row["metric"]): row
+                         for row in rows}
+        for dataset in payload["datasets"]:
+            for method in payload["methods"]:
+                for variant in sorted(EXPECTED_VARIANTS):
+                    selected = [observation for record in payload["records"]
+                                if record["dataset_id"] == dataset
+                                and record["method"] == method["method"]
+                                for observation in record["observations"]
+                                if observation["variant"] == variant
+                                and observation["status"] == "executed"]
+                    if not selected:
+                        continue
+                    values = [report_lookup[(dataset, method["method"], variant, metric)]["mean"]
+                              for metric in ("coverage", "full_mapped_accuracy",
+                                             "covered_mapped_accuracy", "ari", "nmi")]
+                    prequential = sorted({observation["metrics"].get(
+                        "prequential_status", "not_recorded") for observation in selected})
+                    comparable = all(observation["metrics"].get(
+                        "configuration_comparable") is True for observation in selected)
+                    active = all(observation["mechanism_active"] for observation in selected)
+                    lines.append(
+                        f"| {dataset} | {method['method']} | {variant} | "
+                        + " | ".join(_fmt(value) for value in values)
+                        + f" | {', '.join(prequential)} | {comparable} | {active} |"
+                    )
+        lines.append("")
     lines.extend([
-        "",
         "## Results",
         "",
         ("Values are mean ± sample SD across the three seeds. `summary.csv` includes n, "

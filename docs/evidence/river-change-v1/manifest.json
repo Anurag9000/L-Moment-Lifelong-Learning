@@ -7,7 +7,7 @@
   "not_applicable_count": 0,
   "report_bytes": 8909,
   "report_path": "docs/evidence/river-change-v1/REPORT.md",
-  "report_sha256": "6234c53253fdcf61949c988844c5251178d0d5f974c11741cdcbe9cc6d2da84e",
+  "report_sha256": "f75d76c9c92e41fc3cfd7e85d82892bbc9262e26c9eaf92498c795f2e7d23bea",
   "result_bytes": 153604,
   "result_path": "results/river_change_v1/protocol_runs.json",
   "result_sha256": "09f8ec4bf63d7f7cbde9dece9bb0eb657bf6232db4bd191886714d98c76f36cb",
@@ -19,6 +19,6 @@
   "summary_path": "docs/evidence/river-change-v1/summary.csv",
   "summary_sha256": "c0e218f9f8f348f2010d90964fe20227e552202090a81609f4ec4663b3f2b924",
   "summary_source_path": "scripts/summarize_real_data_protocol.py",
-  "summary_source_sha256": "dea36201b9224df8ec7607ec9dd7e8ed62bb1decb7622f725ffc99deb6180e27",
+  "summary_source_sha256": "4ec0148338fa3aee9f0874050e599613a8370ccde0057bd4c2c37cc61677df25",
   "variant_observation_count": 36
 }

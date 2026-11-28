@@ -47,6 +47,14 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     assert all(row["real_data_v3"]["variant_observation_count"] == 36 for row in real_v3)
     assert catalog["implementation_summary"]["real_data_v3_variant_observations"] == 324
     assert catalog["implementation_summary"]["planned_adapters"] == 46
+    discovery = [row for row in catalog["algorithms"]
+                 if "clustering_discovery_reporting_v1" in row]
+    assert {row["algorithm"] for row in discovery} == {
+        "KMeans", "MiniBatchKMeans", "GaussianMixture", "Birch"}
+    assert all(row["clustering_discovery_reporting_v1"]["prequential_status"]
+               == "not_applicable_static_batch" for row in discovery)
+    assert catalog["implementation_summary"][
+        "clustering_discovery_reporting_variant_observations"] == 144
     for row in catalog["algorithms"]:
         for variant in ("LM5", "LM10", "MOM5", "MOM10", "NAIVE"):
             assert row["variants"][variant]["class"] in builder.CLASSES
