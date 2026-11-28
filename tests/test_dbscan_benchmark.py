@@ -7,6 +7,7 @@ from sklearn.cluster import DBSCAN
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "experiments"))
 import run_dbscan_realdata_v1 as dbscan_benchmark
+import run_dbscan_realdata_v2 as dbscan_silhouette_benchmark
 
 sys.path.pop(0)
 
@@ -52,3 +53,40 @@ def test_dbscan_configuration_has_a_deterministic_training_only_epsilon():
     first = dbscan_benchmark._calibrated_epsilon(x, min_samples=5, quantile=0.9)
     second = dbscan_benchmark._calibrated_epsilon(x, min_samples=5, quantile=0.9)
     assert first == second and np.isfinite(first) and first > 0
+
+
+def test_silhouette_coverage_epsilon_selection_rejects_single_cluster_candidates():
+    rng = np.random.default_rng(205)
+    train = np.vstack((rng.normal(-1, 0.12, size=(60, 3)),
+                       rng.normal(1, 0.12, size=(60, 3))))
+    epsilon, selection = dbscan_silhouette_benchmark._select_epsilon(
+        train, min_samples=5, seed=3
+    )
+    selected = selection["selected_candidate"]
+    assert epsilon > 0 and selection["fallback_no_valid_partition"] is False
+    assert selected["training_cluster_count"] >= 2
+    assert selected["selection_score"] is not None
+    assert len(selection["candidate_diagnostics"]) == 9
+    assert all(item["selection_score"] is None or item["training_cluster_count"] >= 2
+               for item in selection["candidate_diagnostics"])
+
+
+def test_dbscan_v2_smoke_keeps_selection_and_heldout_prediction_separate():
+    rng = np.random.default_rng(206)
+    train = np.vstack((rng.normal(-1, 0.12, size=(60, 3)),
+                       rng.normal(1, 0.12, size=(60, 3))))
+    test = np.vstack((rng.normal(-1, 0.12, size=(12, 3)),
+                      rng.normal(1, 0.12, size=(12, 3))))
+    output = dbscan_silhouette_benchmark._runner(
+        {"train_features": train, "test_features": test},
+        seed=2,
+        configuration={"min_samples": 5},
+        variants=("ORIGINAL", "LM5", "LM10", "MOM5", "MOM10", "NAIVE"),
+    )
+    assert set(output) == {"ORIGINAL", "LM5", "LM10", "MOM5", "MOM10", "NAIVE"}
+    for variant, record in output.items():
+        result = record["output"]
+        assert len(result["predictions"]) == len(test)
+        assert result["training_cluster_count"] >= 2
+        assert result["epsilon_selection"]["selected_candidate"]["selection_score"] is not None
+        assert record["mechanism_active"] is (variant != "ORIGINAL")

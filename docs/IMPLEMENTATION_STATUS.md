@@ -96,6 +96,13 @@ completed and validates its provenance, coverage, activation, and static
 prequential status. It is a negative result: every fit made one cluster and
 held-out ARI/NMI were zero. See [the v1 report](evidence/dbscan-real-v1/REPORT.md).
 
+The v2 follow-up selects epsilon from nine fixed k-distance quantiles using
+training-only silhouette multiplied by training coverage; single-cluster
+candidates cannot win. Unit tests pass. A seed-0 development smoke on both
+datasets produced 2–16 training clusters across the variants with no fallback.
+This smoke check did not use labels and is not a completed held-out benchmark;
+the v2 production run remains pending.
+
 ## Cross-domain research status update — 2026-11-29
 
 The separate cross-domain census now names 66 candidate methods across 10

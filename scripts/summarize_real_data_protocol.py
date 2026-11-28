@@ -105,6 +105,8 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
                 "cross_family_real_data_protocol_v3",
                 "gaussian_mixture_real_data_protocol_v1",
                 "clustering_discovery_reporting_v1",
+                "dbscan_realdata_v1",
+                "dbscan_realdata_v2",
             }):
         lines.extend([
             ("Wine is scikit-learn's bundled copy of UCI Wine and uses a fixed seed-specific "

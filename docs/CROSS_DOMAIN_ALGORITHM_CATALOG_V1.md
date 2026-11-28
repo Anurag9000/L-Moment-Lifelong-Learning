@@ -76,6 +76,14 @@ produced one training cluster with zero held-out ARI/NMI; this negative result
 is retained. The nearest-core rule is an adapter and is not part of the sklearn
 DBSCAN API. CL-06 is no longer counted among the planned contracts.
 
+The DBSCAN v2 follow-up is implemented and unit-tested. It replaces only the
+failed epsilon calibration with a fixed nine-quantile search, selecting by
+training-only non-noise silhouette multiplied by training coverage; candidates
+with fewer than two clusters are ineligible. A two-dataset development smoke
+run produced nondegenerate training clusters for all six variants on the
+seed-0 Wine and Optdigits splits. This is smoke evidence only, not a completed
+held-out benchmark; v2 remains pending execution and validation.
+
 The normal-only anomaly pilot adds proper novelty-detection runs for
 IsolationForest, LocalOutlierFactor, OneClassSVM, and EllipticEnvelope (144
 observations across two datasets, three seeds, and six variants). Training
