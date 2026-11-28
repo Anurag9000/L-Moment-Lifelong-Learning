@@ -12,7 +12,7 @@ The run contains **324 unique variant run IDs** across 2 datasets, 9 methods, an
 | digits | 5620 × 64 | UCI Optical Recognition of Handwritten Digits official train/test files | [source record](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) | [documentation](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) |
 | wine | 178 × 13 | scikit-learn bundled copy of UCI Wine Data Set | [source record](https://archive.ics.uci.edu/dataset/109/wine) | [documentation](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html) |
 
-Wine is scikit-learn's bundled copy of UCI Wine and uses a fixed seed-specific stratified split. Digits uses the official UCI optdigits.tra and optdigits.tes partitions without reshuffling; those partitions were collected from disjoint groups of contributors. Each seed uses 800 rows sampled without replacement from the official training partition using indices independent of target values, while retaining the complete official test partition. Features are standardized using only the training partition. Target arrays are not passed to estimator adapters; Wine targets affect only split stratification and held-out scoring.
+Wine is scikit-learn's bundled copy of UCI Wine and uses a fixed seed-specific stratified split. Digits uses the official UCI optdigits.tra and optdigits.tes partitions without reshuffling; those partitions were collected from disjoint groups of contributors. Each seed uses 800 rows sampled without replacement from the official training partition using indices independent of target values, while retaining the complete official test partition. Features are standardized using only the training partition. Target arrays are not passed to estimator adapters; target use follows the experiment-specific notes below.
 
 ## Attempt history
 
@@ -24,6 +24,7 @@ Wine is scikit-learn's bundled copy of UCI Wine and uses a fixed seed-specific s
 
 - Estimator non-convergence flags by method: FastICA: 9.
 - MLP iteration-limit flags: 9 observations.
+- Warning-bearing observations by method: FastICA: 9, MLPRegressor_autoencoder: 9.
 
 ## Results
 
@@ -360,4 +361,4 @@ Values are mean ± sample SD across the three seeds. `summary.csv` includes n, m
 
 - Raw result: `results/cross_family_real_v3/protocol_runs.json`
 - Raw SHA-256: `079d94a75fc5276834dda5699f50122a5d76d04a3fe2207d857a86ae728748b4`
-- Summary source: `scripts/summarize_real_data_protocol.py` (SHA-256 `4ec0148338fa3aee9f0874050e599613a8370ccde0057bd4c2c37cc61677df25`).
+- Summary source: `scripts/summarize_real_data_protocol.py` (SHA-256 `aba2c5ad88a067a457587623b44499199f2535b8c96f447435853c67c369e8b7`).

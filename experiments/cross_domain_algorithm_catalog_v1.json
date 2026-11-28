@@ -30,6 +30,8 @@
   "real_data_v3_result_sha256": "079d94a75fc5276834dda5699f50122a5d76d04a3fe2207d857a86ae728748b4",
   "clustering_discovery_reporting_source_revision": "84dd9fee701ffeaebbed8490e96b33fd4c9dca0f",
   "clustering_discovery_reporting_result_sha256": "7751763c2e3d867953f8537c68b9cc1f248017fb8a7fdf8ae6dcd45b097dbb35",
+  "normal_only_anomaly_source_revision": "e905c0cb1581fdb1d49055406b036cbd31ea9a2e",
+  "normal_only_anomaly_result_sha256": "8d092d7b6c11a763699dd0640a79725bb21aed9099362b3f0f792524687a1d8e",
   "applicability_classes": [
     "augment",
     "control",
@@ -43,8 +45,8 @@
     "not_applicable": "record the reason and input condition; do not force a moment variant"
   },
   "implementation_summary": {
-    "pilot_adapters": 9,
-    "planned_adapters": 46,
+    "pilot_adapters": 7,
+    "planned_adapters": 44,
     "shared_protocol_adapters": 8,
     "shared_protocol_variant_observations": 144,
     "real_data_protocol_adapters": 7,
@@ -58,13 +60,16 @@
     "real_data_v3_variant_observations": 324,
     "clustering_discovery_reporting_adapters": 4,
     "clustering_discovery_reporting_variant_observations": 144,
+    "normal_only_anomaly_adapters": 4,
+    "normal_only_anomaly_variant_observations": 144,
     "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
     "shared_protocol_manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8",
-    "real_data_protocol_manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
-    "gmm_real_data_manifest_sha256": "65d67c3d0495e0dff4ff653f7cc28ac4d23731e4146425e76a91be4d2b842608",
-    "river_change_manifest_sha256": "04bea31ec271edb2ca16fab211c9912fc8b6c770dd1fa62048860e6f0578f66a",
-    "real_data_v3_manifest_sha256": "11ff03e580dc262873faee613cc3696974d6e6d72b13b9c7008e4944d1ba7a4b",
-    "clustering_discovery_reporting_manifest_sha256": "533decd0a2152340cf705cf439fc69bc1c9dda4be36f51ad0557df0ede5aaa5d",
+    "real_data_protocol_manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
+    "gmm_real_data_manifest_sha256": "9b7d7aab4d9f52f4453e117092c2d80819d644d30ce719830adec43c3bd75862",
+    "river_change_manifest_sha256": "87c647e4245580a52e098d0294e321479759537c8293456ad8213ba439fc2e0c",
+    "real_data_v3_manifest_sha256": "c8b9fdaf089c8579415d95cbfb4bd1f2be02058664cf591586eceb5220b2e733",
+    "clustering_discovery_reporting_manifest_sha256": "9ffe1383d00e14f9cdf798180e4bfbfa2240d131122d50102385e7ea9c756054",
+    "normal_only_anomaly_manifest_sha256": "c8f155f03e9ae6e79d9e3ef352699289fa8bfba4a3a744984ac0419ba5bdb77b",
     "not_claimed": [
       "broad reference reproduction",
       "general external-domain validation",
@@ -139,7 +144,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
+        "manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {
@@ -180,7 +185,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "533decd0a2152340cf705cf439fc69bc1c9dda4be36f51ad0557df0ede5aaa5d",
+        "manifest_sha256": "9ffe1383d00e14f9cdf798180e4bfbfa2240d131122d50102385e7ea9c756054",
         "required_metrics": [
           "coverage",
           "full_mapped_accuracy",
@@ -253,7 +258,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "11ff03e580dc262873faee613cc3696974d6e6d72b13b9c7008e4944d1ba7a4b",
+        "manifest_sha256": "c8b9fdaf089c8579415d95cbfb4bd1f2be02058664cf591586eceb5220b2e733",
         "adapter_source_sha256": "b8665f0fb2bc2ce266d9fc0a450731a29f7fb48b61f9f4759c1df4d6375c8b10",
         "variant_applicability": {
           "ORIGINAL": {
@@ -292,7 +297,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "533decd0a2152340cf705cf439fc69bc1c9dda4be36f51ad0557df0ede5aaa5d",
+        "manifest_sha256": "9ffe1383d00e14f9cdf798180e4bfbfa2240d131122d50102385e7ea9c756054",
         "required_metrics": [
           "coverage",
           "full_mapped_accuracy",
@@ -360,7 +365,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "65d67c3d0495e0dff4ff653f7cc28ac4d23731e4146425e76a91be4d2b842608",
+        "manifest_sha256": "9b7d7aab4d9f52f4453e117092c2d80819d644d30ce719830adec43c3bd75862",
         "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
         "nonconverged_observations": 0,
         "variant_applicability": {
@@ -400,7 +405,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "533decd0a2152340cf705cf439fc69bc1c9dda4be36f51ad0557df0ede5aaa5d",
+        "manifest_sha256": "9ffe1383d00e14f9cdf798180e4bfbfa2240d131122d50102385e7ea9c756054",
         "required_metrics": [
           "coverage",
           "full_mapped_accuracy",
@@ -657,7 +662,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "11ff03e580dc262873faee613cc3696974d6e6d72b13b9c7008e4944d1ba7a4b",
+        "manifest_sha256": "c8b9fdaf089c8579415d95cbfb4bd1f2be02058664cf591586eceb5220b2e733",
         "adapter_source_sha256": "b8665f0fb2bc2ce266d9fc0a450731a29f7fb48b61f9f4759c1df4d6375c8b10",
         "variant_applicability": {
           "ORIGINAL": {
@@ -696,7 +701,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "533decd0a2152340cf705cf439fc69bc1c9dda4be36f51ad0557df0ede5aaa5d",
+        "manifest_sha256": "9ffe1383d00e14f9cdf798180e4bfbfa2240d131122d50102385e7ea9c756054",
         "required_metrics": [
           "coverage",
           "full_mapped_accuracy",
@@ -869,7 +874,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
+        "manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {
@@ -968,7 +973,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
+        "manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {
@@ -1190,9 +1195,9 @@
       "task_family": "outlier_detection",
       "algorithm": "IsolationForest",
       "original_reference": "sklearn.ensemble.IsolationForest",
-      "reference_status": "executed_in_synthetic_pilot",
-      "reference_fidelity": "named_original_branch; synthetic pilot only",
-      "adapter_status": "synthetic_pilot_v1",
+      "reference_status": "named_sklearn_novelty_reference_executed_on_two_real_datasets",
+      "reference_fidelity": "scikit-learn novelty estimator fitted only on protocol-selected normal training features",
+      "adapter_status": "normal_only_real_data_pilot_v2",
       "pilot_experiment": "cross_family_lm_synthetic_v1",
       "pilot_method": "IsolationForest",
       "variants": {
@@ -1223,7 +1228,7 @@
           "rationale": "declared naive statistic replacement/feature power control"
         }
       },
-      "evidence_status": "synthetic_3_seed_pilot",
+      "evidence_status": "two_dataset_three_seed_normal_only_exploratory_pilot",
       "limitations": [
         "synthetic data only",
         "three seeds",
@@ -1231,7 +1236,11 @@
         "only two small datasets for the real-data pilot",
         "three seeds; no hyperparameter search or confirmatory inference",
         "generic pooled higher-order features or fixed density wrapper",
-        "FastICA non-convergence and MLP iteration limits are recorded per observation"
+        "FastICA non-convergence and MLP iteration limits are recorded per observation",
+        "anomaly target is a predeclared dataset class, not natural anomaly ground truth",
+        "three seeds; no hyperparameter or false-positive calibration",
+        "normal training subset is selected by the predeclared class label at protocol construction; detector receives features only",
+        "generic pooled higher-order augmentation is not a canonical estimator adaptation"
       ],
       "shared_protocol_v2": {
         "experiment_id": "cross_family_protocol_v2",
@@ -1251,7 +1260,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
+        "manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {
@@ -1281,6 +1290,52 @@
         },
         "fastica_nonconvergence_observations": 0,
         "mlp_iteration_limit_observations": 0
+      },
+      "normal_only_anomaly_v2": {
+        "experiment_id": "normal_only_anomaly_real_data_v2",
+        "status": "warning_audited_normal_only_real_data_pilot",
+        "method": "IsolationForest",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "c8f155f03e9ae6e79d9e3ef352699289fa8bfba4a3a744984ac0419ba5bdb77b",
+        "adapter_source_sha256": "369d8027b915b6d789ec3d9463080468aa43f8913659e1ef7f26ad84c6079391",
+        "normal_only_training": true,
+        "warning_bearing_observations": 0,
+        "metrics": [
+          "roc_auc",
+          "average_precision",
+          "coverage"
+        ],
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unchanged named novelty detector"
+          },
+          "LM5": {
+            "class": "augment",
+            "rationale": "normal-training-only fitted order-five features"
+          },
+          "LM10": {
+            "class": "augment",
+            "rationale": "normal-training-only fitted order-ten features"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "normal-training-only ordinary order-five control"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "normal-training-only ordinary order-ten control"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "normal-training-only unweighted signed-power control"
+          }
+        }
       }
     },
     {
@@ -1289,9 +1344,9 @@
       "task_family": "outlier_detection",
       "algorithm": "LocalOutlierFactor novelty",
       "original_reference": "sklearn.neighbors.LocalOutlierFactor(novelty=True)",
-      "reference_status": "executed_in_synthetic_pilot",
-      "reference_fidelity": "named_original_branch; synthetic pilot only",
-      "adapter_status": "synthetic_pilot_v1",
+      "reference_status": "named_sklearn_novelty_reference_executed_on_two_real_datasets",
+      "reference_fidelity": "scikit-learn novelty estimator fitted only on protocol-selected normal training features",
+      "adapter_status": "normal_only_real_data_pilot_v2",
       "pilot_experiment": "cross_family_lm_synthetic_v1",
       "pilot_method": "LocalOutlierFactor",
       "variants": {
@@ -1322,7 +1377,7 @@
           "rationale": "declared naive statistic replacement/feature power control"
         }
       },
-      "evidence_status": "synthetic_3_seed_pilot",
+      "evidence_status": "two_dataset_three_seed_normal_only_exploratory_pilot",
       "limitations": [
         "synthetic data only",
         "three seeds",
@@ -1330,7 +1385,11 @@
         "only two small datasets for the real-data pilot",
         "three seeds; no hyperparameter search or confirmatory inference",
         "generic pooled higher-order features or fixed density wrapper",
-        "FastICA non-convergence and MLP iteration limits are recorded per observation"
+        "FastICA non-convergence and MLP iteration limits are recorded per observation",
+        "anomaly target is a predeclared dataset class, not natural anomaly ground truth",
+        "three seeds; no hyperparameter or false-positive calibration",
+        "normal training subset is selected by the predeclared class label at protocol construction; detector receives features only",
+        "generic pooled higher-order augmentation is not a canonical estimator adaptation"
       ],
       "shared_protocol_v2": {
         "experiment_id": "cross_family_protocol_v2",
@@ -1350,7 +1409,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
+        "manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {
@@ -1380,6 +1439,52 @@
         },
         "fastica_nonconvergence_observations": 0,
         "mlp_iteration_limit_observations": 0
+      },
+      "normal_only_anomaly_v2": {
+        "experiment_id": "normal_only_anomaly_real_data_v2",
+        "status": "warning_audited_normal_only_real_data_pilot",
+        "method": "LocalOutlierFactor",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "c8f155f03e9ae6e79d9e3ef352699289fa8bfba4a3a744984ac0419ba5bdb77b",
+        "adapter_source_sha256": "369d8027b915b6d789ec3d9463080468aa43f8913659e1ef7f26ad84c6079391",
+        "normal_only_training": true,
+        "warning_bearing_observations": 0,
+        "metrics": [
+          "roc_auc",
+          "average_precision",
+          "coverage"
+        ],
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unchanged named novelty detector"
+          },
+          "LM5": {
+            "class": "augment",
+            "rationale": "normal-training-only fitted order-five features"
+          },
+          "LM10": {
+            "class": "augment",
+            "rationale": "normal-training-only fitted order-ten features"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "normal-training-only ordinary order-five control"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "normal-training-only ordinary order-ten control"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "normal-training-only unweighted signed-power control"
+          }
+        }
       }
     },
     {
@@ -1388,15 +1493,15 @@
       "task_family": "outlier_detection",
       "algorithm": "OneClassSVM",
       "original_reference": "sklearn.svm.OneClassSVM",
-      "reference_status": "catalogued_not_yet_implemented_or_pinned",
-      "reference_fidelity": "contract only; implementation and version pin required",
-      "adapter_status": "planned",
+      "reference_status": "named_sklearn_novelty_reference_executed_on_two_real_datasets",
+      "reference_fidelity": "scikit-learn novelty estimator fitted only on protocol-selected normal training features",
+      "adapter_status": "normal_only_real_data_pilot_v2",
       "pilot_experiment": null,
       "pilot_method": null,
       "variants": {
         "ORIGINAL": {
           "class": "reference",
-          "status": "planned"
+          "status": "pilot_executed"
         },
         "LM5": {
           "class": "augment",
@@ -1421,12 +1526,62 @@
           "rationale": "declared naive statistic replacement/feature power control"
         }
       },
-      "evidence_status": "not_run",
+      "evidence_status": "two_dataset_three_seed_normal_only_exploratory_pilot",
       "limitations": [
         "adapter absent",
         "dependency and version not pinned",
-        "no empirical result"
-      ]
+        "no empirical result",
+        "anomaly target is a predeclared dataset class, not natural anomaly ground truth",
+        "three seeds; no hyperparameter or false-positive calibration",
+        "normal training subset is selected by the predeclared class label at protocol construction; detector receives features only",
+        "generic pooled higher-order augmentation is not a canonical estimator adaptation"
+      ],
+      "normal_only_anomaly_v2": {
+        "experiment_id": "normal_only_anomaly_real_data_v2",
+        "status": "warning_audited_normal_only_real_data_pilot",
+        "method": "OneClassSVM",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "c8f155f03e9ae6e79d9e3ef352699289fa8bfba4a3a744984ac0419ba5bdb77b",
+        "adapter_source_sha256": "369d8027b915b6d789ec3d9463080468aa43f8913659e1ef7f26ad84c6079391",
+        "normal_only_training": true,
+        "warning_bearing_observations": 0,
+        "metrics": [
+          "roc_auc",
+          "average_precision",
+          "coverage"
+        ],
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unchanged named novelty detector"
+          },
+          "LM5": {
+            "class": "augment",
+            "rationale": "normal-training-only fitted order-five features"
+          },
+          "LM10": {
+            "class": "augment",
+            "rationale": "normal-training-only fitted order-ten features"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "normal-training-only ordinary order-five control"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "normal-training-only ordinary order-ten control"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "normal-training-only unweighted signed-power control"
+          }
+        }
+      }
     },
     {
       "algorithm_id": "AD-04",
@@ -1434,15 +1589,15 @@
       "task_family": "outlier_detection",
       "algorithm": "EllipticEnvelope",
       "original_reference": "sklearn.covariance.EllipticEnvelope",
-      "reference_status": "catalogued_not_yet_implemented_or_pinned",
-      "reference_fidelity": "contract only; implementation and version pin required",
-      "adapter_status": "planned",
+      "reference_status": "named_sklearn_novelty_reference_executed_on_two_real_datasets",
+      "reference_fidelity": "scikit-learn novelty estimator fitted only on protocol-selected normal training features",
+      "adapter_status": "normal_only_real_data_pilot_v2",
       "pilot_experiment": null,
       "pilot_method": null,
       "variants": {
         "ORIGINAL": {
           "class": "reference",
-          "status": "planned"
+          "status": "pilot_executed"
         },
         "LM5": {
           "class": "augment",
@@ -1467,12 +1622,62 @@
           "rationale": "declared naive statistic replacement/feature power control"
         }
       },
-      "evidence_status": "not_run",
+      "evidence_status": "two_dataset_three_seed_normal_only_exploratory_pilot",
       "limitations": [
         "adapter absent",
         "dependency and version not pinned",
-        "no empirical result"
-      ]
+        "no empirical result",
+        "anomaly target is a predeclared dataset class, not natural anomaly ground truth",
+        "three seeds; no hyperparameter or false-positive calibration",
+        "normal training subset is selected by the predeclared class label at protocol construction; detector receives features only",
+        "generic pooled higher-order augmentation is not a canonical estimator adaptation"
+      ],
+      "normal_only_anomaly_v2": {
+        "experiment_id": "normal_only_anomaly_real_data_v2",
+        "status": "warning_audited_normal_only_real_data_pilot",
+        "method": "EllipticEnvelope",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "c8f155f03e9ae6e79d9e3ef352699289fa8bfba4a3a744984ac0419ba5bdb77b",
+        "adapter_source_sha256": "369d8027b915b6d789ec3d9463080468aa43f8913659e1ef7f26ad84c6079391",
+        "normal_only_training": true,
+        "warning_bearing_observations": 18,
+        "metrics": [
+          "roc_auc",
+          "average_precision",
+          "coverage"
+        ],
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unchanged named novelty detector"
+          },
+          "LM5": {
+            "class": "augment",
+            "rationale": "normal-training-only fitted order-five features"
+          },
+          "LM10": {
+            "class": "augment",
+            "rationale": "normal-training-only fitted order-ten features"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "normal-training-only ordinary order-five control"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "normal-training-only ordinary order-ten control"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "normal-training-only unweighted signed-power control"
+          }
+        }
+      }
     },
     {
       "algorithm_id": "AD-05",
@@ -1675,7 +1880,7 @@
         "reference_version": "0.27.0",
         "seed_count": 3,
         "variant_observation_count": 18,
-        "manifest_sha256": "04bea31ec271edb2ca16fab211c9912fc8b6c770dd1fa62048860e6f0578f66a",
+        "manifest_sha256": "87c647e4245580a52e098d0294e321479759537c8293456ad8213ba439fc2e0c",
         "adapter_source_sha256": "d5ce61a17f41a9f42a2b2125635673c646bd79736b6657125235be377041d034",
         "nonconverged_observations": 0,
         "variant_applicability": {
@@ -1761,7 +1966,7 @@
         "reference_version": "0.27.0",
         "seed_count": 3,
         "variant_observation_count": 18,
-        "manifest_sha256": "04bea31ec271edb2ca16fab211c9912fc8b6c770dd1fa62048860e6f0578f66a",
+        "manifest_sha256": "87c647e4245580a52e098d0294e321479759537c8293456ad8213ba439fc2e0c",
         "adapter_source_sha256": "d5ce61a17f41a9f42a2b2125635673c646bd79736b6657125235be377041d034",
         "nonconverged_observations": 0,
         "variant_applicability": {
@@ -2043,7 +2248,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
+        "manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {
@@ -2786,7 +2991,7 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "681fa06e4939a8d218303f73d4dcbc0433544d14ba29dc376fcd7ae512596802",
+        "manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
         "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
         "variant_applicability": {
           "ORIGINAL": {

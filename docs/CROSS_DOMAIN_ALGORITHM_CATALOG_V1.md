@@ -56,7 +56,20 @@ score. It covers KMeans, MiniBatchKMeans, GaussianMixture, and Birch on both
 datasets and all three seeds (144 observations). See
 [`docs/evidence/clustering-discovery-reporting-v1/REPORT.md`](evidence/clustering-discovery-reporting-v1/REPORT.md).
 
-The remaining 46 rows are candidate adapter contracts. Their reference API
+The normal-only anomaly pilot adds proper novelty-detection runs for
+IsolationForest, LocalOutlierFactor, OneClassSVM, and EllipticEnvelope (144
+observations across two datasets, three seeds, and six variants). Training
+uses only the predeclared non-anomaly-class rows; labels are used by the
+protocol to select those rows and remain outside the detector. Results are
+exploratory and use synthetic anomaly semantics (one held-out class against
+the rest). EllipticEnvelope emitted non-full-rank covariance warnings in all
+18 Optdigits method/seed/variant cells; those warnings are recorded per cell.
+The first attempt is retained as superseded because its stderr warnings were
+not assigned to specific observations. See
+[`docs/evidence/normal-only-anomaly-real-v2/REPORT.md`](evidence/normal-only-anomaly-real-v2/REPORT.md)
+and the v1 [superseded attempt](evidence/normal-only-anomaly-real-v1/REPORT.md).
+
+The remaining 44 rows are candidate adapter contracts. Their reference API
 identifies the intended original baseline; it does not assert that the
 dependency is installed, pinned, or validated in this repository. Before an
 adapter is implemented, pin the dependency and method version, record the
@@ -102,7 +115,7 @@ The catalog therefore does not force every method to run every variant.
 
 ## Next implementation gates
 
-1. Review the 51 planned contracts and prioritize a small, diverse set without
+1. Review the 44 planned contracts and prioritize a small, diverse set without
    changing the declared method semantics.
 2. Pin and validate each original reference before adding LM adapters.
 3. Add adapters only where the applicability contract permits them, with
@@ -126,7 +139,7 @@ metrics and explicit mechanism activation/reasons, and emits a reasoned
 `not_applicable` row without invoking that variant. Adapter-specific code must
 still implement the reference method faithfully, define its data-access
 boundary, and compute task-specific metrics. The interface tests are not
-evidence that all 61 methods have adapters; 46 remain planned.
+evidence that all 61 methods have adapters; 44 remain planned.
 
 The first adapter using this shared contract has also executed: KMeans with
 ORIGINAL, LM5, LM10, MOM5, MOM10, and NAIVE on three synthetic seeds. Its run

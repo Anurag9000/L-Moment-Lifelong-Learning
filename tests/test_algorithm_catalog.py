@@ -19,10 +19,10 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     ids = [row["algorithm_id"] for row in catalog["algorithms"]]
     assert len(ids) == len(set(ids))
     pilot = [row for row in catalog["algorithms"]
-             if row["adapter_status"] == "synthetic_pilot_v1"]
+             if row["pilot_experiment"] == builder.PILOT_EXPERIMENT]
     planned = [row for row in catalog["algorithms"] if row["adapter_status"] == "planned"]
     assert len(pilot) == 9
-    assert len(planned) == 46
+    assert len(planned) == 44
     assert all(row["evidence_status"] == "not_run" for row in planned)
     shared = [row for row in catalog["algorithms"] if "shared_protocol_v2" in row]
     assert len(shared) == 8
@@ -46,7 +46,6 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     assert {row["algorithm"] for row in real_v3} == {"MiniBatchKMeans", "Birch"}
     assert all(row["real_data_v3"]["variant_observation_count"] == 36 for row in real_v3)
     assert catalog["implementation_summary"]["real_data_v3_variant_observations"] == 324
-    assert catalog["implementation_summary"]["planned_adapters"] == 46
     discovery = [row for row in catalog["algorithms"]
                  if "clustering_discovery_reporting_v1" in row]
     assert {row["algorithm"] for row in discovery} == {
@@ -55,6 +54,13 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
                == "not_applicable_static_batch" for row in discovery)
     assert catalog["implementation_summary"][
         "clustering_discovery_reporting_variant_observations"] == 144
+    normal_anomaly = [row for row in catalog["algorithms"]
+                      if "normal_only_anomaly_v2" in row]
+    assert {row["algorithm"] for row in normal_anomaly} == {
+        "IsolationForest", "LocalOutlierFactor novelty", "OneClassSVM", "EllipticEnvelope"}
+    assert all(row["normal_only_anomaly_v2"]["normal_only_training"] for row in normal_anomaly)
+    assert catalog["implementation_summary"]["normal_only_anomaly_variant_observations"] == 144
+    assert catalog["implementation_summary"]["planned_adapters"] == 44
     for row in catalog["algorithms"]:
         for variant in ("LM5", "LM10", "MOM5", "MOM10", "NAIVE"):
             assert row["variants"][variant]["class"] in builder.CLASSES

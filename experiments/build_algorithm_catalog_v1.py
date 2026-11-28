@@ -104,6 +104,10 @@ CLUSTER_REPORT_ALGORITHM_IDS = {
     "KMeans": "CL-01", "MiniBatchKMeans": "CL-02",
     "GaussianMixture": "CL-03", "Birch": "CL-08",
 }
+NORMAL_ONLY_ANOMALY_IDS = {
+    "IsolationForest": "AD-01", "LocalOutlierFactor": "AD-02",
+    "OneClassSVM": "AD-03", "EllipticEnvelope": "AD-04",
+}
 
 
 def build_catalog() -> dict:
@@ -146,6 +150,12 @@ def build_catalog() -> dict:
     cluster_report_methods = {row["method"] for row in cluster_report_payload["methods"]}
     assert cluster_report_methods == set(CLUSTER_REPORT_ALGORITHM_IDS)
     assert cluster_report_manifest["variant_observation_count"] == 144
+    anomaly_manifest_path = ROOT / "docs/evidence/normal-only-anomaly-real-v2/manifest.json"
+    anomaly_manifest = json.loads(anomaly_manifest_path.read_text())
+    anomaly_payload = json.loads((ROOT / anomaly_manifest["result_path"]).read_text())
+    anomaly_methods = {row["method"] for row in anomaly_payload["methods"]}
+    assert anomaly_methods == set(NORMAL_ONLY_ANOMALY_IDS)
+    assert anomaly_manifest["variant_observation_count"] == 144
     rows = []
     for (identifier, domain, family, name, reference, applicability, rationale,
          condition, pilot_name) in METHODS:
@@ -349,6 +359,43 @@ def build_catalog() -> dict:
             "configuration_comparable": True,
             "all_variant_cells_executed": True,
         }
+    anomaly_manifest_sha = hashlib.sha256(anomaly_manifest_path.read_bytes()).hexdigest()
+    for method, identifier in NORMAL_ONLY_ANOMALY_IDS.items():
+        row = next(item for item in rows if item["algorithm_id"] == identifier)
+        method_records = [record for record in anomaly_payload["records"]
+                          if record["method"] == method]
+        row["adapter_status"] = "normal_only_real_data_pilot_v2"
+        row["reference_status"] = "named_sklearn_novelty_reference_executed_on_two_real_datasets"
+        row["reference_fidelity"] = "scikit-learn novelty estimator fitted only on protocol-selected normal training features"
+        row["evidence_status"] = "two_dataset_three_seed_normal_only_exploratory_pilot"
+        row["variants"]["ORIGINAL"]["status"] = "pilot_executed"
+        warning_count = sum(
+            observation.get("metrics", {}).get("warning_count", 0) > 0
+            for record in method_records for observation in record["observations"]
+        )
+        row["normal_only_anomaly_v2"] = {
+            "experiment_id": anomaly_manifest["experiment_id"],
+            "status": "warning_audited_normal_only_real_data_pilot",
+            "method": method,
+            "dataset_ids": sorted(anomaly_payload["datasets"]),
+            "seed_count": anomaly_manifest["seed_count"],
+            "variant_observation_count": 36,
+            "manifest_sha256": anomaly_manifest_sha,
+            "adapter_source_sha256": anomaly_manifest["adapter_source_sha256"],
+            "normal_only_training": True,
+            "warning_bearing_observations": warning_count,
+            "metrics": ["roc_auc", "average_precision", "coverage"],
+            "variant_applicability": {
+                item["variant"]: item["applicability"]
+                for item in method_records[0]["observations"]
+            },
+        }
+        row["limitations"] = list(dict.fromkeys(row["limitations"] + [
+            "anomaly target is a predeclared dataset class, not natural anomaly ground truth",
+            "three seeds; no hyperparameter or false-positive calibration",
+            "normal training subset is selected by the predeclared class label at protocol construction; detector receives features only",
+            "generic pooled higher-order augmentation is not a canonical estimator adaptation",
+        ]))
     ids = [r["algorithm_id"] for r in rows]
     assert len(rows) >= 45 and len(ids) == len(set(ids))
     assert all(r["variants"]["LM5"]["class"] in CLASSES for r in rows)
@@ -374,6 +421,8 @@ def build_catalog() -> dict:
         "real_data_v3_result_sha256": real_v3_manifest["result_sha256"],
         "clustering_discovery_reporting_source_revision": cluster_report_manifest["source_revision"],
         "clustering_discovery_reporting_result_sha256": cluster_report_manifest["result_sha256"],
+        "normal_only_anomaly_source_revision": anomaly_manifest["source_revision"],
+        "normal_only_anomaly_result_sha256": anomaly_manifest["result_sha256"],
         "applicability_classes": sorted(CLASSES),
         "control_policy": {
             "MOM5_MOM10": "ordinary power-moment analogues; train-fitted, separately reported controls",
@@ -396,6 +445,8 @@ def build_catalog() -> dict:
             "real_data_v3_variant_observations": real_v3_manifest["variant_observation_count"],
             "clustering_discovery_reporting_adapters": len(CLUSTER_REPORT_ALGORITHM_IDS),
             "clustering_discovery_reporting_variant_observations": cluster_report_manifest["variant_observation_count"],
+            "normal_only_anomaly_adapters": len(NORMAL_ONLY_ANOMALY_IDS),
+            "normal_only_anomaly_variant_observations": anomaly_manifest["variant_observation_count"],
             "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
             "shared_protocol_manifest_sha256": hashlib.sha256(protocol_manifest_path.read_bytes()).hexdigest(),
             "real_data_protocol_manifest_sha256": real_manifest_sha,
@@ -403,6 +454,7 @@ def build_catalog() -> dict:
             "river_change_manifest_sha256": river_manifest_sha,
             "real_data_v3_manifest_sha256": real_v3_manifest_sha,
             "clustering_discovery_reporting_manifest_sha256": cluster_report_manifest_sha,
+            "normal_only_anomaly_manifest_sha256": anomaly_manifest_sha,
             "not_claimed": ["broad reference reproduction", "general external-domain validation", "publication-level results"],
         },
         "algorithms": rows,

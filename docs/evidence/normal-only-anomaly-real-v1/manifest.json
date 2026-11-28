@@ -1,0 +1,26 @@
+{
+  "adapter_source_sha256": "5f374f5641eff76c2ae2f44f3604bd2ed3815bb809856ba44bd510f0fa220a6d",
+  "audit_notes": [
+    "Superseded by normal_only_anomaly_real_data_v2: repeated EllipticEnvelope non-full-rank warnings appeared in execution stderr but were not assigned to individual observations; raw v1 results are preserved unchanged."
+  ],
+  "dataset_count": 2,
+  "experiment_id": "normal_only_anomaly_real_data_v1",
+  "logical_run_count": 144,
+  "method_count": 4,
+  "not_applicable_count": 0,
+  "report_bytes": 19697,
+  "report_path": "docs/evidence/normal-only-anomaly-real-v1/REPORT.md",
+  "report_sha256": "b7c76dd46c18566f1f7e4ec9c1e15df8523d6ae2166d50cf7f6ddfe7f2cca7d2",
+  "result_bytes": 226892,
+  "result_path": "results/normal_only_anomaly_real_v1/protocol_runs.json",
+  "result_sha256": "de08cef315f986ea2df2b7549bee0a016d8d72dc517d8adb7a2ffe5145f61dd3",
+  "seed_count": 3,
+  "source_revision": "9368fc8a00ed6b7dc0c7086ce674bfcde79eb5aa",
+  "status": "completed_superseded_warning_attribution_incomplete",
+  "summary_bytes": 24534,
+  "summary_path": "docs/evidence/normal-only-anomaly-real-v1/summary.csv",
+  "summary_sha256": "ffffdedef335056169d96cb8f95a0a49075dd6837cf28a42830c20ff3450a1eb",
+  "summary_source_path": "scripts/summarize_real_data_protocol.py",
+  "summary_source_sha256": "aba2c5ad88a067a457587623b44499199f2535b8c96f447435853c67c369e8b7",
+  "variant_observation_count": 144
+}

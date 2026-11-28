@@ -179,3 +179,20 @@ fitted post hoc on held-out evaluator labels; therefore mapped accuracy is
 optimistic and is not comparable to causal prequential mapping. The older
 v1/v2/v3 results remain frozen and unchanged. See
 [`clustering-discovery-reporting-v1`](evidence/clustering-discovery-reporting-v1/REPORT.md).
+
+## Normal-only anomaly benchmark
+
+The warning-audited anomaly v2 executed IsolationForest, LocalOutlierFactor,
+OneClassSVM, and EllipticEnvelope with ORIGINAL, LM5, LM10, MOM5, MOM10, and
+NAIVE (144 observations). Detectors were fitted only on normal training
+features; the protocol used target class IDs to construct that normal-only
+training set, and the detector API received features without labels. On Wine,
+all four ORIGINAL mean ROC AUC scores exceeded both LM5 and LM10; on Optdigits,
+LM10 improved over ORIGINAL for LocalOutlierFactor but declined for the other
+three detectors. These labels define held-out class-versus-rest anomalies,
+not naturally occurring anomalies. EllipticEnvelope emitted the non-full-rank
+covariance warning for all 18 Optdigits observations, captured per run. Its v1
+predecessor is retained but superseded because warnings were not attributable
+to individual records. The catalog now has 44 planned adapters. See
+[`normal-only-anomaly-real-v2`](evidence/normal-only-anomaly-real-v2/REPORT.md)
+and its [superseded v1 report](evidence/normal-only-anomaly-real-v1/REPORT.md).

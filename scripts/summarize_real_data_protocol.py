@@ -98,7 +98,14 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
             f"[documentation]({spec['dataset_docs']}) |"
         )
     lines.append("")
-    if set(payload["datasets"]) == {"wine", "digits"}:
+    if (set(payload["datasets"]) == {"wine", "digits"}
+            and payload["experiment_id"] in {
+                "cross_family_real_data_protocol_v1",
+                "cross_family_real_data_protocol_v2",
+                "cross_family_real_data_protocol_v3",
+                "gaussian_mixture_real_data_protocol_v1",
+                "clustering_discovery_reporting_v1",
+            }):
         lines.extend([
             ("Wine is scikit-learn's bundled copy of UCI Wine and uses a fixed seed-specific "
              "stratified split. Digits uses the official UCI optdigits.tra and optdigits.tes "
@@ -107,7 +114,7 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
              "from the official training partition using indices independent of target values, "
              "while retaining the complete official test partition. Features are standardized "
              "using only the training partition. Target arrays are not passed to estimator "
-             "adapters; Wine targets affect only split stratification and held-out scoring."),
+             "adapters; target use follows the experiment-specific notes below."),
             "",
         ])
     else:
@@ -142,6 +149,16 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
         observation.get("metrics", {}).get("hit_iteration_limit") is True
         for record in payload["records"] for observation in record["observations"]
     )
+    warning_bearing = Counter(
+        record["method"]
+        for record in payload["records"] for observation in record["observations"]
+        if observation.get("metrics", {}).get("warning_count", 0) > 0
+    )
+    warning_messages = defaultdict(set)
+    for record in payload["records"]:
+        for observation in record["observations"]:
+            for message in observation.get("metrics", {}).get("warning_messages", []):
+                warning_messages[record["method"]].add(message)
     extreme_reconstruction = [
         (record["dataset_id"], record["method"], observation["variant"],
          observation["metrics"]["reconstruction_mse"])
@@ -154,6 +171,13 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
     lines.append(f"- Estimator non-convergence flags by method: {nonconvergence_text}.")
     if has_iteration_limit_metric:
         lines.append(f"- MLP iteration-limit flags: {iteration_limited} observations.")
+    if warning_bearing:
+        warning_text = ", ".join(
+            f"{method}: {count}" for method, count in sorted(warning_bearing.items()))
+        lines.append(f"- Warning-bearing observations by method: {warning_text}.")
+        for method, messages in sorted(warning_messages.items()):
+            for message in sorted(messages):
+                lines.append(f"- {method} warning: `{message}`.")
     if extreme_reconstruction:
         examples = ", ".join(
             f"{dataset}/{method}/{variant}={value:.3g}"
@@ -252,6 +276,8 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
         lines.append(f"- {note}")
     for limitation in payload["limitations"]:
         lines.append(f"- Limitation: {limitation}")
+    for note in manifest.get("audit_notes", []):
+        lines.append(f"- Audit note: {note}")
     lines.extend([
         (f"- No result here is a publication-grade or confirmatory claim. The {scope} scope "
         "is limited, and the run matrix has only three seeds per cell."),

@@ -72,7 +72,7 @@ methods; the shared-protocol pilot covers eight methods, including one newly
 catalogued MLPRegressor autoencoder. The real-data pilots cover seven methods
 plus a separate GaussianMixture run. Page-Hinkley and ADWIN now have a
 controlled synthetic stream pilot, with mixed/negative outcomes and no
-real-time-series validation. Forty-six other catalog rows remain planned
+real-time-series validation. Forty-four other catalog rows remain planned
 and do not imply implementation. Read the
 [legacy pilot report](docs/evidence/cross-family-lm-v1/REPORT.md) and the
 [shared-protocol report](docs/evidence/cross-family-lm-v4/REPORT.md).
@@ -84,6 +84,10 @@ GaussianMixture has its own matched real-data report at
 [gmm-real-v1](docs/evidence/gmm-real-v1/REPORT.md).
 The [River change-detection pilot](docs/evidence/river-change-v1/REPORT.md)
 records detection delay, pre-change alarms, and all six variants per detector.
+The [normal-only anomaly pilot](docs/evidence/normal-only-anomaly-real-v2/REPORT.md)
+fits detectors only on protocol-selected normal training rows and retains
+per-run covariance-rank warnings; the initial warning-unattributed attempt is
+documented separately.
 The fresh [clustering discovery-metrics report](docs/evidence/clustering-discovery-reporting-v1/REPORT.md)
 adds full mapped accuracy and covered accuracy alongside coverage, ARI, and NMI;
 its held-out Hungarian mapping and static prequential N/A are explicitly labeled.

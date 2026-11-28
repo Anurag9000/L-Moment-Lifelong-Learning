@@ -134,4 +134,4 @@ Detection rate is the mean of the per-seed detected flag. Delay is averaged only
 
 - Raw result: `results/river_change_v1/protocol_runs.json`
 - Raw SHA-256: `09f8ec4bf63d7f7cbde9dece9bb0eb657bf6232db4bd191886714d98c76f36cb`
-- Summary source: `scripts/summarize_real_data_protocol.py` (SHA-256 `4ec0148338fa3aee9f0874050e599613a8370ccde0057bd4c2c37cc61677df25`).
+- Summary source: `scripts/summarize_real_data_protocol.py` (SHA-256 `aba2c5ad88a067a457587623b44499199f2535b8c96f447435853c67c369e8b7`).
