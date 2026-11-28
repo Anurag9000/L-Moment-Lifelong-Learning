@@ -1,0 +1,1634 @@
+{
+  "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+  "annotation_source_receipts": {
+    "combined_labels": {
+      "bytes": 7015,
+      "relative_path": "labels/combined_labels.json",
+      "sha256": "98724014c162fcfd4be605683517f194051a54e98756c53667bd33ddbc644d9b",
+      "url": "https://raw.githubusercontent.com/Numenta/NAB/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/labels/combined_labels.json"
+    },
+    "combined_windows": {
+      "bytes": 15359,
+      "relative_path": "labels/combined_windows.json",
+      "sha256": "1e1fbc4601321aad8d0f8b3784c8134299379f68f6c1f7777565f8ffd57ab6b1",
+      "url": "https://raw.githubusercontent.com/Numenta/NAB/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/labels/combined_windows.json"
+    }
+  },
+  "datasets": {
+    "ambient_temperature_system_failure": {
+      "annotation_semantics": "NAB combined labels and combined anomaly windows; these indicate annotated anomalies, not guaranteed change points",
+      "anomaly_points": [
+        "2013-12-22 20:00:00",
+        "2014-04-13 09:00:00"
+      ],
+      "calibration_end_block_index": 81,
+      "dataset_docs": "https://github.com/Numenta/NAB#corpus",
+      "dataset_id": "ambient_temperature_system_failure",
+      "dataset_shape": [
+        7267,
+        1
+      ],
+      "dataset_source": "Numenta Anomaly Benchmark realKnownCause series, pinned to repository commit ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+      "dataset_source_url": "https://github.com/Numenta/NAB/blob/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/data/realKnownCause/ambient_temperature_system_failure.csv",
+      "discarded_incomplete_tail_rows": 3,
+      "event_count": 2,
+      "event_windows": [
+        {
+          "end": "2013-12-30T09:00:00",
+          "label_timestamp": "2013-12-22T20:00:00",
+          "start": "2013-12-15T07:00:00"
+        },
+        {
+          "end": "2014-04-20T22:00:00",
+          "label_timestamp": "2014-04-13T09:00:00",
+          "start": "2014-03-29T15:00:00"
+        }
+      ],
+      "feature_sha256": "22446682f52c4c3e54e7a6c667c1a83cda72be1375de858a58b68b8239f54a82",
+      "first_event_block_index": 136,
+      "non_monotonic_timestamp_row_indices": [],
+      "non_monotonic_timestamp_step_count": 0,
+      "normal_calibration_blocks": 81,
+      "preprocessing": "none; original scalar values retained",
+      "sampling_seconds_max": 626400.0,
+      "sampling_seconds_min": 3600.0,
+      "source_file_receipts": {
+        "combined_labels.json": {
+          "bytes": 7015,
+          "relative_path": "labels/combined_labels.json",
+          "sha256": "98724014c162fcfd4be605683517f194051a54e98756c53667bd33ddbc644d9b",
+          "url": "https://raw.githubusercontent.com/Numenta/NAB/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/labels/combined_labels.json"
+        },
+        "combined_windows.json": {
+          "bytes": 15359,
+          "relative_path": "labels/combined_windows.json",
+          "sha256": "1e1fbc4601321aad8d0f8b3784c8134299379f68f6c1f7777565f8ffd57ab6b1",
+          "url": "https://raw.githubusercontent.com/Numenta/NAB/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/labels/combined_windows.json"
+        },
+        "data": {
+          "bytes": 233321,
+          "relative_path": "data/realKnownCause/ambient_temperature_system_failure.csv",
+          "sha256": "230b68ccca20f59d562afd5d24ad52939c9b784386bed0054018358bf9120581",
+          "url": "https://raw.githubusercontent.com/Numenta/NAB/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/data/realKnownCause/ambient_temperature_system_failure.csv"
+        }
+      },
+      "split": "frozen reference=256 rows; non-overlapping blocks=24; first 81 post-reference blocks are calibration, remaining chronological blocks are evaluation"
+    },
+    "machine_temperature_system_failure": {
+      "annotation_semantics": "NAB combined labels and combined anomaly windows; these indicate annotated anomalies, not guaranteed change points",
+      "anomaly_points": [
+        "2013-12-11 06:00:00",
+        "2013-12-16 17:25:00",
+        "2014-01-28 13:55:00",
+        "2014-02-08 14:30:00"
+      ],
+      "calibration_end_block_index": 46,
+      "dataset_docs": "https://github.com/Numenta/NAB#corpus",
+      "dataset_id": "machine_temperature_system_failure",
+      "dataset_shape": [
+        22695,
+        1
+      ],
+      "dataset_source": "Numenta Anomaly Benchmark realKnownCause series, pinned to repository commit ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+      "dataset_source_url": "https://github.com/Numenta/NAB/blob/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/data/realKnownCause/machine_temperature_system_failure.csv",
+      "discarded_incomplete_tail_rows": 23,
+      "event_count": 4,
+      "event_windows": [
+        {
+          "end": "2013-12-12T05:35:00",
+          "label_timestamp": "2013-12-11T06:00:00",
+          "start": "2013-12-10T06:25:00"
+        },
+        {
+          "end": "2013-12-17T17:00:00",
+          "label_timestamp": "2013-12-16T17:25:00",
+          "start": "2013-12-15T17:50:00"
+        },
+        {
+          "end": "2014-01-29T13:30:00",
+          "label_timestamp": "2014-01-28T13:55:00",
+          "start": "2014-01-27T14:20:00"
+        },
+        {
+          "end": "2014-02-09T14:05:00",
+          "label_timestamp": "2014-02-08T14:30:00",
+          "start": "2014-02-07T14:55:00"
+        }
+      ],
+      "feature_sha256": "4893c7cd0e89732e0b3fbecabb26c0de745850deca584e5d564405f393034bd0",
+      "first_event_block_index": 77,
+      "non_monotonic_timestamp_row_indices": [
+        10149
+      ],
+      "non_monotonic_timestamp_step_count": 1,
+      "normal_calibration_blocks": 46,
+      "preprocessing": "none; original scalar values retained",
+      "sampling_seconds_max": 300.0,
+      "sampling_seconds_min": 300.0,
+      "source_file_receipts": {
+        "combined_labels.json": {
+          "bytes": 7015,
+          "relative_path": "labels/combined_labels.json",
+          "sha256": "98724014c162fcfd4be605683517f194051a54e98756c53667bd33ddbc644d9b",
+          "url": "https://raw.githubusercontent.com/Numenta/NAB/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/labels/combined_labels.json"
+        },
+        "combined_windows.json": {
+          "bytes": 15359,
+          "relative_path": "labels/combined_windows.json",
+          "sha256": "1e1fbc4601321aad8d0f8b3784c8134299379f68f6c1f7777565f8ffd57ab6b1",
+          "url": "https://raw.githubusercontent.com/Numenta/NAB/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/labels/combined_windows.json"
+        },
+        "data": {
+          "bytes": 732223,
+          "relative_path": "data/realKnownCause/machine_temperature_system_failure.csv",
+          "sha256": "92bf5b87fc7f9bba8ca0b7ec63ccaac8cb4a1371a258e8c29a10ae9c018d82a4",
+          "url": "https://raw.githubusercontent.com/Numenta/NAB/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/data/realKnownCause/machine_temperature_system_failure.csv"
+        }
+      },
+      "split": "frozen reference=256 rows; non-overlapping blocks=24; first 46 post-reference blocks are calibration, remaining chronological blocks are evaluation"
+    }
+  },
+  "execution_resources": {
+    "device": "CPU",
+    "gpu_used": false,
+    "logical_cpu_count": 20
+  },
+  "experiment_id": "nab_real_series_change_detection_v1",
+  "interpretation_notes": [
+    "The official NAB combined anomaly windows are evaluator-only. NAB labels are anomalous periods, not guaranteed change-point annotations.",
+    "Each detector sees a chronological stream of scalar block-discrepancy scores. The River detector implementation is unchanged; LM5/LM10 replace only the score function.",
+    "The first 256 raw values form a frozen reference. A 60% prefix of the pre-first-event score blocks calibrates each variant/method parameter; evaluation starts after that prefix, with the detector reset.",
+    "Each calibration chooses the most sensitive feasible value on a fixed candidate grid with no more than one calibration alarm. The Page-Hinkley grid extends to 1e9 to accommodate the raw scale of high-order moment controls. No labeled evaluation outcomes tune the threshold.",
+    "Event recall, delay from NAB window start, offset from the annotated point, false alarms per 1000 evaluation blocks, and calibration false alarms are reported. No predictive task utility is measured.",
+    "The pipeline is deterministic; the single seed field is an ID required by the run ledger, not a random-seed replication."
+  ],
+  "limitations": [
+    "Only two NAB realKnownCause series and six annotated events are included; series remain narrow and domain-specific.",
+    "NAB anomaly windows may represent unusual behavior rather than distribution change; this is not a causal process-change ground truth.",
+    "The machine-temperature source has one out-of-order timestamp; source row order is preserved for causal processing and the timestamp irregularity is recorded.",
+    "One chronological calibration/evaluation split per series; no independent temporal fold or stochastic seed replication.",
+    "Threshold calibration has a finite candidate grid and an allowance of one false alarm; equal calibration false-alarm rates are not guaranteed.",
+    "High-order block L-moments are noisy at block size 24; results do not establish LM10 superiority."
+  ],
+  "methods": [
+    {
+      "algorithm_id": "CD-02",
+      "method": "PageHinkley",
+      "reference": "river.drift.PageHinkley"
+    },
+    {
+      "algorithm_id": "CD-03",
+      "method": "ADWIN",
+      "reference": "river.drift.ADWIN"
+    }
+  ],
+  "numpy": "2.4.6",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+  "records": [
+    {
+      "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+      "algorithm_id": "NAB:CD-02",
+      "configuration_sha256": "4a73a025f34f68383b8bdf7c468d0c5bf9984ff18b982dfd5018291b36bbe40b",
+      "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+      "dataset_id": "machine_temperature_system_failure",
+      "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+      "experiment_id": "nab_real_series_change_detection_v1",
+      "family": "real_time_series_anomaly_window_detection",
+      "method": "PageHinkley",
+      "observations": [
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-02",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unchanged River PageHinkley on causal mean discrepancy scores"
+          },
+          "configuration_sha256": "4a73a025f34f68383b8bdf7c468d0c5bf9984ff18b982dfd5018291b36bbe40b",
+          "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+          "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged River detector with mean discrepancy score",
+          "method": "PageHinkley",
+          "metrics": {
+            "alarm_count": 25,
+            "calibration_block_count": 46,
+            "calibration_false_alarm_rate": 0.021739130434782608,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "threshold",
+            "calibration_selected_parameter": 20.0,
+            "coverage": 1.0,
+            "detected_event_count": 4,
+            "evaluation_block_count": 888,
+            "event_count": 4,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 245.0,
+                "first_alarm": "2013-12-10T10:30:00",
+                "label_timestamp": "2013-12-11T06:00:00",
+                "offset_from_label_minutes": -1170.0,
+                "window_start": "2013-12-10T06:25:00"
+              },
+              {
+                "delay_from_window_start_minutes": 760.0,
+                "first_alarm": "2013-12-16T06:30:00",
+                "label_timestamp": "2013-12-16T17:25:00",
+                "offset_from_label_minutes": -655.0,
+                "window_start": "2013-12-15T17:50:00"
+              },
+              {
+                "delay_from_window_start_minutes": 70.0,
+                "first_alarm": "2014-01-27T15:30:00",
+                "label_timestamp": "2014-01-28T13:55:00",
+                "offset_from_label_minutes": -1345.0,
+                "window_start": "2014-01-27T14:20:00"
+              },
+              {
+                "delay_from_window_start_minutes": 35.0,
+                "first_alarm": "2014-02-07T15:30:00",
+                "label_timestamp": "2014-02-08T14:30:00",
+                "offset_from_label_minutes": -1380.0,
+                "window_start": "2014-02-07T14:55:00"
+              }
+            ],
+            "event_recall": 1.0,
+            "false_alarm_count": 19,
+            "false_alarms_per_1000_evaluation_blocks": 21.396396396396398,
+            "mean_delay_from_window_start_minutes": 277.5,
+            "mean_offset_from_label_minutes": -1137.5,
+            "median_delay_from_window_start_minutes": 157.5,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "3090c154ec62b5a90901927546309e0b0b1bda44dc0b873f6b559793b841e217",
+          "reference_implementation": "river.drift.PageHinkley",
+          "run_id": "ac2ebff1402df6ddf5a0064355ff09eb0d11dc754b0ac1f923e78458081155eb",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-02",
+          "applicability": {
+            "class": "core",
+            "rationale": "causal block L-moment discrepancy supplies the detector score"
+          },
+          "configuration_sha256": "4a73a025f34f68383b8bdf7c468d0c5bf9984ff18b982dfd5018291b36bbe40b",
+          "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+          "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "PageHinkley",
+          "metrics": {
+            "alarm_count": 25,
+            "calibration_block_count": 46,
+            "calibration_false_alarm_rate": 0.021739130434782608,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "threshold",
+            "calibration_selected_parameter": 8.0,
+            "coverage": 1.0,
+            "detected_event_count": 4,
+            "evaluation_block_count": 888,
+            "event_count": 4,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 245.0,
+                "first_alarm": "2013-12-10T10:30:00",
+                "label_timestamp": "2013-12-11T06:00:00",
+                "offset_from_label_minutes": -1170.0,
+                "window_start": "2013-12-10T06:25:00"
+              },
+              {
+                "delay_from_window_start_minutes": 760.0,
+                "first_alarm": "2013-12-16T06:30:00",
+                "label_timestamp": "2013-12-16T17:25:00",
+                "offset_from_label_minutes": -655.0,
+                "window_start": "2013-12-15T17:50:00"
+              },
+              {
+                "delay_from_window_start_minutes": 70.0,
+                "first_alarm": "2014-01-27T15:30:00",
+                "label_timestamp": "2014-01-28T13:55:00",
+                "offset_from_label_minutes": -1345.0,
+                "window_start": "2014-01-27T14:20:00"
+              },
+              {
+                "delay_from_window_start_minutes": 35.0,
+                "first_alarm": "2014-02-07T15:30:00",
+                "label_timestamp": "2014-02-08T14:30:00",
+                "offset_from_label_minutes": -1380.0,
+                "window_start": "2014-02-07T14:55:00"
+              }
+            ],
+            "event_recall": 1.0,
+            "false_alarm_count": 19,
+            "false_alarms_per_1000_evaluation_blocks": 21.396396396396398,
+            "mean_delay_from_window_start_minutes": 277.5,
+            "mean_offset_from_label_minutes": -1137.5,
+            "median_delay_from_window_start_minutes": 157.5,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "3dfbff31a5f5cd05a14176905231cca273e654db8c079c4a68c72d342bbfe4dc",
+          "reference_implementation": "river.drift.PageHinkley",
+          "run_id": "dfbd9f8ec9da4847e4fe894dd0766a687a06aab807668a1bcc3a015f298c5f61",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-02",
+          "applicability": {
+            "class": "core",
+            "rationale": "causal block L-moment discrepancy supplies the detector score"
+          },
+          "configuration_sha256": "4a73a025f34f68383b8bdf7c468d0c5bf9984ff18b982dfd5018291b36bbe40b",
+          "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+          "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "PageHinkley",
+          "metrics": {
+            "alarm_count": 25,
+            "calibration_block_count": 46,
+            "calibration_false_alarm_rate": 0.021739130434782608,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "threshold",
+            "calibration_selected_parameter": 8.0,
+            "coverage": 1.0,
+            "detected_event_count": 4,
+            "evaluation_block_count": 888,
+            "event_count": 4,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 245.0,
+                "first_alarm": "2013-12-10T10:30:00",
+                "label_timestamp": "2013-12-11T06:00:00",
+                "offset_from_label_minutes": -1170.0,
+                "window_start": "2013-12-10T06:25:00"
+              },
+              {
+                "delay_from_window_start_minutes": 760.0,
+                "first_alarm": "2013-12-16T06:30:00",
+                "label_timestamp": "2013-12-16T17:25:00",
+                "offset_from_label_minutes": -655.0,
+                "window_start": "2013-12-15T17:50:00"
+              },
+              {
+                "delay_from_window_start_minutes": 70.0,
+                "first_alarm": "2014-01-27T15:30:00",
+                "label_timestamp": "2014-01-28T13:55:00",
+                "offset_from_label_minutes": -1345.0,
+                "window_start": "2014-01-27T14:20:00"
+              },
+              {
+                "delay_from_window_start_minutes": 35.0,
+                "first_alarm": "2014-02-07T15:30:00",
+                "label_timestamp": "2014-02-08T14:30:00",
+                "offset_from_label_minutes": -1380.0,
+                "window_start": "2014-02-07T14:55:00"
+              }
+            ],
+            "event_recall": 1.0,
+            "false_alarm_count": 19,
+            "false_alarms_per_1000_evaluation_blocks": 21.396396396396398,
+            "mean_delay_from_window_start_minutes": 277.5,
+            "mean_offset_from_label_minutes": -1137.5,
+            "median_delay_from_window_start_minutes": 157.5,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "bf0815ffa8700e319cbd93c19b9eb752d0ce24b13b90b41fc49e4968aaa89a4a",
+          "reference_implementation": "river.drift.PageHinkley",
+          "run_id": "b5f8de50732eec79a9dfd2bb9cdef9854d47eb2fe2414454a14325f29a566f35",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-02",
+          "applicability": {
+            "class": "control",
+            "rationale": "ordinary central-moment block discrepancy control"
+          },
+          "configuration_sha256": "4a73a025f34f68383b8bdf7c468d0c5bf9984ff18b982dfd5018291b36bbe40b",
+          "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+          "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "PageHinkley",
+          "metrics": {
+            "alarm_count": 30,
+            "calibration_block_count": 46,
+            "calibration_false_alarm_rate": 0.021739130434782608,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "threshold",
+            "calibration_selected_parameter": 640.0,
+            "coverage": 1.0,
+            "detected_event_count": 4,
+            "evaluation_block_count": 888,
+            "event_count": 4,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 245.0,
+                "first_alarm": "2013-12-10T10:30:00",
+                "label_timestamp": "2013-12-11T06:00:00",
+                "offset_from_label_minutes": -1170.0,
+                "window_start": "2013-12-10T06:25:00"
+              },
+              {
+                "delay_from_window_start_minutes": 640.0,
+                "first_alarm": "2013-12-16T04:30:00",
+                "label_timestamp": "2013-12-16T17:25:00",
+                "offset_from_label_minutes": -775.0,
+                "window_start": "2013-12-15T17:50:00"
+              },
+              {
+                "delay_from_window_start_minutes": 910.0,
+                "first_alarm": "2014-01-28T05:30:00",
+                "label_timestamp": "2014-01-28T13:55:00",
+                "offset_from_label_minutes": -505.0,
+                "window_start": "2014-01-27T14:20:00"
+              },
+              {
+                "delay_from_window_start_minutes": 875.0,
+                "first_alarm": "2014-02-08T05:30:00",
+                "label_timestamp": "2014-02-08T14:30:00",
+                "offset_from_label_minutes": -540.0,
+                "window_start": "2014-02-07T14:55:00"
+              }
+            ],
+            "event_recall": 1.0,
+            "false_alarm_count": 22,
+            "false_alarms_per_1000_evaluation_blocks": 24.774774774774773,
+            "mean_delay_from_window_start_minutes": 667.5,
+            "mean_offset_from_label_minutes": -747.5,
+            "median_delay_from_window_start_minutes": 757.5,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "47deaa6129951431a614ce6f9561922f54613c815b68a118805da39c08b000f0",
+          "reference_implementation": "river.drift.PageHinkley",
+          "run_id": "e52d3d3ec1674a539a4a0173fea4aecd5c3bb42497da2117f0f1639adb595b26",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-02",
+          "applicability": {
+            "class": "control",
+            "rationale": "ordinary central-moment block discrepancy control"
+          },
+          "configuration_sha256": "4a73a025f34f68383b8bdf7c468d0c5bf9984ff18b982dfd5018291b36bbe40b",
+          "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+          "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "PageHinkley",
+          "metrics": {
+            "alarm_count": 21,
+            "calibration_block_count": 46,
+            "calibration_false_alarm_rate": 0.021739130434782608,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "threshold",
+            "calibration_selected_parameter": 10000000.0,
+            "coverage": 1.0,
+            "detected_event_count": 4,
+            "evaluation_block_count": 888,
+            "event_count": 4,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 365.0,
+                "first_alarm": "2013-12-10T12:30:00",
+                "label_timestamp": "2013-12-11T06:00:00",
+                "offset_from_label_minutes": -1050.0,
+                "window_start": "2013-12-10T06:25:00"
+              },
+              {
+                "delay_from_window_start_minutes": 640.0,
+                "first_alarm": "2013-12-16T04:30:00",
+                "label_timestamp": "2013-12-16T17:25:00",
+                "offset_from_label_minutes": -775.0,
+                "window_start": "2013-12-15T17:50:00"
+              },
+              {
+                "delay_from_window_start_minutes": 670.0,
+                "first_alarm": "2014-01-28T01:30:00",
+                "label_timestamp": "2014-01-28T13:55:00",
+                "offset_from_label_minutes": -745.0,
+                "window_start": "2014-01-27T14:20:00"
+              },
+              {
+                "delay_from_window_start_minutes": 155.0,
+                "first_alarm": "2014-02-07T17:30:00",
+                "label_timestamp": "2014-02-08T14:30:00",
+                "offset_from_label_minutes": -1260.0,
+                "window_start": "2014-02-07T14:55:00"
+              }
+            ],
+            "event_recall": 1.0,
+            "false_alarm_count": 12,
+            "false_alarms_per_1000_evaluation_blocks": 13.513513513513514,
+            "mean_delay_from_window_start_minutes": 457.5,
+            "mean_offset_from_label_minutes": -957.5,
+            "median_delay_from_window_start_minutes": 502.5,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "379467eadae82e1fd3d05553ad12e7cf30177b6b7c3268a940d1666bf5aed7fb",
+          "reference_implementation": "river.drift.PageHinkley",
+          "run_id": "bb489a6f5bc0e3436b3fd3d4ac7c82e779bd147fcdf4473a197abd24243b2eae",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-02",
+          "applicability": {
+            "class": "control",
+            "rationale": "fixed quantile block discrepancy control"
+          },
+          "configuration_sha256": "4a73a025f34f68383b8bdf7c468d0c5bf9984ff18b982dfd5018291b36bbe40b",
+          "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+          "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "PageHinkley",
+          "metrics": {
+            "alarm_count": 23,
+            "calibration_block_count": 46,
+            "calibration_false_alarm_rate": 0.021739130434782608,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "threshold",
+            "calibration_selected_parameter": 8.0,
+            "coverage": 1.0,
+            "detected_event_count": 4,
+            "evaluation_block_count": 888,
+            "event_count": 4,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 245.0,
+                "first_alarm": "2013-12-10T10:30:00",
+                "label_timestamp": "2013-12-11T06:00:00",
+                "offset_from_label_minutes": -1170.0,
+                "window_start": "2013-12-10T06:25:00"
+              },
+              {
+                "delay_from_window_start_minutes": 760.0,
+                "first_alarm": "2013-12-16T06:30:00",
+                "label_timestamp": "2013-12-16T17:25:00",
+                "offset_from_label_minutes": -655.0,
+                "window_start": "2013-12-15T17:50:00"
+              },
+              {
+                "delay_from_window_start_minutes": 70.0,
+                "first_alarm": "2014-01-27T15:30:00",
+                "label_timestamp": "2014-01-28T13:55:00",
+                "offset_from_label_minutes": -1345.0,
+                "window_start": "2014-01-27T14:20:00"
+              },
+              {
+                "delay_from_window_start_minutes": 875.0,
+                "first_alarm": "2014-02-08T05:30:00",
+                "label_timestamp": "2014-02-08T14:30:00",
+                "offset_from_label_minutes": -540.0,
+                "window_start": "2014-02-07T14:55:00"
+              }
+            ],
+            "event_recall": 1.0,
+            "false_alarm_count": 18,
+            "false_alarms_per_1000_evaluation_blocks": 20.27027027027027,
+            "mean_delay_from_window_start_minutes": 487.5,
+            "mean_offset_from_label_minutes": -927.5,
+            "median_delay_from_window_start_minutes": 502.5,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "6409edec1acf373ea42f8d51a4aa6634ad177cf1e23df91df385f04fe3823b5e",
+          "reference_implementation": "river.drift.PageHinkley",
+          "run_id": "624d249a37379ab55308780945a90341a4c44fc3c559fef2835d10d0a2b46462",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 0,
+      "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff"
+    },
+    {
+      "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+      "algorithm_id": "NAB:CD-03",
+      "configuration_sha256": "17f8a07a135a037653ea79624d7bee7f02bb940a9629653a4e53f3ac485177d3",
+      "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+      "dataset_id": "machine_temperature_system_failure",
+      "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+      "experiment_id": "nab_real_series_change_detection_v1",
+      "family": "real_time_series_anomaly_window_detection",
+      "method": "ADWIN",
+      "observations": [
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-03",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unchanged River ADWIN on causal mean discrepancy scores"
+          },
+          "configuration_sha256": "17f8a07a135a037653ea79624d7bee7f02bb940a9629653a4e53f3ac485177d3",
+          "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+          "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged River detector with mean discrepancy score",
+          "method": "ADWIN",
+          "metrics": {
+            "alarm_count": 10,
+            "calibration_block_count": 46,
+            "calibration_false_alarm_rate": 0.0,
+            "calibration_false_alarms": 0,
+            "calibration_parameter_name": "delta",
+            "calibration_selected_parameter": 0.001,
+            "coverage": 1.0,
+            "detected_event_count": 3,
+            "evaluation_block_count": 888,
+            "event_count": 4,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 1480.0,
+                "first_alarm": "2013-12-16T18:30:00",
+                "label_timestamp": "2013-12-16T17:25:00",
+                "offset_from_label_minutes": 65.0,
+                "window_start": "2013-12-15T17:50:00"
+              },
+              {
+                "delay_from_window_start_minutes": 910.0,
+                "first_alarm": "2014-01-28T05:30:00",
+                "label_timestamp": "2014-01-28T13:55:00",
+                "offset_from_label_minutes": -505.0,
+                "window_start": "2014-01-27T14:20:00"
+              },
+              {
+                "delay_from_window_start_minutes": 875.0,
+                "first_alarm": "2014-02-08T05:30:00",
+                "label_timestamp": "2014-02-08T14:30:00",
+                "offset_from_label_minutes": -540.0,
+                "window_start": "2014-02-07T14:55:00"
+              }
+            ],
+            "event_recall": 0.75,
+            "false_alarm_count": 7,
+            "false_alarms_per_1000_evaluation_blocks": 7.882882882882883,
+            "mean_delay_from_window_start_minutes": 1088.3333333333333,
+            "mean_offset_from_label_minutes": -326.6666666666667,
+            "median_delay_from_window_start_minutes": 910.0,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "74b977f049d27578ba3fb9a918f517a4093d8ed68d79cb599f068bec3ec98f22",
+          "reference_implementation": "river.drift.ADWIN",
+          "run_id": "18adfd4bebaebc5a5c7ef3c4b9209144ba6f2a4456ce1be9b11ca16f029a2d4d",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-03",
+          "applicability": {
+            "class": "core",
+            "rationale": "causal block L-moment discrepancy supplies the detector score"
+          },
+          "configuration_sha256": "17f8a07a135a037653ea79624d7bee7f02bb940a9629653a4e53f3ac485177d3",
+          "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+          "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "ADWIN",
+          "metrics": {
+            "alarm_count": 6,
+            "calibration_block_count": 46,
+            "calibration_false_alarm_rate": 0.0,
+            "calibration_false_alarms": 0,
+            "calibration_parameter_name": "delta",
+            "calibration_selected_parameter": 0.001,
+            "coverage": 1.0,
+            "detected_event_count": 2,
+            "evaluation_block_count": 888,
+            "event_count": 4,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 910.0,
+                "first_alarm": "2014-01-28T05:30:00",
+                "label_timestamp": "2014-01-28T13:55:00",
+                "offset_from_label_minutes": -505.0,
+                "window_start": "2014-01-27T14:20:00"
+              },
+              {
+                "delay_from_window_start_minutes": 995.0,
+                "first_alarm": "2014-02-08T07:30:00",
+                "label_timestamp": "2014-02-08T14:30:00",
+                "offset_from_label_minutes": -420.0,
+                "window_start": "2014-02-07T14:55:00"
+              }
+            ],
+            "event_recall": 0.5,
+            "false_alarm_count": 4,
+            "false_alarms_per_1000_evaluation_blocks": 4.504504504504505,
+            "mean_delay_from_window_start_minutes": 952.5,
+            "mean_offset_from_label_minutes": -462.5,
+            "median_delay_from_window_start_minutes": 952.5,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "fc324723801a0463f322ff5b71c78d143cd70d8e4636262402bc9096dcecb060",
+          "reference_implementation": "river.drift.ADWIN",
+          "run_id": "e83c0304bab472e2c3a59ffb4cd538b303f5f210ad84cf5ec9c7a3a5e62b8f3d",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-03",
+          "applicability": {
+            "class": "core",
+            "rationale": "causal block L-moment discrepancy supplies the detector score"
+          },
+          "configuration_sha256": "17f8a07a135a037653ea79624d7bee7f02bb940a9629653a4e53f3ac485177d3",
+          "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+          "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "ADWIN",
+          "metrics": {
+            "alarm_count": 6,
+            "calibration_block_count": 46,
+            "calibration_false_alarm_rate": 0.0,
+            "calibration_false_alarms": 0,
+            "calibration_parameter_name": "delta",
+            "calibration_selected_parameter": 0.001,
+            "coverage": 1.0,
+            "detected_event_count": 2,
+            "evaluation_block_count": 888,
+            "event_count": 4,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 910.0,
+                "first_alarm": "2014-01-28T05:30:00",
+                "label_timestamp": "2014-01-28T13:55:00",
+                "offset_from_label_minutes": -505.0,
+                "window_start": "2014-01-27T14:20:00"
+              },
+              {
+                "delay_from_window_start_minutes": 995.0,
+                "first_alarm": "2014-02-08T07:30:00",
+                "label_timestamp": "2014-02-08T14:30:00",
+                "offset_from_label_minutes": -420.0,
+                "window_start": "2014-02-07T14:55:00"
+              }
+            ],
+            "event_recall": 0.5,
+            "false_alarm_count": 4,
+            "false_alarms_per_1000_evaluation_blocks": 4.504504504504505,
+            "mean_delay_from_window_start_minutes": 952.5,
+            "mean_offset_from_label_minutes": -462.5,
+            "median_delay_from_window_start_minutes": 952.5,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "15ef936096d3a35e6654b4256634bf452334e38c9e22ca30430525ca70b94a6b",
+          "reference_implementation": "river.drift.ADWIN",
+          "run_id": "db5057dbdd44949e11619ddeb144e0da51be2c56e7f3f3709d92fca46c91ca7c",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "ordinary central-moment block discrepancy control"
+          },
+          "configuration_sha256": "17f8a07a135a037653ea79624d7bee7f02bb940a9629653a4e53f3ac485177d3",
+          "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+          "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "ADWIN",
+          "metrics": {
+            "alarm_count": 5,
+            "calibration_block_count": 46,
+            "calibration_false_alarm_rate": 0.0,
+            "calibration_false_alarms": 0,
+            "calibration_parameter_name": "delta",
+            "calibration_selected_parameter": 0.001,
+            "coverage": 1.0,
+            "detected_event_count": 3,
+            "evaluation_block_count": 888,
+            "event_count": 4,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 845.0,
+                "first_alarm": "2013-12-10T20:30:00",
+                "label_timestamp": "2013-12-11T06:00:00",
+                "offset_from_label_minutes": -570.0,
+                "window_start": "2013-12-10T06:25:00"
+              },
+              {
+                "delay_from_window_start_minutes": 1240.0,
+                "first_alarm": "2013-12-16T14:30:00",
+                "label_timestamp": "2013-12-16T17:25:00",
+                "offset_from_label_minutes": -175.0,
+                "window_start": "2013-12-15T17:50:00"
+              },
+              {
+                "delay_from_window_start_minutes": 1115.0,
+                "first_alarm": "2014-02-08T09:30:00",
+                "label_timestamp": "2014-02-08T14:30:00",
+                "offset_from_label_minutes": -300.0,
+                "window_start": "2014-02-07T14:55:00"
+              }
+            ],
+            "event_recall": 0.75,
+            "false_alarm_count": 2,
+            "false_alarms_per_1000_evaluation_blocks": 2.2522522522522523,
+            "mean_delay_from_window_start_minutes": 1066.6666666666667,
+            "mean_offset_from_label_minutes": -348.3333333333333,
+            "median_delay_from_window_start_minutes": 1115.0,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "c1511aac1454c9d064d293cc8bbc805c1d80b52bcfee9ca455717b95813b9616",
+          "reference_implementation": "river.drift.ADWIN",
+          "run_id": "2e20636de3e2834b29df7e967b089fbaea60e00857ac6f0fd8d89d715491600b",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "ordinary central-moment block discrepancy control"
+          },
+          "configuration_sha256": "17f8a07a135a037653ea79624d7bee7f02bb940a9629653a4e53f3ac485177d3",
+          "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+          "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "ADWIN",
+          "metrics": {
+            "alarm_count": 1,
+            "calibration_block_count": 46,
+            "calibration_false_alarm_rate": 0.0,
+            "calibration_false_alarms": 0,
+            "calibration_parameter_name": "delta",
+            "calibration_selected_parameter": 0.001,
+            "coverage": 1.0,
+            "detected_event_count": 1,
+            "evaluation_block_count": 888,
+            "event_count": 4,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 2555.0,
+                "first_alarm": "2014-02-09T09:30:00",
+                "label_timestamp": "2014-02-08T14:30:00",
+                "offset_from_label_minutes": 1140.0,
+                "window_start": "2014-02-07T14:55:00"
+              }
+            ],
+            "event_recall": 0.25,
+            "false_alarm_count": 0,
+            "false_alarms_per_1000_evaluation_blocks": 0.0,
+            "mean_delay_from_window_start_minutes": 2555.0,
+            "mean_offset_from_label_minutes": 1140.0,
+            "median_delay_from_window_start_minutes": 2555.0,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "efb75e469b31d4e993e9136b268acb49102702772660848901f81761f82f3e45",
+          "reference_implementation": "river.drift.ADWIN",
+          "run_id": "13325119100625af8f296ee081642793c556c28bb0040baac1d37a92cd57f5ea",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "fixed quantile block discrepancy control"
+          },
+          "configuration_sha256": "17f8a07a135a037653ea79624d7bee7f02bb940a9629653a4e53f3ac485177d3",
+          "data_sha256": "7c953c4533c5aede432c894c3698537d3864e7c38d5821fd0dff4d4c8993b378",
+          "evaluator_data_sha256": "4105776e90d12a83d04e7ea2070e6452b0a1530277da92210a43eed2c90d0e2e",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "ADWIN",
+          "metrics": {
+            "alarm_count": 5,
+            "calibration_block_count": 46,
+            "calibration_false_alarm_rate": 0.0,
+            "calibration_false_alarms": 0,
+            "calibration_parameter_name": "delta",
+            "calibration_selected_parameter": 0.001,
+            "coverage": 1.0,
+            "detected_event_count": 2,
+            "evaluation_block_count": 888,
+            "event_count": 4,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 1870.0,
+                "first_alarm": "2014-01-28T21:30:00",
+                "label_timestamp": "2014-01-28T13:55:00",
+                "offset_from_label_minutes": 455.0,
+                "window_start": "2014-01-27T14:20:00"
+              },
+              {
+                "delay_from_window_start_minutes": 875.0,
+                "first_alarm": "2014-02-08T05:30:00",
+                "label_timestamp": "2014-02-08T14:30:00",
+                "offset_from_label_minutes": -540.0,
+                "window_start": "2014-02-07T14:55:00"
+              }
+            ],
+            "event_recall": 0.5,
+            "false_alarm_count": 3,
+            "false_alarms_per_1000_evaluation_blocks": 3.3783783783783785,
+            "mean_delay_from_window_start_minutes": 1372.5,
+            "mean_offset_from_label_minutes": -42.5,
+            "median_delay_from_window_start_minutes": 1372.5,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "c0f8bed1f7b35bcad0211b2910de05722c24fe0c534d281489354b80d8aa8de1",
+          "reference_implementation": "river.drift.ADWIN",
+          "run_id": "7fb48dce43a23c4fbf955c49f3019f6867f6a60c2e0e01b51da33b1cc45a453c",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 0,
+      "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff"
+    },
+    {
+      "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+      "algorithm_id": "NAB:CD-02",
+      "configuration_sha256": "1db5b8b49fe2592bb123b02e5296c2cedd8b769ceb3052a949b22de44952acf2",
+      "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+      "dataset_id": "ambient_temperature_system_failure",
+      "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+      "experiment_id": "nab_real_series_change_detection_v1",
+      "family": "real_time_series_anomaly_window_detection",
+      "method": "PageHinkley",
+      "observations": [
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-02",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unchanged River PageHinkley on causal mean discrepancy scores"
+          },
+          "configuration_sha256": "1db5b8b49fe2592bb123b02e5296c2cedd8b769ceb3052a949b22de44952acf2",
+          "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+          "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged River detector with mean discrepancy score",
+          "method": "PageHinkley",
+          "metrics": {
+            "alarm_count": 3,
+            "calibration_block_count": 81,
+            "calibration_false_alarm_rate": 0.012345679012345678,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "threshold",
+            "calibration_selected_parameter": 20.0,
+            "coverage": 1.0,
+            "detected_event_count": 1,
+            "evaluation_block_count": 211,
+            "event_count": 2,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 10260.0,
+                "first_alarm": "2013-12-22T10:00:00",
+                "label_timestamp": "2013-12-22T20:00:00",
+                "offset_from_label_minutes": -600.0,
+                "window_start": "2013-12-15T07:00:00"
+              }
+            ],
+            "event_recall": 0.5,
+            "false_alarm_count": 2,
+            "false_alarms_per_1000_evaluation_blocks": 9.47867298578199,
+            "mean_delay_from_window_start_minutes": 10260.0,
+            "mean_offset_from_label_minutes": -600.0,
+            "median_delay_from_window_start_minutes": 10260.0,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "089487cf521abdb8563c4566072b53e202b382f7a2b234446257738573bc0269",
+          "reference_implementation": "river.drift.PageHinkley",
+          "run_id": "dfe53105e12db2a30e064276b8f017b9323fc86fb792cedb8ed0f8caaacfb523",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-02",
+          "applicability": {
+            "class": "core",
+            "rationale": "causal block L-moment discrepancy supplies the detector score"
+          },
+          "configuration_sha256": "1db5b8b49fe2592bb123b02e5296c2cedd8b769ceb3052a949b22de44952acf2",
+          "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+          "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "PageHinkley",
+          "metrics": {
+            "alarm_count": 3,
+            "calibration_block_count": 81,
+            "calibration_false_alarm_rate": 0.012345679012345678,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "threshold",
+            "calibration_selected_parameter": 8.0,
+            "coverage": 1.0,
+            "detected_event_count": 1,
+            "evaluation_block_count": 211,
+            "event_count": 2,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 11700.0,
+                "first_alarm": "2013-12-23T10:00:00",
+                "label_timestamp": "2013-12-22T20:00:00",
+                "offset_from_label_minutes": 840.0,
+                "window_start": "2013-12-15T07:00:00"
+              }
+            ],
+            "event_recall": 0.5,
+            "false_alarm_count": 2,
+            "false_alarms_per_1000_evaluation_blocks": 9.47867298578199,
+            "mean_delay_from_window_start_minutes": 11700.0,
+            "mean_offset_from_label_minutes": 840.0,
+            "median_delay_from_window_start_minutes": 11700.0,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "bc1a7bd84dedf8c31bcdc9cb7bb3dc8110087bcff442903b722514e4dae3d267",
+          "reference_implementation": "river.drift.PageHinkley",
+          "run_id": "826a78188866a05564705df759c54acfc5a1ad3f71751b1b4f3ab944cb68e4c7",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-02",
+          "applicability": {
+            "class": "core",
+            "rationale": "causal block L-moment discrepancy supplies the detector score"
+          },
+          "configuration_sha256": "1db5b8b49fe2592bb123b02e5296c2cedd8b769ceb3052a949b22de44952acf2",
+          "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+          "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "PageHinkley",
+          "metrics": {
+            "alarm_count": 3,
+            "calibration_block_count": 81,
+            "calibration_false_alarm_rate": 0.012345679012345678,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "threshold",
+            "calibration_selected_parameter": 8.0,
+            "coverage": 1.0,
+            "detected_event_count": 1,
+            "evaluation_block_count": 211,
+            "event_count": 2,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 11700.0,
+                "first_alarm": "2013-12-23T10:00:00",
+                "label_timestamp": "2013-12-22T20:00:00",
+                "offset_from_label_minutes": 840.0,
+                "window_start": "2013-12-15T07:00:00"
+              }
+            ],
+            "event_recall": 0.5,
+            "false_alarm_count": 2,
+            "false_alarms_per_1000_evaluation_blocks": 9.47867298578199,
+            "mean_delay_from_window_start_minutes": 11700.0,
+            "mean_offset_from_label_minutes": 840.0,
+            "median_delay_from_window_start_minutes": 11700.0,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "4852dd87fd30c30cdc3f116a8ef7db9e77a57f0874aca7923ad6f9d9fbea1dbf",
+          "reference_implementation": "river.drift.PageHinkley",
+          "run_id": "6d1dfd77776c8ed91452bbe2690fafae11c605f6bff5ebce6a3929851f311c08",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-02",
+          "applicability": {
+            "class": "control",
+            "rationale": "ordinary central-moment block discrepancy control"
+          },
+          "configuration_sha256": "1db5b8b49fe2592bb123b02e5296c2cedd8b769ceb3052a949b22de44952acf2",
+          "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+          "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "PageHinkley",
+          "metrics": {
+            "alarm_count": 7,
+            "calibration_block_count": 81,
+            "calibration_false_alarm_rate": 0.012345679012345678,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "threshold",
+            "calibration_selected_parameter": 160.0,
+            "coverage": 1.0,
+            "detected_event_count": 2,
+            "evaluation_block_count": 211,
+            "event_count": 2,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 1620.0,
+                "first_alarm": "2013-12-16T10:00:00",
+                "label_timestamp": "2013-12-22T20:00:00",
+                "offset_from_label_minutes": -9240.0,
+                "window_start": "2013-12-15T07:00:00"
+              },
+              {
+                "delay_from_window_start_minutes": 21420.0,
+                "first_alarm": "2014-04-13T12:00:00",
+                "label_timestamp": "2014-04-13T09:00:00",
+                "offset_from_label_minutes": 180.0,
+                "window_start": "2014-03-29T15:00:00"
+              }
+            ],
+            "event_recall": 1.0,
+            "false_alarm_count": 4,
+            "false_alarms_per_1000_evaluation_blocks": 18.95734597156398,
+            "mean_delay_from_window_start_minutes": 11520.0,
+            "mean_offset_from_label_minutes": -4530.0,
+            "median_delay_from_window_start_minutes": 11520.0,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "fb0721ef9fc1653d1f652639323849047eb5556908574ce9055e77985874692b",
+          "reference_implementation": "river.drift.PageHinkley",
+          "run_id": "42a32979b8533d9db9d3763f37fbcfa220d767595f48cd014d3d4b934eee801e",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-02",
+          "applicability": {
+            "class": "control",
+            "rationale": "ordinary central-moment block discrepancy control"
+          },
+          "configuration_sha256": "1db5b8b49fe2592bb123b02e5296c2cedd8b769ceb3052a949b22de44952acf2",
+          "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+          "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "PageHinkley",
+          "metrics": {
+            "alarm_count": 11,
+            "calibration_block_count": 81,
+            "calibration_false_alarm_rate": 0.012345679012345678,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "threshold",
+            "calibration_selected_parameter": 10240.0,
+            "coverage": 1.0,
+            "detected_event_count": 2,
+            "evaluation_block_count": 211,
+            "event_count": 2,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 180.0,
+                "first_alarm": "2013-12-15T10:00:00",
+                "label_timestamp": "2013-12-22T20:00:00",
+                "offset_from_label_minutes": -10680.0,
+                "window_start": "2013-12-15T07:00:00"
+              },
+              {
+                "delay_from_window_start_minutes": 21420.0,
+                "first_alarm": "2014-04-13T12:00:00",
+                "label_timestamp": "2014-04-13T09:00:00",
+                "offset_from_label_minutes": 180.0,
+                "window_start": "2014-03-29T15:00:00"
+              }
+            ],
+            "event_recall": 1.0,
+            "false_alarm_count": 8,
+            "false_alarms_per_1000_evaluation_blocks": 37.91469194312796,
+            "mean_delay_from_window_start_minutes": 10800.0,
+            "mean_offset_from_label_minutes": -5250.0,
+            "median_delay_from_window_start_minutes": 10800.0,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "320cb39fc0e42975a50aa742c5f35b42c07a15f9054f6a73d3ea03e5afcd89aa",
+          "reference_implementation": "river.drift.PageHinkley",
+          "run_id": "972e02161cc7f8e57fa2ceb7b5555c529d081a04777bcbf1b761d119c980d0e7",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-02",
+          "applicability": {
+            "class": "control",
+            "rationale": "fixed quantile block discrepancy control"
+          },
+          "configuration_sha256": "1db5b8b49fe2592bb123b02e5296c2cedd8b769ceb3052a949b22de44952acf2",
+          "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+          "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "PageHinkley",
+          "metrics": {
+            "alarm_count": 3,
+            "calibration_block_count": 81,
+            "calibration_false_alarm_rate": 0.012345679012345678,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "threshold",
+            "calibration_selected_parameter": 8.0,
+            "coverage": 1.0,
+            "detected_event_count": 1,
+            "evaluation_block_count": 211,
+            "event_count": 2,
+            "event_detection_details": [
+              {
+                "delay_from_window_start_minutes": 11700.0,
+                "first_alarm": "2013-12-23T10:00:00",
+                "label_timestamp": "2013-12-22T20:00:00",
+                "offset_from_label_minutes": 840.0,
+                "window_start": "2013-12-15T07:00:00"
+              }
+            ],
+            "event_recall": 0.5,
+            "false_alarm_count": 2,
+            "false_alarms_per_1000_evaluation_blocks": 9.47867298578199,
+            "mean_delay_from_window_start_minutes": 11700.0,
+            "mean_offset_from_label_minutes": 840.0,
+            "median_delay_from_window_start_minutes": 11700.0,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "dfb02cf97416d2bb6c1b915ef4583cf79fc4694170eccfb725bc0c1e2f49cb68",
+          "reference_implementation": "river.drift.PageHinkley",
+          "run_id": "f5532e691805f3aa9e280e16464732277dc2e46705ab6cf947207e419b8490db",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 0,
+      "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff"
+    },
+    {
+      "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+      "algorithm_id": "NAB:CD-03",
+      "configuration_sha256": "f526ad0e4a0d1e0fe0b75483889e37c50f818226cf1f267d31d56f111143b18b",
+      "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+      "dataset_id": "ambient_temperature_system_failure",
+      "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+      "experiment_id": "nab_real_series_change_detection_v1",
+      "family": "real_time_series_anomaly_window_detection",
+      "method": "ADWIN",
+      "observations": [
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-03",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unchanged River ADWIN on causal mean discrepancy scores"
+          },
+          "configuration_sha256": "f526ad0e4a0d1e0fe0b75483889e37c50f818226cf1f267d31d56f111143b18b",
+          "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+          "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged River detector with mean discrepancy score",
+          "method": "ADWIN",
+          "metrics": {
+            "alarm_count": 1,
+            "calibration_block_count": 81,
+            "calibration_false_alarm_rate": 0.012345679012345678,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "delta",
+            "calibration_selected_parameter": 0.001,
+            "coverage": 1.0,
+            "detected_event_count": 0,
+            "evaluation_block_count": 211,
+            "event_count": 2,
+            "event_detection_details": [],
+            "event_recall": 0.0,
+            "false_alarm_count": 1,
+            "false_alarms_per_1000_evaluation_blocks": 4.739336492890995,
+            "mean_delay_from_window_start_minutes": null,
+            "mean_offset_from_label_minutes": null,
+            "median_delay_from_window_start_minutes": null,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "090a32ec7dc136876a335c287c1d07ab9fe4a1b00cb1c3b1b7774cb9ccd45f15",
+          "reference_implementation": "river.drift.ADWIN",
+          "run_id": "6eedcb921e948f21947a55c960eb2d0ccf41fde61c5c60515bb700133ba4ed83",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-03",
+          "applicability": {
+            "class": "core",
+            "rationale": "causal block L-moment discrepancy supplies the detector score"
+          },
+          "configuration_sha256": "f526ad0e4a0d1e0fe0b75483889e37c50f818226cf1f267d31d56f111143b18b",
+          "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+          "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "ADWIN",
+          "metrics": {
+            "alarm_count": 1,
+            "calibration_block_count": 81,
+            "calibration_false_alarm_rate": 0.012345679012345678,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "delta",
+            "calibration_selected_parameter": 0.005,
+            "coverage": 1.0,
+            "detected_event_count": 0,
+            "evaluation_block_count": 211,
+            "event_count": 2,
+            "event_detection_details": [],
+            "event_recall": 0.0,
+            "false_alarm_count": 1,
+            "false_alarms_per_1000_evaluation_blocks": 4.739336492890995,
+            "mean_delay_from_window_start_minutes": null,
+            "mean_offset_from_label_minutes": null,
+            "median_delay_from_window_start_minutes": null,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "0d60a8adf3710bb384a1f8c18f299f5a55d1ad32e43b8dc8ee8d89b99c67b562",
+          "reference_implementation": "river.drift.ADWIN",
+          "run_id": "7155a79a809f821bc0ae945c433ed86b058579d23aaefc6402e9323099d41fce",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-03",
+          "applicability": {
+            "class": "core",
+            "rationale": "causal block L-moment discrepancy supplies the detector score"
+          },
+          "configuration_sha256": "f526ad0e4a0d1e0fe0b75483889e37c50f818226cf1f267d31d56f111143b18b",
+          "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+          "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "ADWIN",
+          "metrics": {
+            "alarm_count": 1,
+            "calibration_block_count": 81,
+            "calibration_false_alarm_rate": 0.012345679012345678,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "delta",
+            "calibration_selected_parameter": 0.005,
+            "coverage": 1.0,
+            "detected_event_count": 0,
+            "evaluation_block_count": 211,
+            "event_count": 2,
+            "event_detection_details": [],
+            "event_recall": 0.0,
+            "false_alarm_count": 1,
+            "false_alarms_per_1000_evaluation_blocks": 4.739336492890995,
+            "mean_delay_from_window_start_minutes": null,
+            "mean_offset_from_label_minutes": null,
+            "median_delay_from_window_start_minutes": null,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "54a61274afd72e4623f485c477f5b08991e595284789b4d8b1d4fb23fb38e059",
+          "reference_implementation": "river.drift.ADWIN",
+          "run_id": "80ef277583633c3c682f9d7fcf742d80cfc5aed8fe8e5bd4934e928274bb943e",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "ordinary central-moment block discrepancy control"
+          },
+          "configuration_sha256": "f526ad0e4a0d1e0fe0b75483889e37c50f818226cf1f267d31d56f111143b18b",
+          "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+          "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "ADWIN",
+          "metrics": {
+            "alarm_count": 0,
+            "calibration_block_count": 81,
+            "calibration_false_alarm_rate": 0.012345679012345678,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "delta",
+            "calibration_selected_parameter": 0.001,
+            "coverage": 1.0,
+            "detected_event_count": 0,
+            "evaluation_block_count": 211,
+            "event_count": 2,
+            "event_detection_details": [],
+            "event_recall": 0.0,
+            "false_alarm_count": 0,
+            "false_alarms_per_1000_evaluation_blocks": 0.0,
+            "mean_delay_from_window_start_minutes": null,
+            "mean_offset_from_label_minutes": null,
+            "median_delay_from_window_start_minutes": null,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "98ececa64b03d4e46036c9f808e1f8e8a76bb13b1ea254fad21ebc54f7ab2ed6",
+          "reference_implementation": "river.drift.ADWIN",
+          "run_id": "00bf55d001c7b62392038dc32ac17766d3a127c3b4e0c59cbafbc0bca322799f",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "ordinary central-moment block discrepancy control"
+          },
+          "configuration_sha256": "f526ad0e4a0d1e0fe0b75483889e37c50f818226cf1f267d31d56f111143b18b",
+          "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+          "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "ADWIN",
+          "metrics": {
+            "alarm_count": 0,
+            "calibration_block_count": 81,
+            "calibration_false_alarm_rate": 0.012345679012345678,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "delta",
+            "calibration_selected_parameter": 0.001,
+            "coverage": 1.0,
+            "detected_event_count": 0,
+            "evaluation_block_count": 211,
+            "event_count": 2,
+            "event_detection_details": [],
+            "event_recall": 0.0,
+            "false_alarm_count": 0,
+            "false_alarms_per_1000_evaluation_blocks": 0.0,
+            "mean_delay_from_window_start_minutes": null,
+            "mean_offset_from_label_minutes": null,
+            "median_delay_from_window_start_minutes": null,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "605deb2aa0c79269e74a1cfe6286f6b8a7d1e2ff0f32a18eaed841b02d01f2e7",
+          "reference_implementation": "river.drift.ADWIN",
+          "run_id": "b805070b1a4b5855abe1f52ff6d087014619f089db251306c7f3acd3e268635f",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+          "algorithm_id": "NAB:CD-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "fixed quantile block discrepancy control"
+          },
+          "configuration_sha256": "f526ad0e4a0d1e0fe0b75483889e37c50f818226cf1f267d31d56f111143b18b",
+          "data_sha256": "24226c81dab2d832fbfa5cca0c0273c8ce20110276068fd757a7a093c3fdbb86",
+          "evaluator_data_sha256": "baad3b998eab82a7a22d808348d68291c8021ee74ac6f12779827949e07712c2",
+          "experiment_id": "nab_real_series_change_detection_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "ADWIN",
+          "metrics": {
+            "alarm_count": 1,
+            "calibration_block_count": 81,
+            "calibration_false_alarm_rate": 0.012345679012345678,
+            "calibration_false_alarms": 1,
+            "calibration_parameter_name": "delta",
+            "calibration_selected_parameter": 0.005,
+            "coverage": 1.0,
+            "detected_event_count": 0,
+            "evaluation_block_count": 211,
+            "event_count": 2,
+            "event_detection_details": [],
+            "event_recall": 0.0,
+            "false_alarm_count": 1,
+            "false_alarms_per_1000_evaluation_blocks": 4.739336492890995,
+            "mean_delay_from_window_start_minutes": null,
+            "mean_offset_from_label_minutes": null,
+            "median_delay_from_window_start_minutes": null,
+            "prequential_status": "not_applicable_alarm_detection_without_predictive_labels",
+            "threshold_calibration_comparable": true
+          },
+          "output_sha256": "3cc9ccb255251001110df8f68e260ee79440fdbb39d165e72108cd83b11cb701",
+          "reference_implementation": "river.drift.ADWIN",
+          "run_id": "9f6de8796011a00ddc056babcd28f435cb954611808df901d12ac136498d1951",
+          "seed": 0,
+          "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 0,
+      "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff"
+    }
+  ],
+  "river": "0.27.0",
+  "schema": 1,
+  "seeds": [
+    0
+  ],
+  "source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+  "status": "pinned_real_series_exploratory_anomaly_window_pilot_not_confirmatory",
+  "variants": [
+    "ORIGINAL",
+    "LM5",
+    "LM10",
+    "MOM5",
+    "MOM10",
+    "NAIVE"
+  ]
+}

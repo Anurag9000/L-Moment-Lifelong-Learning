@@ -42,6 +42,12 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     assert {row["algorithm"] for row in river} == {"Page-Hinkley", "ADWIN"}
     assert all(row["river_change_v1"]["variant_observation_count"] == 18 for row in river)
     assert catalog["implementation_summary"]["river_change_detection_variant_observations"] == 36
+    nab = [row for row in catalog["algorithms"] if "nab_real_series_v1" in row]
+    assert {row["algorithm"] for row in nab} == {"Page-Hinkley", "ADWIN"}
+    assert all(row["nab_real_series_v1"]["variant_observation_count"] == 12 for row in nab)
+    assert all(row["nab_real_series_v1"]["seed_semantics"].startswith("deterministic")
+               for row in nab)
+    assert catalog["implementation_summary"]["nab_real_series_variant_observations"] == 24
     real_v3 = [row for row in catalog["algorithms"] if "real_data_v3" in row]
     assert {row["algorithm"] for row in real_v3} == {"MiniBatchKMeans", "Birch"}
     assert all(row["real_data_v3"]["variant_observation_count"] == 36 for row in real_v3)

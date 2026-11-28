@@ -26,6 +26,8 @@
   "gmm_real_data_result_sha256": "b996db44b4001571ca3c2bf1f412a7b6ed9f69903488a62da5132c487f6e858e",
   "river_change_source_revision": "f3e0c66d180d10c5ace9e64d32ca65f3b96f3a0d",
   "river_change_result_sha256": "09f8ec4bf63d7f7cbde9dece9bb0eb657bf6232db4bd191886714d98c76f36cb",
+  "nab_real_series_source_revision": "af96f4d1c363a2a3232c7748156fcaaaf70778ff",
+  "nab_real_series_result_sha256": "a7d44abb27c48360784726e123653b0c91da5514717dd1774f9a9f932bf8c0e5",
   "real_data_v3_source_revision": "481d4625540a960cd74bf03fed61130acd5660b7",
   "real_data_v3_result_sha256": "079d94a75fc5276834dda5699f50122a5d76d04a3fe2207d857a86ae728748b4",
   "clustering_discovery_reporting_source_revision": "84dd9fee701ffeaebbed8490e96b33fd4c9dca0f",
@@ -56,6 +58,8 @@
     "gmm_real_data_variant_observations": 36,
     "river_change_detection_adapters": 2,
     "river_change_detection_variant_observations": 36,
+    "nab_real_series_change_detection_adapters": 2,
+    "nab_real_series_variant_observations": 24,
     "real_data_v3_adapters": 2,
     "real_data_v3_variant_observations": 324,
     "clustering_discovery_reporting_adapters": 4,
@@ -67,6 +71,7 @@
     "real_data_protocol_manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
     "gmm_real_data_manifest_sha256": "9b7d7aab4d9f52f4453e117092c2d80819d644d30ce719830adec43c3bd75862",
     "river_change_manifest_sha256": "87c647e4245580a52e098d0294e321479759537c8293456ad8213ba439fc2e0c",
+    "nab_real_series_manifest_sha256": "cae0b590488e43183d53873aa62fd561f57f1a9c2ceaeb11a09ed2ac5ce1a703",
     "real_data_v3_manifest_sha256": "c8b9fdaf089c8579415d95cbfb4bd1f2be02058664cf591586eceb5220b2e733",
     "clustering_discovery_reporting_manifest_sha256": "9ffe1383d00e14f9cdf798180e4bfbfa2240d131122d50102385e7ea9c756054",
     "normal_only_anomaly_manifest_sha256": "c8f155f03e9ae6e79d9e3ef352699289fa8bfba4a3a744984ac0419ba5bdb77b",
@@ -1831,9 +1836,9 @@
       "task_family": "stream_monitoring",
       "algorithm": "Page-Hinkley",
       "original_reference": "river.drift.PageHinkley",
-      "reference_status": "river_reference_executed_on_controlled_stream",
-      "reference_fidelity": "River 0.27.0 PageHinkley reference; score adapter is synthetic and exploratory",
-      "adapter_status": "controlled_synthetic_pilot_v1",
+      "reference_status": "River_reference_executed_on_two_pinned_NAB_series",
+      "reference_fidelity": "River 0.27.0 PageHinkley; detector unchanged, score adapter replaces mean discrepancy",
+      "adapter_status": "pinned_real_series_anomaly_window_pilot_v1",
       "pilot_experiment": null,
       "pilot_method": null,
       "variants": {
@@ -1864,14 +1869,18 @@
           "rationale": "declared naive statistic replacement/feature power control"
         }
       },
-      "evidence_status": "controlled_equal_mean_variance_shape_shift_pilot",
+      "evidence_status": "exploratory_two_series_anomaly_window_pilot",
       "limitations": [
         "adapter absent",
         "dependency and version not pinned",
         "no empirical result",
         "one synthetic equal-mean/equal-variance skew shift only",
         "three seeds; detector parameters not matched by false-alarm calibration",
-        "no downstream adaptation utility or real time-series evidence"
+        "no downstream adaptation utility or real time-series evidence",
+        "only two narrow NAB realKnownCause series and six annotated events",
+        "anomaly windows are not verified process-change ground truth",
+        "one deterministic temporal split and no downstream adaptation utility",
+        "high-order block L-moments are noisy at block size 24"
       ],
       "river_change_v1": {
         "experiment_id": "river_change_detection_shape_shift_v1",
@@ -1909,6 +1918,29 @@
             "rationale": "fixed-quantile discrepancy score as a naive distribution-shape control"
           }
         }
+      },
+      "nab_real_series_v1": {
+        "experiment_id": "nab_real_series_change_detection_v1",
+        "status": "pinned_real_series_exploratory_anomaly_window_pilot_not_confirmatory",
+        "method": "PageHinkley",
+        "dataset_ids": [
+          "ambient_temperature_system_failure",
+          "machine_temperature_system_failure"
+        ],
+        "seed_count": 1,
+        "seed_semantics": "deterministic ledger ID, not independent random replication",
+        "variant_observation_count": 12,
+        "manifest_sha256": "cae0b590488e43183d53873aa62fd561f57f1a9c2ceaeb11a09ed2ac5ce1a703",
+        "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+        "annotation_semantics": "NAB anomaly windows, not verified process-change labels",
+        "metrics": [
+          "event_recall",
+          "mean_delay_from_window_start_minutes",
+          "false_alarms_per_1000_evaluation_blocks",
+          "calibration_false_alarm_rate",
+          "coverage"
+        ],
+        "threshold_calibration": "normal pre-event prefix, fixed grid, at most one calibration alarm"
       }
     },
     {
@@ -1917,9 +1949,9 @@
       "task_family": "stream_monitoring",
       "algorithm": "ADWIN",
       "original_reference": "river.drift.ADWIN",
-      "reference_status": "river_reference_executed_on_controlled_stream",
-      "reference_fidelity": "River 0.27.0 ADWIN reference; score adapter is synthetic and exploratory",
-      "adapter_status": "controlled_synthetic_pilot_v1",
+      "reference_status": "River_reference_executed_on_two_pinned_NAB_series",
+      "reference_fidelity": "River 0.27.0 ADWIN; detector unchanged, score adapter replaces mean discrepancy",
+      "adapter_status": "pinned_real_series_anomaly_window_pilot_v1",
       "pilot_experiment": null,
       "pilot_method": null,
       "variants": {
@@ -1950,14 +1982,18 @@
           "rationale": "declared naive statistic replacement/feature power control"
         }
       },
-      "evidence_status": "controlled_equal_mean_variance_shape_shift_pilot",
+      "evidence_status": "exploratory_two_series_anomaly_window_pilot",
       "limitations": [
         "adapter absent",
         "dependency and version not pinned",
         "no empirical result",
         "one synthetic equal-mean/equal-variance skew shift only",
         "three seeds; detector parameters not matched by false-alarm calibration",
-        "no downstream adaptation utility or real time-series evidence"
+        "no downstream adaptation utility or real time-series evidence",
+        "only two narrow NAB realKnownCause series and six annotated events",
+        "anomaly windows are not verified process-change ground truth",
+        "one deterministic temporal split and no downstream adaptation utility",
+        "high-order block L-moments are noisy at block size 24"
       ],
       "river_change_v1": {
         "experiment_id": "river_change_detection_shape_shift_v1",
@@ -1995,6 +2031,29 @@
             "rationale": "fixed-quantile discrepancy score as a naive distribution-shape control"
           }
         }
+      },
+      "nab_real_series_v1": {
+        "experiment_id": "nab_real_series_change_detection_v1",
+        "status": "pinned_real_series_exploratory_anomaly_window_pilot_not_confirmatory",
+        "method": "ADWIN",
+        "dataset_ids": [
+          "ambient_temperature_system_failure",
+          "machine_temperature_system_failure"
+        ],
+        "seed_count": 1,
+        "seed_semantics": "deterministic ledger ID, not independent random replication",
+        "variant_observation_count": 12,
+        "manifest_sha256": "cae0b590488e43183d53873aa62fd561f57f1a9c2ceaeb11a09ed2ac5ce1a703",
+        "adapter_source_sha256": "a68b9bce726de1c4d7a66b75a70e33e462bceb7bad07fb40719597678c7204fa",
+        "annotation_semantics": "NAB anomaly windows, not verified process-change labels",
+        "metrics": [
+          "event_recall",
+          "mean_delay_from_window_start_minutes",
+          "false_alarms_per_1000_evaluation_blocks",
+          "calibration_false_alarm_rate",
+          "coverage"
+        ],
+        "threshold_calibration": "normal pre-event prefix, fixed grid, at most one calibration alarm"
       }
     },
     {

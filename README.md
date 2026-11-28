@@ -72,10 +72,15 @@ methods; the shared-protocol pilot covers eight methods, including one newly
 catalogued MLPRegressor autoencoder. The real-data pilots cover seven methods
 plus a separate GaussianMixture run. Page-Hinkley and ADWIN now have a
 controlled synthetic stream pilot, with mixed/negative outcomes and no
-real-time-series validation. Forty-four other catalog rows remain planned
+real-time-series validation. A separate pinned NAB pilot now evaluates the same
+detectors on two real anomaly-window series with 24 ORIGINAL/LM5/LM10/MOM5/MOM10/
+NAIVE observations. NAB anomaly windows are not verified process-change labels;
+the pilot is a single deterministic temporal split. Forty-four other catalog rows remain planned
 and do not imply implementation. Read the
 [legacy pilot report](docs/evidence/cross-family-lm-v1/REPORT.md) and the
 [shared-protocol report](docs/evidence/cross-family-lm-v4/REPORT.md).
+Read the [NAB real-series report](docs/evidence/nab-real-series-v1/REPORT.md)
+for event recall, delay, false alarms, calibration, and data-source receipts.
 The seven-method real-data protocol v2 pilot adds Wine and official UCI
 Optdigits results with source-file receipts and per-run hashes; it remains
 exploratory, and convergence/iteration-limit flags are retained in its

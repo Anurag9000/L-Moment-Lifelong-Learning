@@ -37,6 +37,16 @@ type, three seeds, fixed detector parameters that were not calibrated to equal
 false-alarm rates, and no real time-series or downstream adaptation evidence.
 See [`docs/evidence/river-change-v1/REPORT.md`](evidence/river-change-v1/REPORT.md).
 
+A second, pinned real-series pilot evaluates unchanged River Page-Hinkley and
+ADWIN detectors on two NAB realKnownCause temperature series. Six score variants
+(ORIGINAL, LM5, LM10, MOM5, MOM10, NAIVE) produce 24 dataset/method/variant
+observations. Parameters are calibrated on a label-free pre-event prefix with a
+one-alarm budget. These are NAB anomaly-window outcomes, not verified process
+change points; the pilot has one deterministic temporal split, only six labeled
+events, and no downstream adaptation utility. The machine-temperature CSV has
+one out-of-order timestamp, whose original row order is preserved and recorded.
+See [`docs/evidence/nab-real-series-v1/REPORT.md`](evidence/nab-real-series-v1/REPORT.md).
+
 The real-data v3 pilot adds MiniBatchKMeans and Birch on Wine and Optdigits,
 with three seeds and six variants (324 total observations across all nine
 methods). Clustering uses the predeclared class count and scores held-out ARI;

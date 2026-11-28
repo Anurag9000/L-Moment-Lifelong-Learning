@@ -99,6 +99,7 @@ REAL_DATA_ALGORITHM_IDS = {
 }
 GMM_REAL_DATA_ALGORITHM_ID = "CL-03"
 RIVER_CHANGE_ALGORITHM_IDS = {"PageHinkley": "CD-02", "ADWIN": "CD-03"}
+NAB_REAL_SERIES_ALGORITHM_IDS = {"PageHinkley": "CD-02", "ADWIN": "CD-03"}
 REAL_DATA_V3_ALGORITHM_IDS = {"MiniBatchKMeans": "CL-02", "Birch": "CL-08"}
 CLUSTER_REPORT_ALGORITHM_IDS = {
     "KMeans": "CL-01", "MiniBatchKMeans": "CL-02",
@@ -138,6 +139,11 @@ def build_catalog() -> dict:
     river_methods = {item["method"] for item in river_payload["methods"]}
     assert river_methods == set(RIVER_CHANGE_ALGORITHM_IDS)
     assert river_manifest["variant_observation_count"] == 36
+    nab_manifest_path = ROOT / "docs/evidence/nab-real-series-v1/manifest.json"
+    nab_manifest = json.loads(nab_manifest_path.read_text())
+    nab_payload = json.loads((ROOT / nab_manifest["result_path"]).read_text())
+    assert {item["method"] for item in nab_payload["methods"]} == set(NAB_REAL_SERIES_ALGORITHM_IDS)
+    assert nab_manifest["variant_observation_count"] == 24
     real_v3_manifest_path = ROOT / "docs/evidence/cross-family-real-v3/manifest.json"
     real_v3_manifest = json.loads(real_v3_manifest_path.read_text())
     real_v3_payload = json.loads((ROOT / real_v3_manifest["result_path"]).read_text())
@@ -310,6 +316,40 @@ def build_catalog() -> dict:
             "three seeds; detector parameters not matched by false-alarm calibration",
             "no downstream adaptation utility or real time-series evidence",
         ]))
+    nab_manifest_sha = hashlib.sha256(nab_manifest_path.read_bytes()).hexdigest()
+    for method, identifier in NAB_REAL_SERIES_ALGORITHM_IDS.items():
+        row = next(item for item in rows if item["algorithm_id"] == identifier)
+        method_records = [record for record in nab_payload["records"]
+                          if record["method"] == method]
+        assert len(method_records) == 2
+        row["adapter_status"] = "pinned_real_series_anomaly_window_pilot_v1"
+        row["reference_status"] = "River_reference_executed_on_two_pinned_NAB_series"
+        row["reference_fidelity"] = (
+            f"River {nab_payload['river']} {method}; detector unchanged, score adapter replaces mean discrepancy"
+        )
+        row["evidence_status"] = "exploratory_two_series_anomaly_window_pilot"
+        row["nab_real_series_v1"] = {
+            "experiment_id": nab_manifest["experiment_id"],
+            "status": nab_manifest["status"],
+            "method": method,
+            "dataset_ids": sorted(nab_payload["datasets"]),
+            "seed_count": nab_manifest["seed_count"],
+            "seed_semantics": "deterministic ledger ID, not independent random replication",
+            "variant_observation_count": 12,
+            "manifest_sha256": nab_manifest_sha,
+            "adapter_source_sha256": nab_manifest["adapter_source_sha256"],
+            "annotation_semantics": "NAB anomaly windows, not verified process-change labels",
+            "metrics": ["event_recall", "mean_delay_from_window_start_minutes",
+                         "false_alarms_per_1000_evaluation_blocks",
+                         "calibration_false_alarm_rate", "coverage"],
+            "threshold_calibration": "normal pre-event prefix, fixed grid, at most one calibration alarm",
+        }
+        row["limitations"] = list(dict.fromkeys(row["limitations"] + [
+            "only two narrow NAB realKnownCause series and six annotated events",
+            "anomaly windows are not verified process-change ground truth",
+            "one deterministic temporal split and no downstream adaptation utility",
+            "high-order block L-moments are noisy at block size 24",
+        ]))
     real_v3_manifest_sha = hashlib.sha256(real_v3_manifest_path.read_bytes()).hexdigest()
     for method, identifier in REAL_DATA_V3_ALGORITHM_IDS.items():
         row = next(item for item in rows if item["algorithm_id"] == identifier)
@@ -417,6 +457,8 @@ def build_catalog() -> dict:
         "gmm_real_data_result_sha256": gmm_manifest["result_sha256"],
         "river_change_source_revision": river_manifest["source_revision"],
         "river_change_result_sha256": river_manifest["result_sha256"],
+        "nab_real_series_source_revision": nab_manifest["source_revision"],
+        "nab_real_series_result_sha256": nab_manifest["result_sha256"],
         "real_data_v3_source_revision": real_v3_manifest["source_revision"],
         "real_data_v3_result_sha256": real_v3_manifest["result_sha256"],
         "clustering_discovery_reporting_source_revision": cluster_report_manifest["source_revision"],
@@ -441,6 +483,8 @@ def build_catalog() -> dict:
             "gmm_real_data_variant_observations": gmm_manifest["variant_observation_count"],
             "river_change_detection_adapters": len(RIVER_CHANGE_ALGORITHM_IDS),
             "river_change_detection_variant_observations": river_manifest["variant_observation_count"],
+            "nab_real_series_change_detection_adapters": len(NAB_REAL_SERIES_ALGORITHM_IDS),
+            "nab_real_series_variant_observations": nab_manifest["variant_observation_count"],
             "real_data_v3_adapters": len(REAL_DATA_V3_ALGORITHM_IDS),
             "real_data_v3_variant_observations": real_v3_manifest["variant_observation_count"],
             "clustering_discovery_reporting_adapters": len(CLUSTER_REPORT_ALGORITHM_IDS),
@@ -452,6 +496,7 @@ def build_catalog() -> dict:
             "real_data_protocol_manifest_sha256": real_manifest_sha,
             "gmm_real_data_manifest_sha256": hashlib.sha256(gmm_manifest_path.read_bytes()).hexdigest(),
             "river_change_manifest_sha256": river_manifest_sha,
+            "nab_real_series_manifest_sha256": nab_manifest_sha,
             "real_data_v3_manifest_sha256": real_v3_manifest_sha,
             "clustering_discovery_reporting_manifest_sha256": cluster_report_manifest_sha,
             "normal_only_anomaly_manifest_sha256": anomaly_manifest_sha,

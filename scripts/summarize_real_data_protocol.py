@@ -230,7 +230,7 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
     lines.extend([
         "## Results",
         "",
-        ("Values are mean ± sample SD across the three seeds. `summary.csv` includes n, "
+        ("Values are mean ± sample SD across the available seed records in each cell. `summary.csv` includes n, "
         "missingness, minimum, and maximum. Metrics remain separated by dataset because "
         "their distributions and scales are not directly comparable."),
         "",
@@ -316,7 +316,8 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
         lines.append(f"- Audit note: {note}")
     lines.extend([
         (f"- No result here is a publication-grade or confirmatory claim. The {scope} scope "
-        "is limited, and the run matrix has only three seeds per cell."),
+         f"is limited; the run matrix contains {len(payload['seeds'])} ledger seed ID(s), "
+         "which may not represent independent stochastic replications."),
         ("- The full raw run records include unique IDs, applicability, activation receipts, "
         "config/data/evaluator/output hashes, and source/environment provenance. Dataset "
         "source-file receipts are included when the run uses downloaded files."),

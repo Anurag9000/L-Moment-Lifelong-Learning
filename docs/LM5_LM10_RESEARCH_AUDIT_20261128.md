@@ -196,3 +196,16 @@ predecessor is retained but superseded because warnings were not attributable
 to individual records. The catalog now has 44 planned adapters. See
 [`normal-only-anomaly-real-v2`](evidence/normal-only-anomaly-real-v2/REPORT.md)
 and its [superseded v1 report](evidence/normal-only-anomaly-real-v1/REPORT.md).
+
+## Real-series anomaly-window pilot
+
+The pinned NAB pilot ran Page-Hinkley and ADWIN across two realKnownCause
+temperature series with six score variants (24 observations). It uses fixed
+initial references, chronological non-overlapping blocks, and a label-free
+pre-event calibration prefix capped at one calibration alarm. The machine
+temperature source contains one out-of-order timestamp at row 10149; original
+row order is retained for causal processing and the anomaly is recorded in the
+manifest. Results are exploratory anomaly-window detection, not verified
+process-change detection. There is one deterministic temporal split, six
+annotated events, and no downstream task utility. See
+[`nab-real-series-v1`](evidence/nab-real-series-v1/REPORT.md).
