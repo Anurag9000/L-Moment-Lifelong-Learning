@@ -273,6 +273,13 @@ class DeferredClassDiscovery:
         self.events = []
         self.aliases = {}
         self.merges = 0
+        self.distributional_comparisons = 0
+
+    def _distributional_discrepancy(self, left, right):
+        if self.threshold is None:
+            return None
+        self.distributional_comparisons += 1
+        return group_discrepancy(left, right, self.projector, self.kind)
 
     def canonical_identity(self, identity):
         identity = int(identity)
@@ -330,8 +337,7 @@ class DeferredClassDiscovery:
                     right = self.nodes[right_id]
                     if np.linalg.norm(left.center - right.center) > 2. * self.assign_radius:
                         continue
-                    score = group_discrepancy(left.examples, right.examples,
-                                              self.projector, self.kind)
+                    score = self._distributional_discrepancy(left.examples, right.examples)
                     if score <= self.threshold:
                         keep, remove = ((left_id, right_id) if left.support >= right.support
                                         else (right_id, left_id))
@@ -372,9 +378,8 @@ class DeferredClassDiscovery:
         for other in sorted(historical, key=lambda n: np.linalg.norm(node.center - n.center)):
             if np.linalg.norm(node.center - other.center) > 2 * self.assign_radius:
                 continue
-            discrepancy = group_discrepancy(node.examples, other.examples,
-                                             self.projector, self.kind)
-            if self.threshold is not None and discrepancy <= self.threshold:
+            discrepancy = self._distributional_discrepancy(node.examples, other.examples)
+            if discrepancy is not None and discrepancy <= self.threshold:
                 self._merge_nodes(idx, other.identity, "merge_provisional")
                 return
         node.state = "mature"

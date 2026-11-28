@@ -258,6 +258,11 @@ def _variant(track, kind, tx, ty, valx, valy, testx, testy, cfg, shifted=None):
             "test": _cluster_metrics(testy, test_prediction, alignment),
             "prequential_labels": np.asarray(ty[order], dtype=int).tolist(),
             "prequential_predictions": np.asarray(prequential, dtype=int).tolist(),
+            "mechanism_active": memory.distributional_comparisons > 0,
+            "mechanism_inactive_reason": (None if memory.distributional_comparisons > 0 else
+                "No supported, geometrically eligible group pair reached the calibrated statistic gate"),
+            "mechanism_statistic_kind": memory.kind,
+            "mechanism_comparison_count": memory.distributional_comparisons,
             "validation_predictions": val_prediction.astype(int).tolist(),
             "validation_labels": valy.astype(int).tolist(),
             "scoring_labels": testy.astype(int).tolist(),
@@ -472,6 +477,25 @@ def run_features(track, train_x, train_y, validation_x, validation_y,
         kind = "mean" if variant == "baseline" else "lmoment"
         outcome[variant] = _variant(track, kind, *sum(zip(features, labels), ()), cfg,
                                     shifted=shifted_test_x)
+        if track in ("E02", "E05"):
+            from .metrics import discovery_report
+            result = outcome[variant]
+            validation_mapping = _eval_mapping(
+                result["validation_labels"], result["validation_predictions"])
+            report_config = asdict(cfg)
+            baseline_config = dict(report_config)
+            baseline_config["variant"] = "baseline"
+            report = discovery_report(
+                result["scoring_labels"], result["scoring_predictions_raw_ids"],
+                streaming=True, mechanism_active=result["mechanism_active"],
+                mechanism_reason=result["mechanism_inactive_reason"],
+                config=report_config, baseline_config=baseline_config,
+                prequential_truth=result["prequential_labels"],
+                prequential_predictions=result["prequential_predictions"],
+                mapping=validation_mapping)
+            report["mechanism_statistic_kind"] = result["mechanism_statistic_kind"]
+            report["mechanism_comparison_count"] = result["mechanism_comparison_count"]
+            result["discovery_reporting"] = report
     return outcome
 
 
@@ -637,6 +661,12 @@ def run_cifar(cfg: AdvancedConfig):
             if isinstance(v, (float, int, np.floating)) and isinstance(lm, (float, int, np.floating)):
                 comparison[k] = {"baseline": float(v), "lmoment": float(lm),
                                  "delta": float(lm - v)}
+        if all("discovery_reporting" in results[name]
+               for name in ("baseline", "lmoment")):
+            from .metrics import paired_discovery_report
+            comparison["discovery_reporting"] = paired_discovery_report(
+                results["baseline"]["discovery_reporting"],
+                results["lmoment"]["discovery_reporting"])
         (folder / "comparison.json").write_text(json.dumps(comparison, indent=2))
     split = pretrained_split or {
         "train_indices": [int(i) for i in train.indices],

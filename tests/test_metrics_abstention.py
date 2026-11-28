@@ -94,3 +94,76 @@ def test_saved_discovery_metric_helpers_name_full_and_covered_accuracy():
         assert result["full_mapped_accuracy"] == 0.75
         assert result["covered_mapped_accuracy"] == 1.0
         assert result["coverage"] == 0.75
+
+
+def test_discovery_report_uses_validation_mapping_and_requires_online_emissions():
+    from lmoment_lifelong.metrics import discovery_report
+
+    truth = np.array([0, 0, 1, 1])
+    emitted = np.array([10, 10, 20, 20])
+    report = discovery_report(
+        truth, emitted, streaming=False, mechanism_active=True,
+        config={"variant": "lmoment", "order": 10},
+        baseline_config={"variant": "baseline", "order": 10},
+        mapping={10: 0, 20: 1})
+    assert report["discovery"]["full_mapped_accuracy"] == 1.0
+    assert report["discovery"]["mapping_protocol"] == "fixed_mapping_from_independent_validation"
+    assert report["configuration_comparable"] is True
+    assert report["prequential"]["status"] == "not_applicable"
+
+    with pytest.raises(ValueError, match="raw prequential emissions"):
+        discovery_report(truth, emitted, streaming=True, mechanism_active=True)
+
+
+def test_discovery_report_flags_inactive_mechanism_and_config_difference():
+    from lmoment_lifelong.metrics import discovery_report
+
+    truth = np.array([0, 0, 1, 1])
+    emitted = np.array([10, 10, 20, 20])
+    report = discovery_report(
+        truth, emitted, streaming=False, mechanism_active=False,
+        mechanism_reason="No eligible group pair", config={"order": 10},
+        baseline_config={"order": 5}, mapping={10: 0, 20: 1})
+    assert report["mechanism_active"] is False
+    assert report["mechanism_inactive_reason"] == "No eligible group pair"
+    assert report["configuration_comparable"] is False
+    assert report["configuration_differences"] == ["order"]
+
+    missing = discovery_report(truth, emitted, streaming=False, mechanism_active=True)
+    assert missing["configuration_comparable"] is False
+    assert missing["configuration_differences"] == ["configuration_unavailable"]
+
+
+def test_streaming_discovery_adapter_emits_complete_reporting_contract():
+    from lmoment_lifelong.cifar10_suite import streaming_discovery
+
+    rng = np.random.default_rng(2711)
+    train_x = np.vstack((rng.normal((-1., 0.), .05, (24, 2)),
+                         rng.normal((1., 0.), .05, (24, 2))))
+    train_y = np.repeat([0, 1], 24)
+    score_x = np.vstack((rng.normal((-1., 0.), .05, (12, 2)),
+                         rng.normal((1., 0.), .05, (12, 2))))
+    score_y = np.repeat([0, 1], 12)
+    result = streaming_discovery(
+        train_x, train_y, "lmoment", 2711, holdout=(score_x, score_y),
+        mapping_holdout=(score_x, score_y), min_support=4, projections=2,
+        max_classes=10, configuration={"track": "E02", "variant": "both"})
+    report = result["discovery_reporting"]
+    assert report["coverage"] == result["scoring"]["coverage"]
+    assert report["full_mapped_accuracy"] == result["scoring"]["full_mapped_accuracy"]
+    assert report["prequential"]["predictions_scored_before_current_label_reveal"]
+    assert report["mechanism_statistic_kind"] == "lmoment"
+    assert report["mechanism_comparison_count"] == result["mechanism_comparison_count"]
+    assert report["configuration_comparable"] is True
+
+
+def test_pair_comparison_is_ineligible_when_lmoment_mechanism_never_activated():
+    from lmoment_lifelong.metrics import paired_discovery_report
+
+    base = {"report_eligible": True, "mechanism_active": True,
+            "configuration_comparable": True, "configuration_differences": []}
+    lm = {**base, "mechanism_active": False,
+          "mechanism_inactive_reason": "no supported group comparison"}
+    pair = paired_discovery_report(base, lm)
+    assert pair["configuration_comparable"] is True
+    assert pair["comparison_eligible"] is False

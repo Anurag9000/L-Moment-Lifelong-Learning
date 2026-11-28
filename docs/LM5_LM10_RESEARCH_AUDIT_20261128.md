@@ -33,6 +33,19 @@ replay emissions in an audit run. O-E14's excluded learned checkpoint prevents
 an exact replay from the committed artifacts. A-E02/A-E05 contain train-stream
 emissions; they are not held-out test-stream prequential evidence.
 
+The frozen-result audit now records per-variant coverage, full mapped accuracy,
+covered accuracy, ARI/NMI where assignments are recoverable, mechanism status,
+configuration differences, and true prequential evidence. Its O-E02/O-E05
+causal replay and per-result hashes are in
+[`docs/evidence/stl10-reporting-v1/REPORT.md`](evidence/stl10-reporting-v1/REPORT.md).
+For future streaming E02/E05 runs, `discovery_report` now accepts the validation
+fitted ID mapping, and both the suite and advanced feature adapter serialize a
+`discovery_reporting` contract into result and paired comparison artifacts.
+Mechanism activation is counted from actual supported group-statistic
+comparisons; selecting an LM variant alone does not count as activation. These
+changes cover the implemented E02/E05 streaming adapters; the other planned
+families still need their own applicable metric and activation adapters.
+
 The best-vs-best STL-10 report is an independently tuned systems comparison,
 not a mechanism-isolation comparison. Its per-track configurations differ on
 O-E01, O-E03, O-E04, O-E05, O-E07, O-E09, O-E12, O-E13, O-E14, A-E01, A-E05,

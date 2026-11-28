@@ -26,60 +26,81 @@ def cluster_accuracy(truth, predicted, abstain: int = -1) -> float:
     return float(matrix[r, c].sum() / len(y))
 
 
-def cluster_scores(truth, predicted, abstain: int = -1) -> dict:
+def cluster_scores(truth, predicted, abstain: int = -1, mapping: dict | None = None) -> dict:
     y = np.asarray(truth)
     p = np.asarray(predicted)
     if len(y) != len(p) or not len(y):
         raise ValueError("Invalid paired assignments")
     covered = p != abstain
     covered_n = int(covered.sum())
-    acc = cluster_accuracy(y, p, abstain)
+    if mapping is None:
+        acc = cluster_accuracy(y, p, abstain)
+        covered_acc = float(acc * len(y) / covered_n) if covered_n else 0.
+        mapping_protocol = "evaluation_set_hungarian"
+    else:
+        mapped = np.asarray([mapping.get(value.item() if isinstance(value, np.generic) else value,
+                                         abstain) for value in p])
+        correct = (p != abstain) & (mapped == y)
+        acc = float(correct.sum() / len(y))
+        covered_acc = float(correct.sum() / covered_n) if covered_n else 0.
+        mapping_protocol = "fixed_mapping_from_independent_validation"
     return {
         "acc": acc,
-        "covered_acc": float(acc * len(y) / covered_n) if covered_n else 0.,
+        "covered_acc": covered_acc,
         "full_mapped_accuracy": acc,
-        "covered_mapped_accuracy": float(acc * len(y) / covered_n) if covered_n else 0.,
+        "covered_mapped_accuracy": covered_acc,
         "coverage": float(np.mean(covered)),
         "abstentions": int(len(y) - covered_n),
         "ari": float(adjusted_rand_score(y[covered], p[covered])) if covered_n > 1 else 0.,
         "nmi": float(normalized_mutual_info_score(y[covered], p[covered])) if covered_n > 1 else 0.,
         "estimated_k": int(len(np.unique(p[covered]))),
         "true_k": int(len(np.unique(y))),
+        "mapping_protocol": mapping_protocol,
     }
 
 
 def discovery_report(truth, predicted, *, streaming: bool, mechanism_active: bool,
                      mechanism_reason: str | None = None,
                      config: dict | None = None, baseline_config: dict | None = None,
-                     prequential_truth=None, prequential_predictions=None) -> dict:
+                     prequential_truth=None, prequential_predictions=None,
+                     mapping: dict | None = None) -> dict:
     """Build a discovery record with mandatory coverage/comparability fields.
 
     Static methods explicitly receive prequential N/A. Streaming methods must
     supply causal, in-order labels and raw emitted IDs; this function refuses
     to silently publish a streaming result without them.
     """
-    scores = cluster_scores(truth, predicted)
+    scores = cluster_scores(truth, predicted, mapping=mapping)
     if not mechanism_active and not mechanism_reason:
         raise ValueError("Inactive mechanisms require a reason")
-    ignored = {"seed", "device", "data_root", "output_root", "download"}
+    ignored = {"seed", "device", "data_root", "output_root", "download", "variant"}
+    configuration_available = config is not None and baseline_config is not None
     config = config or {}
     baseline_config = baseline_config or {}
     differences = sorted(
         key for key in set(config) | set(baseline_config)
         if key not in ignored and config.get(key) != baseline_config.get(key))
+    if not configuration_available:
+        differences.append("configuration_unavailable")
     if streaming:
         if prequential_truth is None or prequential_predictions is None:
             raise ValueError("Streaming discovery requires raw prequential emissions and labels")
         prequential = prequential_cluster_scores(prequential_truth, prequential_predictions)
     else:
         prequential = {"status": "not_applicable", "reason": "static or batch evaluation"}
+    comparable = not differences
     return {
         "discovery": scores,
+        "coverage": scores["coverage"],
+        "full_mapped_accuracy": scores["full_mapped_accuracy"],
+        "covered_mapped_accuracy": scores["covered_mapped_accuracy"],
         "prequential": prequential,
         "mechanism_active": bool(mechanism_active),
         "mechanism_inactive_reason": None if mechanism_active else mechanism_reason,
-        "configuration_comparable": not differences,
+        "configuration_comparable": comparable,
         "configuration_differences": differences,
+        "report_eligible": True,
+        "comparison_eligible": bool(mechanism_active and comparable),
     }
 
 
@@ -147,6 +168,27 @@ def prequential_cluster_scores(truth, emitted, abstain: int = -1) -> dict:
         "nmi": float(normalized_mutual_info_score(y[assigned], p[assigned])) if covered > 1 else 0.0,
         "mapping_protocol": "one_to_one_hungarian_refit_from_prior_emissions_only",
         "predictions_scored_before_current_label_reveal": True,
+    }
+
+
+def paired_discovery_report(baseline: dict, lmoment: dict) -> dict:
+    """Gate a paired discovery comparison on complete reports and real activation."""
+    differences = sorted(set(baseline.get("configuration_differences", [])) |
+                         set(lmoment.get("configuration_differences", [])))
+    comparable = (baseline.get("configuration_comparable") is True
+                  and lmoment.get("configuration_comparable") is True
+                  and not differences)
+    return {
+        "baseline": baseline,
+        "lmoment": lmoment,
+        "configuration_comparable": comparable,
+        "configuration_differences": differences,
+        "comparison_eligible": (
+            baseline.get("report_eligible") is True
+            and lmoment.get("report_eligible") is True
+            and baseline.get("mechanism_active") is True
+            and lmoment.get("mechanism_active") is True
+            and comparable),
     }
 
 

@@ -403,7 +403,8 @@ def _cluster_metrics(truth, predictions, mapping=None):
 
 def streaming_discovery(x, y, variant, seed, blocked=False, threshold=.6, holdout=None,
                         mapping_holdout=None, candidate_radius_factor=2.,
-                        projections=16, min_support=8, max_classes=200):
+                        projections=16, min_support=8, max_classes=200,
+                        configuration=None):
     from .research_algorithms import (DeferredClassDiscovery, fixed_projections,
                                       calibrate_unlabeled_stationary_null)
     rng = np.random.default_rng(seed)
@@ -458,6 +459,11 @@ def streaming_discovery(x, y, variant, seed, blocked=False, threshold=.6, holdou
               "dormant_classes": sum(n.state == "dormant" for n in memory.nodes.values()),
               "canonical_id_count": len({memory.canonical_identity(i) for i in memory.nodes}),
               "merge_count": memory.merges,
+              "mechanism_active": memory.distributional_comparisons > 0,
+              "mechanism_inactive_reason": (None if memory.distributional_comparisons > 0 else
+                  "No supported, geometrically eligible group pair reached the calibrated statistic gate"),
+              "mechanism_statistic_kind": memory.kind,
+              "mechanism_comparison_count": memory.distributional_comparisons,
               "memory_bytes_estimate": memory.bytes_estimate(),
               "events": {e: sum(1 for _, event, _ in memory.events if event == e)
                          for e in {event for _, event, _ in memory.events}},
@@ -482,6 +488,37 @@ def streaming_discovery(x, y, variant, seed, blocked=False, threshold=.6, holdou
         result["scoring"] = _cluster_metrics(hold_y, hold_predictions, alignment)
         result["scoring_labels"] = np.asarray(hold_y, dtype=int).tolist()
         result["scoring_predictions"] = hold_predictions.tolist()
+        if mapping_holdout is not None:
+            from .metrics import discovery_report
+            report_config = dict(configuration or {})
+            baseline_config = dict(report_config)
+            baseline_config["variant"] = "baseline"
+            report = discovery_report(
+                hold_y, hold_predictions, streaming=True,
+                mechanism_active=memory.distributional_comparisons > 0,
+                mechanism_reason=result["mechanism_inactive_reason"],
+                config=report_config, baseline_config=baseline_config,
+                prequential_truth=y[order], prequential_predictions=prequential,
+                mapping=alignment)
+            if configuration is None:
+                report["configuration_comparable"] = False
+                report["configuration_differences"] = ["configuration_unavailable"]
+            report["mechanism_statistic_kind"] = memory.kind
+            report["mechanism_comparison_count"] = memory.distributional_comparisons
+            result["discovery_reporting"] = report
+        else:
+            result["discovery_reporting"] = {
+                "report_eligible": False,
+                "reporting_incomplete_reason": "independent validation split needed for fixed scoring mapping",
+                "scoring_metrics": None,
+                "prequential": prequential_metrics,
+                "mechanism_active": memory.distributional_comparisons > 0,
+                "mechanism_inactive_reason": result["mechanism_inactive_reason"],
+                "mechanism_statistic_kind": memory.kind,
+                "mechanism_comparison_count": memory.distributional_comparisons,
+                "configuration_comparable": False,
+                "configuration_differences": ["independent_validation_mapping_unavailable"],
+            }
     result["_checkpoint"] = memory
     return result
 
@@ -1437,7 +1474,8 @@ def run_study(track, variant, tx, ty, vx, vy, cfg, validation=None, shifted=None
                                    candidate_radius_factor=cfg.candidate_radius_factor,
                                    max_classes=cfg.max_discovered_classes,
                                    projections=cfg.statistical_projections,
-                                   min_support=cfg.min_support)
+                                   min_support=cfg.min_support,
+                                   configuration=asdict(cfg))
     if track in ("E03", "E04"):
         return study_gcd(tx, ty, vx, vy, variant, cfg.seed, cfg.known_classes,
                          track == "E04", lr=cfg.lr, steps=cfg.training_steps,
@@ -1738,6 +1776,12 @@ def run(cfg: Config):
             if type(a) in (int, float) and type(b) in (int, float):
                 comparison[metric] = {"baseline": a, "lmoment": b,
                                       "delta_lmoment_minus_baseline": b - a}
+        if all("discovery_reporting" in results[name]
+               for name in ("baseline", "lmoment")):
+            from .metrics import paired_discovery_report
+            comparison["discovery_reporting"] = paired_discovery_report(
+                results["baseline"]["discovery_reporting"],
+                results["lmoment"]["discovery_reporting"])
         (outdir / "comparison.json").write_text(json.dumps(comparison, indent=2, allow_nan=False))
     manifest = split_manifest if split_manifest is not None else {"train_indices": list(map(int, train.indices)),
                 "val_indices": list(map(int, val.indices)),
