@@ -3,7 +3,7 @@ import pytest
 
 from lmoment_lifelong.clara import CLARA
 from lmoment_lifelong.clarans import CLARANS
-from lmoment_lifelong.fuzzy_cmeans import FuzzyCMeans
+from lmoment_lifelong.fuzzy_cmeans import FuzzyCMeans, FuzzyCMeansPlusPlus
 from lmoment_lifelong.medoids import PAM
 
 
@@ -195,3 +195,39 @@ def test_fuzzy_cmeans_exact_zero_distances_split_membership_equally():
     membership = FuzzyCMeans._memberships(np.array([[0.0, 0.0, 2.0], [1.0, 2.0, 4.0]]), 2)
     np.testing.assert_allclose(membership[0], [0.5, 0.5, 0.0])
     np.testing.assert_allclose(membership.sum(axis=1), 1.0)
+
+
+def test_fuzzy_cmeans_accepts_and_normalizes_explicit_initial_memberships():
+    x = np.array([[0.0], [1.0], [8.0], [9.0]])
+    initial = np.array([[2.0, 0.0], [1.0, 1.0], [0.0, 2.0], [0.0, 5.0]])
+    model = FuzzyCMeans(2, random_state=12).fit(x, initial_membership=initial)
+    assert model.converged_
+    np.testing.assert_allclose(model.membership_.sum(axis=1), 1.0)
+    with pytest.raises(ValueError, match="positive mass"):
+        FuzzyCMeans(2).fit(x, initial_membership=np.zeros((4, 2)))
+
+
+def test_fuzzy_cmeans_plus_plus_seeds_observed_points_and_is_deterministic():
+    x = np.array([[0.0], [0.1], [0.2], [8.0], [8.1], [8.2]])
+    first = FuzzyCMeansPlusPlus(2, random_state=19).fit(x)
+    second = FuzzyCMeansPlusPlus(2, random_state=19).fit(x)
+    np.testing.assert_array_equal(first.initial_center_indices_, second.initial_center_indices_)
+    assert len(set(first.initial_center_indices_.tolist())) == 2
+    assert np.isin(first.initial_center_indices_, np.arange(len(x))).all()
+    np.testing.assert_allclose(first.membership_.sum(axis=1), 1.0, atol=1e-12)
+    assert first.converged_
+    assert first.fuzzifier == 2.0
+
+
+def test_fuzzy_cmeans_plus_plus_matches_independent_kmeans_plus_plus_seed_sequence():
+    x = np.array([[0.0], [0.5], [2.0], [7.0], [8.0], [12.0]])
+    seed = 23
+    rng = np.random.default_rng(seed)
+    chosen = [int(rng.integers(len(x)))]
+    nearest = np.sum((x - x[chosen[0]]) ** 2, axis=1)
+    while len(chosen) < 3:
+        candidate = int(rng.choice(len(x), p=nearest / nearest.sum()))
+        chosen.append(candidate)
+        nearest = np.minimum(nearest, np.sum((x - x[candidate]) ** 2, axis=1))
+    actual = FuzzyCMeansPlusPlus(3, random_state=seed)._seed_indices(x)
+    np.testing.assert_array_equal(actual, chosen)

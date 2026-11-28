@@ -43,14 +43,25 @@ class FuzzyCMeans:
             membership[nonzero_rows] = weights / weights.sum(axis=1, keepdims=True)
         return membership
 
-    def fit(self, values: np.ndarray) -> FuzzyCMeans:
+    def fit(self, values: np.ndarray, *, initial_membership: np.ndarray | None = None) -> FuzzyCMeans:
         x = PAM._validated(values)
         n = len(x)
         if self.n_clusters > n:
             raise ValueError("n_clusters cannot exceed the number of samples")
-        rng = np.random.default_rng(self.random_state)
-        memberships = rng.random((n, self.n_clusters))
-        memberships /= memberships.sum(axis=1, keepdims=True)
+        if initial_membership is None:
+            rng = np.random.default_rng(self.random_state)
+            memberships = rng.random((n, self.n_clusters))
+            memberships /= memberships.sum(axis=1, keepdims=True)
+        else:
+            memberships = np.asarray(initial_membership, dtype=float)
+            if (memberships.shape != (n, self.n_clusters)
+                    or not np.isfinite(memberships).all()
+                    or np.any(memberships < 0)):
+                raise ValueError("initial_membership must be a finite nonnegative [samples, clusters] matrix")
+            row_sums = memberships.sum(axis=1, keepdims=True)
+            if np.any(row_sums <= 0):
+                raise ValueError("Each initial membership row must have positive mass")
+            memberships = memberships / row_sums
         objective_history = []
         converged = False
         for iteration in range(1, self.max_iter + 1):
@@ -90,3 +101,41 @@ class FuzzyCMeans:
 
     def predict(self, values: np.ndarray) -> np.ndarray:
         return self.predict_proba(values).argmax(axis=1)
+
+
+class FuzzyCMeansPlusPlus(FuzzyCMeans):
+    """Fuzzy C-means with K-means++ sampled observation seeding."""
+
+    def _seed_indices(self, values: np.ndarray) -> np.ndarray:
+        x = PAM._validated(values)
+        if self.n_clusters > len(x):
+            raise ValueError("n_clusters cannot exceed the number of samples")
+        rng = np.random.default_rng(self.random_state)
+        chosen = [int(rng.integers(len(x)))]
+        closest_squared = np.sum((x - x[chosen[0]]) ** 2, axis=1)
+        while len(chosen) < self.n_clusters:
+            total = float(closest_squared.sum())
+            if total <= 0 or not np.isfinite(total):
+                remaining = np.setdiff1d(np.arange(len(x)), chosen, assume_unique=False)
+                candidate = int(rng.choice(remaining))
+            else:
+                candidate = int(rng.choice(len(x), p=closest_squared / total))
+                if candidate in chosen:
+                    # Only reachable through floating-point zero-probability
+                    # edge cases; sample from the remaining observations.
+                    remaining = np.setdiff1d(np.arange(len(x)), chosen, assume_unique=False)
+                    candidate = int(rng.choice(remaining))
+            chosen.append(candidate)
+            distance_squared = np.sum((x - x[candidate]) ** 2, axis=1)
+            closest_squared = np.minimum(closest_squared, distance_squared)
+        return np.asarray(chosen, dtype=int)
+
+    def fit(self, values: np.ndarray) -> FuzzyCMeansPlusPlus:
+        x = PAM._validated(values)
+        self.initial_center_indices_ = self._seed_indices(x)
+        initial_centers = x[self.initial_center_indices_]
+        initial_memberships = self._memberships(
+            cdist(x, initial_centers, metric="euclidean"), self.fuzzifier
+        )
+        super().fit(x, initial_membership=initial_memberships)
+        return self
