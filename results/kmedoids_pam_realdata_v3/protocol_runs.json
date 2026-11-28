@@ -1,0 +1,1239 @@
+{
+  "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+  "datasets": {
+    "digits": {
+      "dataset_docs": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+      "dataset_id": "digits",
+      "dataset_shape": [
+        5620,
+        64
+      ],
+      "dataset_source": "UCI Optical Recognition of Handwritten Digits official train/test files",
+      "dataset_source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+      "feature_sha256": "725543de09dda657832e8fd07724fde285cf014ac984e4a53d1aee062741fa6a",
+      "preprocessing": "StandardScaler fit on train partition only",
+      "source_file_receipts": {
+        "test": {
+          "bytes": 264712,
+          "filename": "optdigits.tes",
+          "sha256": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8",
+          "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.tes"
+        },
+        "train": {
+          "bytes": 563639,
+          "filename": "optdigits.tra",
+          "sha256": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd",
+          "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.tra"
+        }
+      },
+      "split": "official UCI optdigits.tra/optdigits.tes partition; no reshuffling",
+      "training_rows_used": 800,
+      "training_subset_policy": "800-row seeded random subset without replacement from official training file; target-independent"
+    },
+    "wine": {
+      "dataset_docs": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html",
+      "dataset_id": "wine",
+      "dataset_shape": [
+        178,
+        13
+      ],
+      "dataset_source": "scikit-learn bundled copy of UCI Wine Data Set",
+      "dataset_source_url": "https://archive.ics.uci.edu/dataset/109/wine",
+      "feature_sha256": "9fcc8a69a98c4962bbd3e5e970348d75b88cb192fa62341e6cc7cb7800ffafba",
+      "preprocessing": "StandardScaler fit on train partition only",
+      "source_file_receipts": {},
+      "split": "70/30 stratified train/test split; labels are not passed to learners",
+      "training_rows_used": 124,
+      "training_subset_policy": "all rows in seeded stratified training partition"
+    }
+  },
+  "execution_resources": {
+    "device": "CPU",
+    "gpu_used": false,
+    "logical_cpu_count": 20
+  },
+  "experiment_id": "kmedoids_pam_realdata_v3",
+  "interpretation_notes": [
+    "PAM uses the Euclidean sum-of-dissimilarities medoid objective with BUILD initialization and exhaustive improving SWAPs.",
+    "The method is deterministic given the split; the three seed IDs vary data splits and do not represent stochastic PAM restarts.",
+    "LM5/LM10/MOM5/MOM10/NAIVE variants change only train-fitted feature geometry; they do not replace the PAM objective.",
+    "Known dataset class counts are predeclared protocol settings. Test labels are evaluator-only and never passed to the clustering adapter.",
+    "This custom Python implementation follows PAM BUILD/SWAP and its upstream tie order, but is not a reproduction of the authors' original software. Direct execution of scikit-learn-extra was unavailable in the project environment."
+  ],
+  "limitations": [
+    "Only Wine and Optdigits are included, with three split seeds and no hyperparameter search or confirmatory inference.",
+    "PAM stores a full pairwise distance matrix and is intended for small/medium samples; no large-scale medoid variant is tested.",
+    "The feature augmentation is generic, not a canonical PAM adaptation, and changes Euclidean geometry by design.",
+    "No objective-aware L-moment core replacement is mathematically claimed; medoids and original dissimilarity minimization remain intact."
+  ],
+  "methods": [
+    {
+      "algorithm_id": "CL-11",
+      "method": "KMedoids_PAM",
+      "reference": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1"
+    }
+  ],
+  "numpy": "2.4.6",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+  "records": [
+    {
+      "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+      "algorithm_id": "WINE:CL-11",
+      "configuration_sha256": "9ddfedb4d654884da9ba111a1609910d8baf30bb08532437f8e98301c817e092",
+      "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+      "dataset_id": "wine",
+      "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+      "experiment_id": "kmedoids_pam_realdata_v3",
+      "family": "classical_medoid_clustering",
+      "method": "KMedoids_PAM",
+      "observations": [
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean PAM medoid objective"
+          },
+          "configuration_sha256": "9ddfedb4d654884da9ba111a1609910d8baf30bb08532437f8e98301c817e092",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged PAM reference implementation",
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "medoid_objective": 345.65964963845545,
+            "swap_count": 1
+          },
+          "output_sha256": "75a0eed66a77607de9afabf2413ab00d8683b86ae0d1f1a2a2288449e6a6d9b8",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "c4cf5377ea673aa28a4a6cb87ebc144412077688a32cb6a5268b08e42e52c8ca",
+          "seed": 0,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; PAM objective unchanged"
+          },
+          "configuration_sha256": "9ddfedb4d654884da9ba111a1609910d8baf30bb08532437f8e98301c817e092",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "medoid_objective": 380.61614493925384,
+            "swap_count": 2
+          },
+          "output_sha256": "434cb1fb6c53fc1872eb5df3663f8f22c9562fc8eee02680dfa51a6a8fb2f1ff",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "45560d88f7b1bb192627e8808fbe738954eb4d6de0a09660d4e30870bda334df",
+          "seed": 0,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; PAM objective unchanged"
+          },
+          "configuration_sha256": "9ddfedb4d654884da9ba111a1609910d8baf30bb08532437f8e98301c817e092",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8823893964534896,
+            "medoid_objective": 408.72596782846057,
+            "swap_count": 1
+          },
+          "output_sha256": "37a4b21929546310260066289a0f4d0d8a049068b8a2914bd31319db58259e0c",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "3ed3d518a214506d4493a27c18da198c9a53037e3dbe431eea0c79dc57779646",
+          "seed": 0,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "9ddfedb4d654884da9ba111a1609910d8baf30bb08532437f8e98301c817e092",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8823893964534896,
+            "medoid_objective": 381.9421591084725,
+            "swap_count": 1
+          },
+          "output_sha256": "d23cf2df2881108faf35c55a55bc61f82593bf94a2d6b9d24e305a48b1370640",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "3dab439316872f7e944b0aa62e4b8815cf91f5c6391cf32402365462ae47f0c4",
+          "seed": 0,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "9ddfedb4d654884da9ba111a1609910d8baf30bb08532437f8e98301c817e092",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "medoid_objective": 423.53030996566787,
+            "swap_count": 1
+          },
+          "output_sha256": "e0a7995493162b1aa41864ae70a4994362d1ffbb04b25c3bd1db9471c1c2cf9f",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "57e009a00054af5010ea37dd92fabb10df8366b0fd1ef80eb19d570797bb2168",
+          "seed": 0,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "9ddfedb4d654884da9ba111a1609910d8baf30bb08532437f8e98301c817e092",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8853158622347779,
+            "medoid_objective": 381.4844465776708,
+            "swap_count": 1
+          },
+          "output_sha256": "7922882f32d069434b2e390ce557b5c2d64ad6d5fddbeccf998b48ed010ee9f2",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "9b1f1b096b9403439f3f68e919f6e443a2009e5790f3c42676bc759fd6dcc3a0",
+          "seed": 0,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 0,
+      "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb"
+    },
+    {
+      "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+      "algorithm_id": "WINE:CL-11",
+      "configuration_sha256": "cba7d2afdd4f6d759de4d9b6377be70552bd0e06d05a273f6c34ff7328761de9",
+      "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+      "dataset_id": "wine",
+      "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+      "experiment_id": "kmedoids_pam_realdata_v3",
+      "family": "classical_medoid_clustering",
+      "method": "KMedoids_PAM",
+      "observations": [
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean PAM medoid objective"
+          },
+          "configuration_sha256": "cba7d2afdd4f6d759de4d9b6377be70552bd0e06d05a273f6c34ff7328761de9",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged PAM reference implementation",
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7289691677382697,
+            "medoid_objective": 342.66536983531205,
+            "swap_count": 0
+          },
+          "output_sha256": "5592de0fff74ffba09b60cf12b088703026feab20dd85eaff82f7398c50b4ada",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "4748845269e0a006f247c57267e0a9f43f08760277a6cc45a5980372bc9ab106",
+          "seed": 1,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; PAM objective unchanged"
+          },
+          "configuration_sha256": "cba7d2afdd4f6d759de4d9b6377be70552bd0e06d05a273f6c34ff7328761de9",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6831785756984019,
+            "medoid_objective": 376.602433345467,
+            "swap_count": 0
+          },
+          "output_sha256": "c94e8d638676739453e3192b22351eee587fbda6611ed3aa2a01de98180359d9",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "2e3e1fe6c310c6fbda687ee6cece3c06ad98b394bac926d0541a24d02669b703",
+          "seed": 1,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; PAM objective unchanged"
+          },
+          "configuration_sha256": "cba7d2afdd4f6d759de4d9b6377be70552bd0e06d05a273f6c34ff7328761de9",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6831785756984019,
+            "medoid_objective": 399.72060216876713,
+            "swap_count": 0
+          },
+          "output_sha256": "72527327614fb43caa1807268eef6d2c6a7093e36640500f3cf0e34d449ba351",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "c49d56f3026afb555fcfad8623f9e0aee79220be23c7888177db80299b92d45f",
+          "seed": 1,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "cba7d2afdd4f6d759de4d9b6377be70552bd0e06d05a273f6c34ff7328761de9",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6831785756984019,
+            "medoid_objective": 382.399504587276,
+            "swap_count": 0
+          },
+          "output_sha256": "4d3589644e737e8f1c3bbeb114a5bcce770366b17d624f523613d70ca1ad33aa",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "a8af7187c1828e77de0ff2199854ef532bc6e13e25c66776097bbb2a97759365",
+          "seed": 1,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "cba7d2afdd4f6d759de4d9b6377be70552bd0e06d05a273f6c34ff7328761de9",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7315842783658716,
+            "medoid_objective": 426.400766649917,
+            "swap_count": 1
+          },
+          "output_sha256": "3abe852720d8145bed6c5c1d18a9450186f3ff3ac7cf00a87ce838b48f460854",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "c37e848d8d23e6fec5341cb08e522cf62c197e176b7c95c6205e85299f6a0d51",
+          "seed": 1,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "cba7d2afdd4f6d759de4d9b6377be70552bd0e06d05a273f6c34ff7328761de9",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6887346502936466,
+            "medoid_objective": 376.21105210421933,
+            "swap_count": 0
+          },
+          "output_sha256": "ff5f311b6d0e5dd6938c1d6fe88ba715a79d79e22d30fe5f68ff0466f083132c",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "c0209b8c11a7c73ae203fedeab1c32b8cd9560b0096c293a9fa0deab05828579",
+          "seed": 1,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 1,
+      "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb"
+    },
+    {
+      "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+      "algorithm_id": "WINE:CL-11",
+      "configuration_sha256": "570991dbbaab577ca6cd223fd14f7c9e0d728e3a372417853b4290c9c09f8898",
+      "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+      "dataset_id": "wine",
+      "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+      "experiment_id": "kmedoids_pam_realdata_v3",
+      "family": "classical_medoid_clustering",
+      "method": "KMedoids_PAM",
+      "observations": [
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean PAM medoid objective"
+          },
+          "configuration_sha256": "570991dbbaab577ca6cd223fd14f7c9e0d728e3a372417853b4290c9c09f8898",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged PAM reference implementation",
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6887346502936466,
+            "medoid_objective": 343.9961943014169,
+            "swap_count": 1
+          },
+          "output_sha256": "37a72f412fd05bae4a8c147970764948fb3afd5a150a25d3292cbd5d1e1bbc21",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "2b03b6aa57ed2bc9e5921316f5f09778c4c65bf5b380982dd303eee96409b923",
+          "seed": 2,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; PAM objective unchanged"
+          },
+          "configuration_sha256": "570991dbbaab577ca6cd223fd14f7c9e0d728e3a372417853b4290c9c09f8898",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7289691677382697,
+            "medoid_objective": 369.2355121602572,
+            "swap_count": 1
+          },
+          "output_sha256": "d492498cd1ae6cc7e99d477f940443d5c771e6e1e85e44d1f09c521ad75c546b",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "6786040db321cfd816646dccf04f73e43136276328176644a4250df3defa630d",
+          "seed": 2,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; PAM objective unchanged"
+          },
+          "configuration_sha256": "570991dbbaab577ca6cd223fd14f7c9e0d728e3a372417853b4290c9c09f8898",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7289691677382697,
+            "medoid_objective": 380.6004245374955,
+            "swap_count": 1
+          },
+          "output_sha256": "b34f7bb26cd3ce0779f200efdcd2d16759ee2d9ea605461fbf4dfa83940f7b2f",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "d1d113471d94bc0f656ce6f8f6234847523cc454821d3237914ab73b8ea99f0e",
+          "seed": 2,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "570991dbbaab577ca6cd223fd14f7c9e0d728e3a372417853b4290c9c09f8898",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7782250029888813,
+            "medoid_objective": 376.80715767765207,
+            "swap_count": 1
+          },
+          "output_sha256": "4b7829420b99e3d540a49bcf11c5b3026b68e9f9061aa267794240d250848fc4",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "b642d7f51d524a129b044bb5eaf826f36dd9e5125057fc3a68e6032b0c21a497",
+          "seed": 2,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "570991dbbaab577ca6cd223fd14f7c9e0d728e3a372417853b4290c9c09f8898",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7315842783658716,
+            "medoid_objective": 404.4676607754064,
+            "swap_count": 1
+          },
+          "output_sha256": "b4b9be11a0ca25b1844826055ec43120b8dfe3d1160162794b69553e6070e076",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "6d5bfe838e8639c2f3a837bdb9cf70ad662f13a955bb650e641f8df78072b9c5",
+          "seed": 2,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "WINE:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "570991dbbaab577ca6cd223fd14f7c9e0d728e3a372417853b4290c9c09f8898",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7224139983335317,
+            "medoid_objective": 371.99454281951716,
+            "swap_count": 2
+          },
+          "output_sha256": "ae124df312ce62dafb1a88b64f8be5a39b645bff4c1ed9533a9b4d06c77101be",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "e75972c84dce73780bc4fa1b58483c620e748d7e78e00a83f9bee45f34939d56",
+          "seed": 2,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 2,
+      "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb"
+    },
+    {
+      "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+      "algorithm_id": "DIGITS:CL-11",
+      "configuration_sha256": "5f53f9666dd24491a35e0d9852bacf221d2daa41de3dbaafec441ed2d8430bed",
+      "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+      "dataset_id": "digits",
+      "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+      "experiment_id": "kmedoids_pam_realdata_v3",
+      "family": "classical_medoid_clustering",
+      "method": "KMedoids_PAM",
+      "observations": [
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean PAM medoid objective"
+          },
+          "configuration_sha256": "5f53f9666dd24491a35e0d9852bacf221d2daa41de3dbaafec441ed2d8430bed",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged PAM reference implementation",
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6207821642402772,
+            "medoid_objective": 4939.279915430055,
+            "swap_count": 3
+          },
+          "output_sha256": "1efc365d8c37c8d3a6d22e0770403d90c9ac81690e36ed511560f491ceff10e7",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "5ad22647a3da0cd1ca72707017eba364bbdee02fbaf486ce2b45cbb70027f767",
+          "seed": 0,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; PAM objective unchanged"
+          },
+          "configuration_sha256": "5f53f9666dd24491a35e0d9852bacf221d2daa41de3dbaafec441ed2d8430bed",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6207821642402772,
+            "medoid_objective": 4949.840413563252,
+            "swap_count": 3
+          },
+          "output_sha256": "ffc1c5d6195fce6cc591635ccaf6475f34bb453a442f3125d363e19b201362c7",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "0fb9f4371ec51c7166bdda4f6ef57db564b98a28f75ac7d6c53f3f0d0b740cb0",
+          "seed": 0,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; PAM objective unchanged"
+          },
+          "configuration_sha256": "5f53f9666dd24491a35e0d9852bacf221d2daa41de3dbaafec441ed2d8430bed",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6207821642402772,
+            "medoid_objective": 4962.688337557131,
+            "swap_count": 3
+          },
+          "output_sha256": "486139471e33b20f516e237c26f6be1d94aa5a0216ea4d644d3a58461f4bbaf6",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "cf8955879122c7908edfc520532ba246ec895d83a5271a09b8998779824ec7e2",
+          "seed": 0,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "5f53f9666dd24491a35e0d9852bacf221d2daa41de3dbaafec441ed2d8430bed",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6161448896128121,
+            "medoid_objective": 4981.21164758704,
+            "swap_count": 3
+          },
+          "output_sha256": "7702accb66f13442d9c236f828e23a2f1e8d54e8f2263b6b581a7f52af5e1756",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "c6b599939a8b5df97fe623d61fae1ba2d2188140c562ec3a50bd295d9271d18f",
+          "seed": 0,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "5f53f9666dd24491a35e0d9852bacf221d2daa41de3dbaafec441ed2d8430bed",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5721244979747585,
+            "medoid_objective": 5145.18659629839,
+            "swap_count": 3
+          },
+          "output_sha256": "b1fce41a21b45e103b24f146953c2bb996f99b98cb9e126eee807fc0e1c650eb",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "2d39033b9407e8c72349687dd3538ef22d5d3d98d1043ef6690f89d4cc92f146",
+          "seed": 0,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "5f53f9666dd24491a35e0d9852bacf221d2daa41de3dbaafec441ed2d8430bed",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6207821642402772,
+            "medoid_objective": 4950.023862268756,
+            "swap_count": 3
+          },
+          "output_sha256": "3634cb66a2903a38a7908581fcf19348427b38cf003499c13d3d12b928818505",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "4766d0e9ebdef8b425a85568d639d5a40b47745eaa15595395157152c8a57fef",
+          "seed": 0,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 0,
+      "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb"
+    },
+    {
+      "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+      "algorithm_id": "DIGITS:CL-11",
+      "configuration_sha256": "20077e9fa17bd2dcaa3d19c2f966ba924ae67e4b52cf1e44ff8c78d82f97be69",
+      "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+      "dataset_id": "digits",
+      "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+      "experiment_id": "kmedoids_pam_realdata_v3",
+      "family": "classical_medoid_clustering",
+      "method": "KMedoids_PAM",
+      "observations": [
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean PAM medoid objective"
+          },
+          "configuration_sha256": "20077e9fa17bd2dcaa3d19c2f966ba924ae67e4b52cf1e44ff8c78d82f97be69",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged PAM reference implementation",
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5189412348157774,
+            "medoid_objective": 4975.54222711841,
+            "swap_count": 3
+          },
+          "output_sha256": "0ea51eb2a7f3f7cbb34c9808ea074e3865ac93d17c26fd97e0a51c7eb827ef1b",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "1b6dfb286401ea8c14e891ca075984b1670a0947689c00b3ac98d5af1b22de97",
+          "seed": 1,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; PAM objective unchanged"
+          },
+          "configuration_sha256": "20077e9fa17bd2dcaa3d19c2f966ba924ae67e4b52cf1e44ff8c78d82f97be69",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5189412348157774,
+            "medoid_objective": 4993.272134985847,
+            "swap_count": 3
+          },
+          "output_sha256": "569953d32127d5707184a045fea82415e0dbc06b9775962b13c46eedde5e083d",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "c5af0399cf50716a67ada8a586c3acbae8b732358048678b258e6d1ee3161df5",
+          "seed": 1,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; PAM objective unchanged"
+          },
+          "configuration_sha256": "20077e9fa17bd2dcaa3d19c2f966ba924ae67e4b52cf1e44ff8c78d82f97be69",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5189412348157774,
+            "medoid_objective": 5007.016135666137,
+            "swap_count": 3
+          },
+          "output_sha256": "102100b28965be9babfaf3e07126133f8f6ef40c64ce4594b517a606742a2500",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "2518f5050367d24a2efd6b6cf8600f353e31a4d5cbdc58395788ac291afd9728",
+          "seed": 1,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "20077e9fa17bd2dcaa3d19c2f966ba924ae67e4b52cf1e44ff8c78d82f97be69",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5362947393542994,
+            "medoid_objective": 5015.663423890364,
+            "swap_count": 6
+          },
+          "output_sha256": "595b1ab1f3e6d2a2c676d3438bb0a662c4ce2729106f6c425d279bfcb1316d36",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "a93aa3fcb65c8d128e862cc0ad99e1bf6b48ec041338ba9be2555ffd712aa2b8",
+          "seed": 1,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "20077e9fa17bd2dcaa3d19c2f966ba924ae67e4b52cf1e44ff8c78d82f97be69",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5676874992113903,
+            "medoid_objective": 5151.622415804627,
+            "swap_count": 5
+          },
+          "output_sha256": "a646ea59957a7095c0b94ae3e8c1d2818b9303cea73ffdb5fa78a05248fa3f23",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "e4c89f3db2e01e02e1f9b0f57db6feea06fc4f554d30ee7f4810e72d7030ee34",
+          "seed": 1,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "20077e9fa17bd2dcaa3d19c2f966ba924ae67e4b52cf1e44ff8c78d82f97be69",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5189412348157774,
+            "medoid_objective": 4993.603615731907,
+            "swap_count": 3
+          },
+          "output_sha256": "c70ec4e23e8463ffa35ad231dffec533b7e8e5611a269bafceb53d44a9f259a7",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "a6c1fbbc79887b4b922efe72c2372bf406b005d3c1fe1a59628b6d84493459b8",
+          "seed": 1,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 1,
+      "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb"
+    },
+    {
+      "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+      "algorithm_id": "DIGITS:CL-11",
+      "configuration_sha256": "8b16cafa7ff16a179a2860a97380631e6c90acfb149be6326457307ff7892117",
+      "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+      "dataset_id": "digits",
+      "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+      "experiment_id": "kmedoids_pam_realdata_v3",
+      "family": "classical_medoid_clustering",
+      "method": "KMedoids_PAM",
+      "observations": [
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified Euclidean PAM medoid objective"
+          },
+          "configuration_sha256": "8b16cafa7ff16a179a2860a97380631e6c90acfb149be6326457307ff7892117",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged PAM reference implementation",
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6078953046490894,
+            "medoid_objective": 4995.875712973743,
+            "swap_count": 4
+          },
+          "output_sha256": "439b658b058756d84d8ebb903a9fbe6f55b2f4422b4ce1e91da6975f1545f56e",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "5876b43a8e546d1e3365868a2367b0ddac5972e21ddf459ad5d55354aa934bca",
+          "seed": 2,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; PAM objective unchanged"
+          },
+          "configuration_sha256": "8b16cafa7ff16a179a2860a97380631e6c90acfb149be6326457307ff7892117",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6078953046490894,
+            "medoid_objective": 5008.249161809199,
+            "swap_count": 4
+          },
+          "output_sha256": "c89bbd92728bd336e7e265189218ba6fe94bc2f6fe899664e4e5cdc28007765c",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "702d65171819b09d267e33cb3ff77e1e69fd80923ab350823ed958b0a8a2c8af",
+          "seed": 2,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weighted features; PAM objective unchanged"
+          },
+          "configuration_sha256": "8b16cafa7ff16a179a2860a97380631e6c90acfb149be6326457307ff7892117",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6078953046490894,
+            "medoid_objective": 5021.514074655099,
+            "swap_count": 4
+          },
+          "output_sha256": "503bccc676b1e748b0f58fda4cebab9d34474b48aae8f9301b9b44d76150b132",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "4d161a1819ad0db17b99b6864bde7ebc484fc6080249166d75fed8c3282b66ef",
+          "seed": 2,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "8b16cafa7ff16a179a2860a97380631e6c90acfb149be6326457307ff7892117",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6096709095940056,
+            "medoid_objective": 5042.924895631422,
+            "swap_count": 5
+          },
+          "output_sha256": "182fa2588224e9bb14de59796f4cbb796f58aca6a5c24cec530cd597c8d098a1",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "fe7aea7295a89ef79dff894bafb750e60e5b22efd80425004ed394d84e5a0269",
+          "seed": 2,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment weighted features"
+          },
+          "configuration_sha256": "8b16cafa7ff16a179a2860a97380631e6c90acfb149be6326457307ff7892117",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.562165805622747,
+            "medoid_objective": 5179.688740822348,
+            "swap_count": 4
+          },
+          "output_sha256": "c4f64eacb2d27b0956e875ae906fb4dd9cb4ed16c91e9c527b7d36d4d4dca78e",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "50a3f76a7840edf013474c2388656f9674ee585244f6175b65eb73497c897ef5",
+          "seed": 2,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+          "algorithm_id": "DIGITS:CL-11",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power feature control"
+          },
+          "configuration_sha256": "8b16cafa7ff16a179a2860a97380631e6c90acfb149be6326457307ff7892117",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "kmedoids_pam_realdata_v3",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "KMedoids_PAM",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.6078953046490894,
+            "medoid_objective": 5008.400827843971,
+            "swap_count": 4
+          },
+          "output_sha256": "d08db3c5bf9d60b577a5a3d2ee1a6810382bdc70ae9456294b125031860d7778",
+          "reference_implementation": "custom PAM BUILD + exhaustive SWAP; upstream tie rules cross-checked against scikit-learn-extra commit da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+          "run_id": "8afe965b4532ae0bf0c676ba914a5e0cc93a5535a8101a087144a0b45b9e0a8c",
+          "seed": 2,
+          "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 2,
+      "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb"
+    }
+  ],
+  "schema": 1,
+  "scikit_learn": "1.9.1",
+  "scipy": "1.17.1",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+  "status": "two_dataset_three_seed_exploratory_pilot_not_confirmatory",
+  "variants": [
+    "ORIGINAL",
+    "LM5",
+    "LM10",
+    "MOM5",
+    "MOM10",
+    "NAIVE"
+  ]
+}

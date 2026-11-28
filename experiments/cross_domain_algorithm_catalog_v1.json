@@ -34,8 +34,8 @@
   "clustering_discovery_reporting_result_sha256": "7751763c2e3d867953f8537c68b9cc1f248017fb8a7fdf8ae6dcd45b097dbb35",
   "normal_only_anomaly_source_revision": "e905c0cb1581fdb1d49055406b036cbd31ea9a2e",
   "normal_only_anomaly_result_sha256": "8d092d7b6c11a763699dd0640a79725bb21aed9099362b3f0f792524687a1d8e",
-  "kmedoids_pam_source_revision": "85187ca55774bdde2dfe707127ca906d5a2baf2e",
-  "kmedoids_pam_result_sha256": "e707c6ff376d37d423de7b7724155042cd4b45c17832298b07dbb3c6687e546d",
+  "kmedoids_pam_source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+  "kmedoids_pam_result_sha256": "4f6650323cf0744c11f2467286a7af5838ef661d4879cd47146c5b81b1ea853f",
   "applicability_classes": [
     "augment",
     "control",
@@ -79,7 +79,7 @@
     "real_data_v3_manifest_sha256": "c8b9fdaf089c8579415d95cbfb4bd1f2be02058664cf591586eceb5220b2e733",
     "clustering_discovery_reporting_manifest_sha256": "9ffe1383d00e14f9cdf798180e4bfbfa2240d131122d50102385e7ea9c756054",
     "normal_only_anomaly_manifest_sha256": "c8f155f03e9ae6e79d9e3ef352699289fa8bfba4a3a744984ac0419ba5bdb77b",
-    "kmedoids_pam_manifest_sha256": "2c545ae9a4bfb1238760ca10dae948bbdae677ea3b2fb29db5437c3654605793",
+    "kmedoids_pam_manifest_sha256": "6b63a5090343951fb170c396af864c738262dc2ca56e474893a87d05ddd4ca27",
     "not_claimed": [
       "broad reference reproduction",
       "general external-domain validation",
@@ -824,8 +824,8 @@
       "algorithm": "K-medoids PAM",
       "original_reference": "custom PAM BUILD + exhaustive SWAP; Kaufman and Rousseeuw (1990), ch. 2",
       "reference_status": "custom_PAM_BUILD_SWAP_implementation_executed",
-      "reference_fidelity": "Kaufman-Rousseeuw PAM BUILD and exhaustive improving SWAP procedure; custom Python implementation, not original software reproduction",
-      "adapter_status": "real_data_pam_pilot_v2",
+      "reference_fidelity": "Kaufman-Rousseeuw PAM BUILD and exhaustive improving SWAP procedure with scikit-learn-extra upstream tie order; custom implementation, not original software reproduction",
+      "adapter_status": "real_data_pam_pilot_v3",
       "pilot_experiment": null,
       "pilot_method": null,
       "variants": {
@@ -862,8 +862,8 @@
         "dependency and version not pinned",
         "no empirical result"
       ],
-      "pam_real_v2": {
-        "experiment_id": "kmedoids_pam_realdata_v2",
+      "pam_real_v3": {
+        "experiment_id": "kmedoids_pam_realdata_v3",
         "status": "two_dataset_three_seed_exploratory_pilot_not_confirmatory",
         "dataset_ids": [
           "digits",
@@ -871,9 +871,13 @@
         ],
         "seed_count": 3,
         "variant_observation_count": 36,
-        "manifest_sha256": "2c545ae9a4bfb1238760ca10dae948bbdae677ea3b2fb29db5437c3654605793",
-        "adapter_source_sha256": "e9bf0e12d70be389014b440115000ac4931c246806bf5fcc7878a2bdfcb72dc3",
+        "manifest_sha256": "6b63a5090343951fb170c396af864c738262dc2ca56e474893a87d05ddd4ca27",
+        "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
         "reference_citation": "Kaufman and Rousseeuw (1990), Finding Groups in Data, chapter 2, doi:10.1002/9780470316801.ch2",
+        "upstream_reference_source": "https://github.com/scikit-learn-contrib/scikit-learn-extra/blob/da55e27dbbc4c028874ab4f1e1057bd073480ba1/sklearn_extra/cluster/_k_medoids_helper.pyx",
+        "upstream_source_revision": "da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+        "direct_upstream_package_execution": false,
+        "conformance_check": "definition-level BUILD/SWAP reference tests; all 36 paired v2/v3 output hashes match",
         "metrics": [
           "heldout_ari",
           "coverage",
@@ -885,7 +889,9 @@
           "small two-dataset pilot; known K and held-out labels used only by the scorer",
           "full distance matrix limits sample scale",
           "feature augmentations alter Euclidean geometry and do not replace PAM's objective",
-          "custom method implementation; not a reproduction of the original PAM software"
+          "custom method implementation; not a reproduction of the original PAM software",
+          "upstream package could not be directly executed in this environment",
+          "wall-clock runtime and peak process memory were not captured"
         ]
       }
     },

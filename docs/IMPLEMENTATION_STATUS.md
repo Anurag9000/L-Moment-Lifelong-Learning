@@ -58,3 +58,22 @@ A separately documented `lmoment-cifar10` runner supplies baseline and L-moment 
 ## Metric correction
 
 `cluster_accuracy` and `cluster_scores` now treat prediction `-1` as abstention rather than a cluster, report coverage and covered-only accuracy separately, and penalize abstention in full-stream accuracy. Older synthetic clustering scores computed under the previous policy should be regenerated before comparison.
+
+## Cross-domain research status update — 2026-11-28
+
+The separate cross-domain census now names 62 candidate methods across 10
+domains; 44 entries remain planned contracts. Named adapter evidence includes
+classical clustering, PCA/ICA, novelty detection, density estimation, online
+change detection, and a small MLP autoencoder. The new PAM implementation adds
+K-medoids BUILD/SWAP evidence on Wine and Optdigits (three split seeds, six
+variants). Its source tie behavior matches independent definition-level tests;
+the upstream package itself was not executed. A pinned NAB real-series pilot
+measures anomaly-window detection for Page-Hinkley and ADWIN, but NAB anomaly
+windows are not verified process-change labels.
+
+Both pilots are exploratory and CPU-only. They do not close the 141 research
+scenarios, establish published baseline reproductions, provide multi-seed
+confirmatory evidence, or measure large-scale neural/resource behavior. See
+[`CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md`](CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md),
+the [PAM report](evidence/kmedoids-pam-real-v3/REPORT.md), and the
+[NAB report](evidence/nab-real-series-v1/REPORT.md).

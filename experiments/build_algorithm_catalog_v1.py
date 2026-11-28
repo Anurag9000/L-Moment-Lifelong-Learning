@@ -165,9 +165,14 @@ def build_catalog() -> dict:
     anomaly_methods = {row["method"] for row in anomaly_payload["methods"]}
     assert anomaly_methods == set(NORMAL_ONLY_ANOMALY_IDS)
     assert anomaly_manifest["variant_observation_count"] == 144
-    pam_manifest_path = ROOT / "docs/evidence/kmedoids-pam-real-v2/manifest.json"
+    pam_manifest_path = ROOT / "docs/evidence/kmedoids-pam-real-v3/manifest.json"
     pam_manifest = json.loads(pam_manifest_path.read_text())
     pam_payload = json.loads((ROOT / pam_manifest["result_path"]).read_text())
+    assert hashlib.sha256((ROOT / pam_manifest["result_path"]).read_bytes()).hexdigest() == pam_manifest["result_sha256"]
+    assert pam_payload["source_revision"] == pam_manifest["source_revision"]
+    for key in ("summary", "report"):
+        artifact = ROOT / pam_manifest[f"{key}_path"]
+        assert hashlib.sha256(artifact.read_bytes()).hexdigest() == pam_manifest[f"{key}_sha256"]
     assert {item["method"] for item in pam_payload["methods"]} == {"KMedoids_PAM"}
     assert pam_manifest["variant_observation_count"] == 36
     assert len(pam_payload["records"]) == 6
@@ -185,6 +190,15 @@ def build_catalog() -> dict:
             assert metrics["coverage"] == 1.0 and metrics["converged"] is True
             assert all(math.isfinite(value) for value in metrics.values()
                        if isinstance(value, (int, float)) and not isinstance(value, bool))
+    pam_v2_manifest = json.loads(
+        (ROOT / "docs/evidence/kmedoids-pam-real-v2/manifest.json").read_text())
+    assert pam_v2_manifest["audit_status"] == "superseded_for_exact_upstream_tie_order_conformance"
+    pam_v2_payload = json.loads((ROOT / pam_v2_manifest["result_path"]).read_text())
+    output_hashes = lambda payload: {
+        (record["dataset_id"], record["seed"], observation["variant"]): observation["output_sha256"]
+        for record in payload["records"] for observation in record["observations"]
+    }
+    assert output_hashes(pam_v2_payload) == output_hashes(pam_payload)
     rows = []
     for (identifier, domain, family, name, reference, applicability, rationale,
          condition, pilot_name) in METHODS:
@@ -461,15 +475,15 @@ def build_catalog() -> dict:
         ]))
     pam_manifest_sha = hashlib.sha256(pam_manifest_path.read_bytes()).hexdigest()
     pam_row = next(item for item in rows if item["algorithm_id"] == PAM_REAL_DATA_ALGORITHM_ID)
-    pam_row["adapter_status"] = "real_data_pam_pilot_v2"
+    pam_row["adapter_status"] = "real_data_pam_pilot_v3"
     pam_row["reference_status"] = "custom_PAM_BUILD_SWAP_implementation_executed"
     pam_row["reference_fidelity"] = (
-        "Kaufman-Rousseeuw PAM BUILD and exhaustive improving SWAP procedure; "
-        "custom Python implementation, not original software reproduction"
+        "Kaufman-Rousseeuw PAM BUILD and exhaustive improving SWAP procedure with "
+        "scikit-learn-extra upstream tie order; custom implementation, not original software reproduction"
     )
     pam_row["evidence_status"] = "two_dataset_three_seed_exploratory_pilot"
     pam_row["variants"]["ORIGINAL"]["status"] = "pilot_executed"
-    pam_row["pam_real_v2"] = {
+    pam_row["pam_real_v3"] = {
         "experiment_id": pam_manifest["experiment_id"],
         "status": pam_manifest["status"],
         "dataset_ids": sorted(pam_payload["datasets"]),
@@ -478,12 +492,18 @@ def build_catalog() -> dict:
         "manifest_sha256": pam_manifest_sha,
         "adapter_source_sha256": pam_manifest["adapter_source_sha256"],
         "reference_citation": "Kaufman and Rousseeuw (1990), Finding Groups in Data, chapter 2, doi:10.1002/9780470316801.ch2",
+        "upstream_reference_source": "https://github.com/scikit-learn-contrib/scikit-learn-extra/blob/da55e27dbbc4c028874ab4f1e1057bd073480ba1/sklearn_extra/cluster/_k_medoids_helper.pyx",
+        "upstream_source_revision": "da55e27dbbc4c028874ab4f1e1057bd073480ba1",
+        "direct_upstream_package_execution": False,
+        "conformance_check": "definition-level BUILD/SWAP reference tests; all 36 paired v2/v3 output hashes match",
         "metrics": ["heldout_ari", "coverage", "medoid_objective", "swap_count", "converged"],
         "limitations": [
             "small two-dataset pilot; known K and held-out labels used only by the scorer",
             "full distance matrix limits sample scale",
             "feature augmentations alter Euclidean geometry and do not replace PAM's objective",
             "custom method implementation; not a reproduction of the original PAM software",
+            "upstream package could not be directly executed in this environment",
+            "wall-clock runtime and peak process memory were not captured",
         ],
     }
     ids = [r["algorithm_id"] for r in rows]

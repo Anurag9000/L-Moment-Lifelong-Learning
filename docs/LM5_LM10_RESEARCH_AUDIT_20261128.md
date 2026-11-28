@@ -219,8 +219,13 @@ procedure, not a reproduction of the original software. LM5/LM10 matched the
 ORIGINAL mean held-out ARI on Optdigits (0.5825); MOM5 was slightly higher
 (0.5874). On Wine, ORIGINAL was slightly higher than LM5/LM10 (0.7677 vs.
 0.7658/0.7648); MOM5 and MOM10 were higher (0.7813/0.7828). These small-sample
-descriptive means do not establish a general benefit. The first uncommitted
-execution is frozen with its exact source snapshot and marked non-authoritative;
-only v2 is counted. The census now has 62 methods and 44 planned adapters. See
-[`kmedoids-pam-real-v2`](evidence/kmedoids-pam-real-v2/REPORT.md) and the
+descriptive means do not establish a general benefit. The v3 implementation
+matches upstream BUILD/SWAP tie order and independent definition-level tests;
+all 36 v2/v3 output hashes match. The upstream package itself was not run due
+to a failed temporary SciPy/Cython build. The v2 run is retained as superseded
+tie-order evidence; only v3 is counted. The first uncommitted v1 execution is
+also preserved with an exact source snapshot and marked non-authoritative. The
+census has 62 methods and 44 planned adapters. See
+[`kmedoids-pam-real-v3`](evidence/kmedoids-pam-real-v3/REPORT.md), the
+[`v2 conformance audit`](evidence/kmedoids-pam-real-v2/REPORT.md), and the
 [`v1 attempt audit`](evidence/kmedoids-pam-real-v1/ATTEMPT_AUDIT.md).

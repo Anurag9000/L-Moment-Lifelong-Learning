@@ -1,16 +1,19 @@
 {
   "adapter_source_sha256": "e9bf0e12d70be389014b440115000ac4931c246806bf5fcc7878a2bdfcb72dc3",
   "audit_notes": [
-    "CPU execution and GPU non-use are recorded. Wall-clock runtime and peak process memory were not captured by the v2 adapter and are not inferred retrospectively."
+    "A later source review found the custom v2 implementation selected a different candidate on exact BUILD/SWAP ties than the pinned scikit-learn-extra helper. The v3 implementation follows that tie order and is the catalog-authoritative result.",
+    "All 36 v2/v3 paired output hashes are identical on Wine and Optdigits; the tie-order correction did not change these pilot outputs or reported metrics.",
+    "The scikit-learn-extra package was not directly executed. A temporary compatibility install failed while building SciPy from source because its Cython compiler check could not run; v3 instead has independent definition-level BUILD/SWAP oracle tests."
   ],
+  "audit_status": "superseded_for_exact_upstream_tie_order_conformance",
   "dataset_count": 2,
   "experiment_id": "kmedoids_pam_realdata_v2",
   "logical_run_count": 36,
   "method_count": 1,
   "not_applicable_count": 0,
-  "report_bytes": 8128,
+  "report_bytes": 8639,
   "report_path": "docs/evidence/kmedoids-pam-real-v2/REPORT.md",
-  "report_sha256": "3d25aa43408303663d3e8afdc3a67cd86dcf045b536d1f4aa4f93ded9c5a4eed",
+  "report_sha256": "1174745b3a149750386f79252e0af43bbdd2106e426e8333996a86a0a44d5ef8",
   "result_bytes": 62097,
   "result_path": "results/kmedoids_pam_realdata_v2/protocol_runs.json",
   "result_sha256": "e707c6ff376d37d423de7b7724155042cd4b45c17832298b07dbb3c6687e546d",
@@ -23,5 +26,6 @@
   "summary_sha256": "7c12699ee5faec0216d250744f583ae1155257a827064f8eeda1f2799a0c0d66",
   "summary_source_path": "scripts/summarize_real_data_protocol.py",
   "summary_source_sha256": "03dbc953515772db9fd982f8094d531639175f5055c3a69ef8748d1f63cf0e88",
+  "superseded_by": "kmedoids_pam_realdata_v3",
   "variant_observation_count": 36
 }

@@ -84,8 +84,10 @@ rows remain planned and do not imply implementation. Read the
 [shared-protocol report](docs/evidence/cross-family-lm-v4/REPORT.md).
 Read the [NAB real-series report](docs/evidence/nab-real-series-v1/REPORT.md)
 for event recall, delay, false alarms, calibration, and data-source receipts.
-Read the [PAM real-data report](docs/evidence/kmedoids-pam-real-v2/REPORT.md)
-for per-split clustering results and implementation limits.
+Read the [PAM real-data report](docs/evidence/kmedoids-pam-real-v3/REPORT.md)
+for per-split results, tie-order conformance checks, and implementation limits.
+The v2 report is retained as the superseded tie-order audit; its 36 output
+hashes match v3.
 The seven-method real-data protocol v2 pilot adds Wine and official UCI
 Optdigits results with source-file receipts and per-run hashes; it remains
 exploratory, and convergence/iteration-limit flags are retained in its

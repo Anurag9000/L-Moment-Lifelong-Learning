@@ -50,8 +50,9 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     assert catalog["implementation_summary"]["nab_real_series_variant_observations"] == 24
     pam = next(row for row in catalog["algorithms"] if row["algorithm_id"] == "CL-11")
     assert pam["algorithm"] == "K-medoids PAM"
-    assert pam["adapter_status"] == "real_data_pam_pilot_v2"
-    assert pam["pam_real_v2"]["variant_observation_count"] == 36
+    assert pam["adapter_status"] == "real_data_pam_pilot_v3"
+    assert pam["pam_real_v3"]["variant_observation_count"] == 36
+    assert pam["pam_real_v3"]["direct_upstream_package_execution"] is False
     assert "not original software reproduction" in pam["reference_fidelity"]
     real_v3 = [row for row in catalog["algorithms"] if "real_data_v3" in row]
     assert {row["algorithm"] for row in real_v3} == {"MiniBatchKMeans", "Birch"}

@@ -101,7 +101,9 @@ Values are mean ± sample SD across the available seed records in each cell. `su
 - Limitation: PAM stores a full pairwise distance matrix and is intended for small/medium samples; no large-scale medoid variant is tested.
 - Limitation: The feature augmentation is generic, not a canonical PAM adaptation, and changes Euclidean geometry by design.
 - Limitation: No objective-aware L-moment core replacement is mathematically claimed; medoids and original dissimilarity minimization remain intact.
-- Audit note: CPU execution and GPU non-use are recorded. Wall-clock runtime and peak process memory were not captured by the v2 adapter and are not inferred retrospectively.
+- Audit note: A later source review found the custom v2 implementation selected a different candidate on exact BUILD/SWAP ties than the pinned scikit-learn-extra helper. The v3 implementation follows that tie order and is the catalog-authoritative result.
+- Audit note: All 36 v2/v3 paired output hashes are identical on Wine and Optdigits; the tie-order correction did not change these pilot outputs or reported metrics.
+- Audit note: The scikit-learn-extra package was not directly executed. A temporary compatibility install failed while building SciPy from source because its Cython compiler check could not run; v3 instead has independent definition-level BUILD/SWAP oracle tests.
 - No result here is a publication-grade or confirmatory claim. The dataset scope is limited; the run matrix contains 3 ledger seed ID(s), which may not represent independent stochastic replications.
 - The full raw run records include unique IDs, applicability, activation receipts, config/data/evaluator/output hashes, and source/environment provenance. Dataset source-file receipts are included when the run uses downloaded files.
 

@@ -1,0 +1,29 @@
+{
+  "adapter_source_sha256": "e70209caa863af1c74a93e4f17ad2ef5ce1180538cb170bb7b02a5f71f055a42",
+  "audit_notes": [
+    "The custom implementation follows BUILD/SWAP tie iteration from scikit-learn-extra source commit da55e27dbbc4c028874ab4f1e1057bd073480ba1 and matches a definition-level test oracle. Direct execution of that package was not achieved: SciPy source-build metadata failed because the Cython compiler check could not run.",
+    "CPU execution and GPU non-use are recorded. Wall-clock runtime and peak process memory were not captured by the v3 adapter and are not inferred retrospectively.",
+    "All 36 v2/v3 paired output hashes match; this tie-policy conformance correction left this pilot output unchanged."
+  ],
+  "dataset_count": 2,
+  "experiment_id": "kmedoids_pam_realdata_v3",
+  "logical_run_count": 36,
+  "method_count": 1,
+  "not_applicable_count": 0,
+  "report_bytes": 8678,
+  "report_path": "docs/evidence/kmedoids-pam-real-v3/REPORT.md",
+  "report_sha256": "d1cdcd5607e936f4b8a088cbb35dc7210a0594b6ef6d9e4bb304455ba4594596",
+  "result_bytes": 64519,
+  "result_path": "results/kmedoids_pam_realdata_v3/protocol_runs.json",
+  "result_sha256": "4f6650323cf0744c11f2467286a7af5838ef661d4879cd47146c5b81b1ea853f",
+  "seed_count": 3,
+  "source_revision": "bd30f16f11fd7404528f4bb2210166ff3f1f75fb",
+  "started_unix": 1795883458.745942,
+  "status": "two_dataset_three_seed_exploratory_pilot_not_confirmatory",
+  "summary_bytes": 6816,
+  "summary_path": "docs/evidence/kmedoids-pam-real-v3/summary.csv",
+  "summary_sha256": "7c12699ee5faec0216d250744f583ae1155257a827064f8eeda1f2799a0c0d66",
+  "summary_source_path": "scripts/summarize_real_data_protocol.py",
+  "summary_source_sha256": "03dbc953515772db9fd982f8094d531639175f5055c3a69ef8748d1f63cf0e88",
+  "variant_observation_count": 36
+}

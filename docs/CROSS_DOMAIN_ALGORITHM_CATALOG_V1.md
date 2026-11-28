@@ -89,10 +89,15 @@ authors' original software; the source method is Kaufman and Rousseeuw's
 [PAM chapter](https://doi.org/10.1002/9780470316801.ch2). ORIGINAL leads LM5/LM10 on Wine by a small mean ARI
 margin; on Optdigits the L-moment variants match ORIGINAL in this pilot, while
 MOM5 has a slightly higher mean. These results are descriptive, with three
-splits and no tuning or confirmatory inference. See
-[`docs/evidence/kmedoids-pam-real-v2/REPORT.md`](evidence/kmedoids-pam-real-v2/REPORT.md).
-The preceding v1 execution is retained with an exact source snapshot and
-excluded from catalog evidence because it ran from an uncommitted worktree.
+splits and no tuning or confirmatory inference. The catalog uses v3, whose
+BUILD/SWAP tie order follows the pinned upstream source. All 36 v2/v3 output
+hashes match, so this correction left pilot outputs and metrics unchanged. The
+upstream package itself could not be executed in the temporary environment; an
+independent definition-level reference test checks the implementation. See
+[`docs/evidence/kmedoids-pam-real-v3/REPORT.md`](evidence/kmedoids-pam-real-v3/REPORT.md)
+and the [v2 conformance audit](evidence/kmedoids-pam-real-v2/REPORT.md).
+The earlier v1 execution remains excluded because it ran from an uncommitted
+worktree; its exact source snapshot is retained in the [v1 attempt audit](evidence/kmedoids-pam-real-v1/ATTEMPT_AUDIT.md).
 
 The remaining 44 rows are candidate adapter contracts. Their reference API
 identifies the intended original baseline; it does not assert that the
