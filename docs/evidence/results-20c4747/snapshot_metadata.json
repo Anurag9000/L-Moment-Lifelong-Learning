@@ -1,0 +1,111 @@
+{
+  "branch_at_capture": "main",
+  "bytes_added_by_snapshot_commit": 1407569558,
+  "experiment_groups": {
+    "STL10_V100_SYNC_RECEIPT.md": {
+      "file_count": 1,
+      "size_bytes": 650
+    },
+    "cifar10_evidence": {
+      "file_count": 1,
+      "size_bytes": 87837
+    },
+    "cifar10_hypothesis26": {
+      "file_count": 83,
+      "size_bytes": 17133880
+    },
+    "stl10_baseline_independent_v1": {
+      "file_count": 5494,
+      "size_bytes": 208137769
+    },
+    "stl10_dinov2_cache_v1": {
+      "file_count": 66,
+      "size_bytes": 118730219
+    },
+    "stl10_e15_controlled_v1": {
+      "file_count": 8,
+      "size_bytes": 46962
+    },
+    "stl10_e16_natural_v1": {
+      "file_count": 11,
+      "size_bytes": 30597
+    },
+    "stl10_final_tuned_52_v1": {
+      "file_count": 643,
+      "size_bytes": 363986288
+    },
+    "stl10_hypothesis26_multifidelity_v1": {
+      "file_count": 1010,
+      "size_bytes": 44277870
+    },
+    "stl10_hypothesis26_multifidelity_v2": {
+      "file_count": 2571,
+      "size_bytes": 98789028
+    },
+    "stl10_hypothesis26_multifidelity_v3": {
+      "file_count": 6566,
+      "size_bytes": 256090163
+    },
+    "stl10_hypothesis26_multifidelity_v4": {
+      "file_count": 11280,
+      "size_bytes": 534923337
+    },
+    "stl10_lmoment_independent_v1_evidence.tar.gz": {
+      "file_count": 1,
+      "size_bytes": 72306992
+    },
+    "synthetic_shape_power.json": {
+      "file_count": 1,
+      "size_bytes": 11536
+    }
+  },
+  "files_added_by_snapshot_commit": 27072,
+  "files_inherited_from_parent": 664,
+  "hash_basis": "SHA-256 streamed from exact Git blob content in object database",
+  "interpretive_limitations": [
+    "Hashes establish byte identity in this Git snapshot, not correctness of the training code or reported metrics.",
+    "This is an artifact inventory, not a rerun or independent reproduction of the experiments.",
+    "The manifest covers tracked results/ files only; untracked, ignored, external datasets, pretrained weights, and excluded .pt checkpoints are not included.",
+    "Historical result sets use different protocols and must not be pooled as one matched benchmark without the per-run configuration and evaluation audit."
+  ],
+  "manifest_created_at_utc": "2026-11-28T06:27:04.075980+00:00",
+  "repository": "/home/anurag-basistha/Projects/Untapped/L-Moment-Lifelong-Learning",
+  "schema_version": 1,
+  "scope": "all tracked Git blobs under results/ at snapshot_commit",
+  "snapshot_commit": "20c4747641821bc904cebdc9775b3c6023e54df4",
+  "snapshot_commit_subject": "Restore complete L-Moment STL-10 result artifacts",
+  "snapshot_commit_time": "2026-11-27T22:49:00+05:30",
+  "snapshot_parent": "83d616dc93fcd5e9f092334351ec77cff1367ffb",
+  "track_ids_found_in_paths": [
+    "A-E01",
+    "A-E02",
+    "A-E03-GCD",
+    "A-E03-NCD",
+    "A-E04",
+    "A-E05",
+    "A-E06",
+    "A-E07",
+    "A-E08",
+    "A-E09",
+    "A-E10",
+    "A-E11",
+    "O-E01",
+    "O-E02",
+    "O-E03",
+    "O-E04",
+    "O-E05",
+    "O-E06",
+    "O-E07",
+    "O-E08",
+    "O-E09",
+    "O-E10",
+    "O-E11",
+    "O-E12",
+    "O-E13",
+    "O-E14"
+  ],
+  "tracked_pt_exclusion": "No .pt file is included in this Git snapshot; ignored local .pt files are outside the manifest scope.",
+  "tracked_pt_files": 0,
+  "tracked_result_bytes": 1714553128,
+  "tracked_result_files": 27736
+}
