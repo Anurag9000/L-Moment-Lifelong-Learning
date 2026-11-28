@@ -42,3 +42,74 @@ def test_pam_predict_checks_fitted_state_and_feature_count():
     model.fit(np.array([[0.0, 0.0], [1.0, 1.0]]))
     with pytest.raises(ValueError, match="Feature dimension"):
         model.predict(np.ones((1, 3)))
+
+
+def _definition_level_build_swap(x, n_clusters, max_iter=300):
+    """Small, direct PAM reference following upstream BUILD/SWAP pseudocode."""
+    distances = np.linalg.norm(x[:, None, :] - x[None, :, :], axis=2)
+    medoids = [int(np.argmin(distances.sum(axis=0)))]
+    nearest = distances[:, medoids[0]].copy()
+    while len(medoids) < n_clusters:
+        candidates = [index for index in range(len(x)) if index not in medoids]
+        reductions = [sum(max(0.0, nearest[j] - distances[candidate, j])
+                          for j in candidates) for candidate in candidates]
+        maximum = max(reductions)
+        # Upstream BUILD uses >= and therefore selects the last exact tie.
+        selected_position = max(i for i, reduction in enumerate(reductions)
+                                if reduction == maximum)
+        candidate = candidates[selected_position]
+        medoids.append(candidate)
+        nearest = np.minimum(nearest, distances[:, candidate])
+
+    objective = float(np.min(distances[:, medoids], axis=1).sum())
+    converged = False
+    swaps = 0
+    for _ in range(max_iter):
+        selected = set(medoids)
+        best_objective = objective
+        best_swap = None
+        # Upstream SWAP iterates non-medoids first, then medoid slots; strict
+        # improvement preserves the first pair when equal-cost swaps tie.
+        for candidate in (index for index in range(len(x)) if index not in selected):
+            for slot in range(n_clusters):
+                proposal = medoids.copy()
+                proposal[slot] = candidate
+                proposal_objective = float(np.min(distances[:, proposal], axis=1).sum())
+                if proposal_objective < best_objective:
+                    best_objective = proposal_objective
+                    best_swap = slot, candidate
+        if best_swap is None:
+            converged = True
+            break
+        medoids[best_swap[0]] = best_swap[1]
+        objective = best_objective
+        swaps += 1
+    return np.asarray(medoids), objective, converged, swaps
+
+
+@pytest.mark.parametrize("seed", [0, 4, 19])
+def test_pam_matches_definition_level_reference_including_tie_order(seed):
+    rng = np.random.default_rng(seed)
+    x = np.r_[rng.normal(-2, 0.7, size=(9, 2)),
+              rng.normal(2, 0.7, size=(9, 2)),
+              [[-2.0, -2.0], [2.0, 2.0]]]
+    expected_medoids, expected_objective, expected_converged, expected_swaps = (
+        _definition_level_build_swap(x, 2)
+    )
+    actual = PAM(2).fit(x)
+    np.testing.assert_array_equal(actual.medoid_indices_, expected_medoids)
+    assert actual.inertia_ == pytest.approx(expected_objective)
+    assert actual.converged_ is expected_converged
+    assert actual.n_swaps_ == expected_swaps
+
+
+def test_pam_build_and_swap_ties_follow_upstream_iteration_order():
+    x = np.array([[-2.0], [-1.0], [1.0], [2.0], [-2.0], [2.0]])
+    expected_medoids, expected_objective, expected_converged, expected_swaps = (
+        _definition_level_build_swap(x, 2)
+    )
+    actual = PAM(2).fit(x)
+    np.testing.assert_array_equal(actual.medoid_indices_, expected_medoids)
+    assert actual.inertia_ == pytest.approx(expected_objective)
+    assert actual.converged_ is expected_converged
+    assert actual.n_swaps_ == expected_swaps
