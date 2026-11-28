@@ -1,7 +1,12 @@
 import numpy as np
 import pytest
+
 from lmoment_lifelong.advanced_statistics import (
-    lcomoments, torch_lmoments, torch_distribution_loss, CompactQuantileSketch)
+    CompactQuantileSketch,
+    lcomoments,
+    torch_distribution_loss,
+    torch_lmoments,
+)
 from lmoment_lifelong.statistics import lmoments
 
 
@@ -43,3 +48,25 @@ def test_torch_gradients():
     loss=torch_distribution_loss(x,y)
     loss.backward()
     assert x.grad is not None and torch.isfinite(x.grad).all()
+
+
+@pytest.mark.parametrize("order", [5, 10])
+def test_lcomoments_are_translation_invariant(order):
+    x = np.random.default_rng(1100 + order).normal(size=(257, 3))
+    offsets = np.array([1e9, -1e9, 1e9])
+    shifted = x + offsets
+    base = lcomoments(x, order=order)
+    moved = lcomoments(shifted, order=order)
+    np.testing.assert_allclose(moved[0], base[0] + offsets[:, None], atol=2e-7)
+    np.testing.assert_allclose(moved[1:], base[1:], rtol=2e-5, atol=2e-6)
+
+
+@pytest.mark.parametrize("order", [5, 10])
+def test_torch_lmoments_are_translation_invariant(order):
+    torch = pytest.importorskip("torch")
+    x = np.random.default_rng(2100 + order).normal(size=(257, 3))
+    offsets = np.array([1e9, -1e9, 1e9])
+    base = torch_lmoments(torch.tensor(x), order=order).detach().numpy()
+    moved = torch_lmoments(torch.tensor(x + offsets), order=order).detach().numpy()
+    np.testing.assert_allclose(moved[0], base[0] + offsets, atol=2e-7)
+    np.testing.assert_allclose(moved[1:], base[1:], rtol=2e-5, atol=2e-6)

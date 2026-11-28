@@ -72,6 +72,14 @@ subset-definition tests remain in place. On the same stress draw, the maximum
 higher-order translation error fell to `7.4e-10`; this is a numerical software
 check, not evidence of improved downstream model performance.
 
+The same stress test found the defect in the rank-conditioned L-comoment
+tensor and differentiable Torch estimator. Both now center sorted feature
+columns before the PWM matrix product and restore the origin only in L1.
+Their L5/L10 translation tests pass; on a 400-by-3 sample shifted by `1e9`,
+maximum higher-order discrepancies were about `2.1e-9`. Torch gradient and
+diagonal-equality checks still pass. These are numerical checks, not empirical
+algorithm results.
+
 ## Cross-domain research status update — 2026-11-29
 
 The separate cross-domain census now names 66 candidate methods across 10

@@ -4,10 +4,13 @@ These are research estimators, not a claim of statistical optimality. L-comoment
 are rank-conditioned cross-L-statistics and are generally asymmetric.
 """
 from __future__ import annotations
+
 import math
+
 import numpy as np
 from scipy.special import gammaln
-from .statistics import _matrix, lmoments
+
+from .statistics import _matrix
 
 
 def _pwm_weights(n: int, order: int) -> np.ndarray:
@@ -43,7 +46,10 @@ def lcomoments(samples: np.ndarray, order: int = 4) -> np.ndarray:
     out = np.empty((order,d,d), dtype=float)
     for conditioning in range(d):
         order_idx=np.argsort(x[:,conditioning],kind="stable")
-        out[:,:,conditioning]=weights @ x[order_idx]
+        ordered = x[order_idx]
+        origin = ordered[0].copy()
+        out[:,:,conditioning]=weights @ (ordered - origin)
+        out[0,:,conditioning] += origin
     return out
 
 
@@ -61,7 +67,9 @@ def torch_lmoments(x, order: int = 4, ratios: bool = False):
         raise ValueError("Expected [n,d] and 1 <= order <= min(10,n)")
     weights = torch.as_tensor(_pwm_weights(x.shape[0],order),dtype=x.dtype,device=x.device)
     values=torch.sort(x,dim=0).values
-    out=weights @ values
+    origin=values[:1]
+    out=weights @ (values-origin)
+    out[:1] += origin
     if ratios and order>2:
         floor=torch.finfo(x.dtype).eps
         ratio=out[2:]/out[1:2].clamp_min(floor)
