@@ -20,6 +20,16 @@ def test_all_six_block_scores_are_finite_and_order_ten_is_supported():
         assert np.isfinite(scores).all()
 
 
+def test_series_loader_preserves_an_out_of_order_source_timestamp(tmp_path):
+    path = tmp_path / "series.csv"
+    path.write_text(
+        "timestamp,value\n2020-01-01 00:05:00,1.0\n2020-01-01 00:00:00,2.0\n"
+    )
+    timestamps, values = MODULE["_load_csv"](path)
+    assert timestamps == ["2020-01-01 00:05:00", "2020-01-01 00:00:00"]
+    np.testing.assert_array_equal(values, [1.0, 2.0])
+
+
 def test_calibration_obeys_alarm_budget_and_is_reproducible():
     scores = np.array([0.2, 0.4, 0.1, 0.5, 0.3, 0.7, 0.2, 0.4, 0.3, 0.1])
     for method in ("PageHinkley", "ADWIN"):

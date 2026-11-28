@@ -8,7 +8,6 @@ that the labels are verified change points.
 """
 from __future__ import annotations
 
-import bisect
 import csv
 import hashlib
 import importlib.metadata
@@ -103,9 +102,6 @@ def _load_csv(path: Path) -> tuple[list[str], np.ndarray]:
     values = np.asarray(values, dtype=np.float64)
     if len(values) != len(timestamps) or not np.isfinite(values).all():
         raise ValueError(f"Invalid values in {path}")
-    if any(_timestamp(right) <= _timestamp(left)
-           for left, right in itertools.pairwise(timestamps)):
-        raise ValueError(f"Timestamps must be strictly increasing: {path}")
     return timestamps, values
 
 
@@ -134,7 +130,8 @@ def _dataset(dataset_id: str, combined_labels: dict, combined_windows: dict):
         point_time = _timestamp(point)
         if not start <= point_time <= end or end < start:
             raise ValueError(f"Anomaly point outside combined window in {key}")
-        start_index = bisect.bisect_left(timestamps, start.isoformat(sep=" "))
+        start_index = next((index for index, timestamp in enumerate(timestamps)
+                            if _timestamp(timestamp) >= start), len(timestamps))
         first_event_index = min(first_event_index, start_index)
         event_windows.append({"start": start.isoformat(), "end": end.isoformat(),
                               "label_timestamp": point_time.isoformat()})
@@ -162,6 +159,9 @@ def _dataset(dataset_id: str, combined_labels: dict, combined_windows: dict):
     }
     deltas = [(_timestamp(right) - _timestamp(left)).total_seconds()
               for left, right in itertools.pairwise(timestamps)]
+    non_monotonic_indices = [index + 1 for index, delta in enumerate(deltas)
+                             if delta <= 0]
+    positive_deltas = [delta for delta in deltas if delta > 0]
     metadata = {
         "dataset_id": dataset_id,
         "dataset_source": "Numenta Anomaly Benchmark realKnownCause series, pinned to repository commit " + NAB_COMMIT,
@@ -174,8 +174,10 @@ def _dataset(dataset_id: str, combined_labels: dict, combined_windows: dict):
         "split": (f"frozen reference={REFERENCE_SIZE} rows; non-overlapping blocks={BLOCK_SIZE}; "
                   f"first {calibration_end} post-reference blocks are calibration, "
                   "remaining chronological blocks are evaluation"),
-        "sampling_seconds_min": min(deltas),
-        "sampling_seconds_max": max(deltas),
+        "sampling_seconds_min": min(positive_deltas),
+        "sampling_seconds_max": max(positive_deltas),
+        "non_monotonic_timestamp_step_count": len(non_monotonic_indices),
+        "non_monotonic_timestamp_row_indices": non_monotonic_indices,
         "event_count": len(event_windows),
         "event_windows": event_windows,
         "anomaly_points": anomaly_points,
@@ -255,7 +257,13 @@ def _alarms(method: str, scores: np.ndarray, parameter: float) -> np.ndarray:
 
 def _calibrate(method: str, calibration_scores: np.ndarray) -> dict:
     if method == "PageHinkley":
-        candidates = [0.5, 1.0, 2.0, 3.0, 5.0, 8.0, 12.0, 20.0, 40.0]
+        # High-order ordinary-moment controls can have much larger raw scales.
+        # Keep one declared finite grid broad enough for every score family.
+        candidates = [0.5, 1.0, 2.0, 3.0, 5.0, 8.0, 12.0, 20.0, 40.0,
+                      80.0, 160.0, 320.0, 640.0, 1280.0, 2560.0,
+                      5120.0, 10240.0, 20480.0, 40960.0, 81920.0,
+                      163840.0, 327680.0, 655360.0, 1_000_000.0,
+                      10_000_000.0, 100_000_000.0, 1_000_000_000.0]
         more_sensitive = lambda value: -value
     elif method == "ADWIN":
         candidates = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1]
@@ -413,7 +421,13 @@ def main():
                 "block_rows": BLOCK_SIZE,
                 "calibration_fraction_of_pre_event_blocks": CALIBRATION_FRACTION,
                 "calibration_alarm_budget": MAX_CALIBRATION_ALARMS,
-                "threshold_grid": [0.5, 1.0, 2.0, 3.0, 5.0, 8.0, 12.0, 20.0, 40.0] if method == "PageHinkley" else [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1],
+                "threshold_grid": ([0.5, 1.0, 2.0, 3.0, 5.0, 8.0, 12.0, 20.0,
+                                    40.0, 80.0, 160.0, 320.0, 640.0, 1280.0,
+                                    2560.0, 5120.0, 10240.0, 20480.0, 40960.0,
+                                    81920.0, 163840.0, 327680.0, 655360.0,
+                                    1_000_000.0, 10_000_000.0, 100_000_000.0,
+                                    1_000_000_000.0] if method == "PageHinkley" else
+                                   [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1]),
                 "score_family": "ORIGINAL mean, LM5/LM10, MOM5/MOM10, NAIVE quantiles",
             }
             record = run_adapter(
@@ -452,13 +466,14 @@ def main():
             "The official NAB combined anomaly windows are evaluator-only. NAB labels are anomalous periods, not guaranteed change-point annotations.",
             "Each detector sees a chronological stream of scalar block-discrepancy scores. The River detector implementation is unchanged; LM5/LM10 replace only the score function.",
             "The first 256 raw values form a frozen reference. A 60% prefix of the pre-first-event score blocks calibrates each variant/method parameter; evaluation starts after that prefix, with the detector reset.",
-            "Each calibration chooses the most sensitive value on a fixed candidate grid with no more than one calibration alarm. No labeled evaluation outcomes tune the threshold.",
+            "Each calibration chooses the most sensitive feasible value on a fixed candidate grid with no more than one calibration alarm. The Page-Hinkley grid extends to 1e9 to accommodate the raw scale of high-order moment controls. No labeled evaluation outcomes tune the threshold.",
             "Event recall, delay from NAB window start, offset from the annotated point, false alarms per 1000 evaluation blocks, and calibration false alarms are reported. No predictive task utility is measured.",
             "The pipeline is deterministic; the single seed field is an ID required by the run ledger, not a random-seed replication.",
         ],
         "limitations": [
             "Only two NAB realKnownCause series and six annotated events are included; series remain narrow and domain-specific.",
             "NAB anomaly windows may represent unusual behavior rather than distribution change; this is not a causal process-change ground truth.",
+            "The machine-temperature source has one out-of-order timestamp; source row order is preserved for causal processing and the timestamp irregularity is recorded.",
             "One chronological calibration/evaluation split per series; no independent temporal fold or stochastic seed replication.",
             "Threshold calibration has a finite candidate grid and an allowance of one false alarm; equal calibration false-alarm rates are not guaranteed.",
             "High-order block L-moments are noisy at block size 24; results do not establish LM10 superiority.",
