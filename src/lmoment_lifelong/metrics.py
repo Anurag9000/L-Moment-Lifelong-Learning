@@ -37,12 +37,49 @@ def cluster_scores(truth, predicted, abstain: int = -1) -> dict:
     return {
         "acc": acc,
         "covered_acc": float(acc * len(y) / covered_n) if covered_n else 0.,
+        "full_mapped_accuracy": acc,
+        "covered_mapped_accuracy": float(acc * len(y) / covered_n) if covered_n else 0.,
         "coverage": float(np.mean(covered)),
         "abstentions": int(len(y) - covered_n),
         "ari": float(adjusted_rand_score(y[covered], p[covered])) if covered_n > 1 else 0.,
         "nmi": float(normalized_mutual_info_score(y[covered], p[covered])) if covered_n > 1 else 0.,
         "estimated_k": int(len(np.unique(p[covered]))),
         "true_k": int(len(np.unique(y))),
+    }
+
+
+def discovery_report(truth, predicted, *, streaming: bool, mechanism_active: bool,
+                     mechanism_reason: str | None = None,
+                     config: dict | None = None, baseline_config: dict | None = None,
+                     prequential_truth=None, prequential_predictions=None) -> dict:
+    """Build a discovery record with mandatory coverage/comparability fields.
+
+    Static methods explicitly receive prequential N/A. Streaming methods must
+    supply causal, in-order labels and raw emitted IDs; this function refuses
+    to silently publish a streaming result without them.
+    """
+    scores = cluster_scores(truth, predicted)
+    if not mechanism_active and not mechanism_reason:
+        raise ValueError("Inactive mechanisms require a reason")
+    ignored = {"seed", "device", "data_root", "output_root", "download"}
+    config = config or {}
+    baseline_config = baseline_config or {}
+    differences = sorted(
+        key for key in set(config) | set(baseline_config)
+        if key not in ignored and config.get(key) != baseline_config.get(key))
+    if streaming:
+        if prequential_truth is None or prequential_predictions is None:
+            raise ValueError("Streaming discovery requires raw prequential emissions and labels")
+        prequential = prequential_cluster_scores(prequential_truth, prequential_predictions)
+    else:
+        prequential = {"status": "not_applicable", "reason": "static or batch evaluation"}
+    return {
+        "discovery": scores,
+        "prequential": prequential,
+        "mechanism_active": bool(mechanism_active),
+        "mechanism_inactive_reason": None if mechanism_active else mechanism_reason,
+        "configuration_comparable": not differences,
+        "configuration_differences": differences,
     }
 
 

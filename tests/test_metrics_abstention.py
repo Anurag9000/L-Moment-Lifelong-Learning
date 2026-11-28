@@ -1,7 +1,8 @@
 """No abstention may count as a discovered semantic class."""
 import numpy as np
+import pytest
 from lmoment_lifelong.metrics import (
-    cluster_accuracy, cluster_scores, prequential_cluster_scores,
+    cluster_accuracy, cluster_scores, discovery_report, prequential_cluster_scores,
 )
 
 
@@ -58,9 +59,25 @@ def test_prequential_abstentions_count_as_full_accuracy_errors():
 
 
 def test_prequential_metrics_reject_misaligned_or_empty_streams():
-    import pytest
-
     with pytest.raises(ValueError):
         prequential_cluster_scores(np.array([0]), np.array([0, 1]))
     with pytest.raises(ValueError):
         prequential_cluster_scores(np.array([], dtype=int), np.array([], dtype=int))
+
+
+def test_discovery_report_requires_causal_metrics_and_flags_configuration():
+    y = np.array([0, 0, 1, 1])
+    p = np.array([4, 4, 8, 8])
+    with pytest.raises(ValueError, match="requires raw prequential"):
+        discovery_report(y, p, streaming=True, mechanism_active=False,
+                         mechanism_reason="unused", prequential_predictions=p)
+    result = discovery_report(
+        y, p, streaming=True, mechanism_active=False,
+        mechanism_reason="moment gate did not activate", config={"order": 5, "seed": 1},
+        baseline_config={"order": 4, "seed": 2},
+        prequential_truth=y, prequential_predictions=p)
+    assert result["discovery"]["full_mapped_accuracy"] == 1.0
+    assert result["prequential"]["predictions_scored_before_current_label_reveal"]
+    assert result["mechanism_active"] is False
+    assert result["configuration_comparable"] is False
+    assert result["configuration_differences"] == ["order"]
