@@ -1,0 +1,157 @@
+"""Aggregate the real-data protocol pilot without mixing dataset metrics."""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import statistics
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def summarize_by_dataset(payload: dict) -> list[dict]:
+    grouped = defaultdict(list)
+    for record in payload["records"]:
+        for observation in record["observations"]:
+            if observation["status"] != "executed":
+                continue
+            for metric, value in observation["metrics"].items():
+                key = (record["dataset_id"], record["family"], observation["method"],
+                       observation["variant"], metric)
+                grouped[key].append(value)
+    rows = []
+    for (dataset, family, method, variant, metric), values in sorted(grouped.items()):
+        observed = [value for value in values if value is not None]
+        if not observed:
+            numeric = []
+        elif all(isinstance(value, bool) for value in observed) or all(isinstance(value, (int, float)) and not isinstance(value, bool)
+                 for value in observed):
+            numeric = [float(value) for value in observed]
+        else:
+            continue
+        rows.append({
+            "dataset": dataset, "family": family, "method": method,
+            "variant": variant, "metric": metric, "n": len(numeric),
+            "missing_n": len(values) - len(numeric),
+            "mean": statistics.mean(numeric) if numeric else None,
+            "sample_sd": statistics.stdev(numeric) if len(numeric) > 1 else 0.0,
+            "minimum": min(numeric) if numeric else None,
+            "maximum": max(numeric) if numeric else None,
+        })
+    return rows
+
+
+def _fmt(value):
+    return "NA" if value is None else f"{value:.6g}"
+
+
+def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
+    lines = [
+        "# Real-data cross-family LM protocol v1 — exploratory pilot",
+        "",
+        f"Executed on Kakarot from source commit `{payload['source_revision']}`.",
+        f"Adapter/statistics source SHA-256: `{payload['adapter_source_sha256']}`.",
+        (f"The run contains **{manifest['logical_run_count']} unique variant run IDs** "
+        f"across {manifest['dataset_count']} datasets, {manifest['method_count']} methods, "
+        f"and {manifest['seed_count']} seeds. All run/evaluator metrics are kept separate "
+        "by dataset; no cross-dataset metric averaging is performed."),
+        "",
+        "## Dataset provenance",
+        "",
+        "| Dataset | Shape | Source description | Source record | Dataset documentation |",
+        "|---|---:|---|---|---|",
+    ]
+    for name, spec in payload["datasets"].items():
+        lines.append(
+            f"| {name} | {spec['dataset_shape'][0]} × {spec['dataset_shape'][1]} | "
+            f"{spec['dataset_source']} | [UCI record]({spec['dataset_source_url']}) | "
+            f"[documentation]({spec['dataset_docs']}) |"
+        )
+    lines.extend([
+        "",
+        ("Wine is scikit-learn's bundled copy of UCI Wine and uses a fixed seed-specific "
+        "stratified split. Digits uses the official UCI optdigits.tra and optdigits.tes "
+        "partitions without reshuffling; those partitions were collected from disjoint "
+        "groups of contributors. Features are standardized using only the training "
+        "partition. Target arrays are not passed to estimator adapters; Wine targets "
+        "affect only split stratification and held-out scoring."),
+        "",
+        "## Results",
+        "",
+        ("Values are mean ± sample SD across the three seeds. `summary.csv` includes n, "
+        "missingness, minimum, and maximum. Metrics remain separated by dataset because "
+        "their distributions and scales are not directly comparable."),
+        "",
+    ])
+    for dataset in payload["datasets"]:
+        lines.extend([f"### {dataset}", "",
+                      "| Method | Variant | Metric | n | Mean ± sample SD | Min | Max |",
+                      "|---|---|---|---:|---:|---:|---:|"])
+        for row in rows:
+            if row["dataset"] != dataset:
+                continue
+            lines.append(
+                f"| {row['method']} | {row['variant']} | {row['metric']} | {row['n']} | "
+                f"{_fmt(row['mean'])} ± {_fmt(row['sample_sd'])} | "
+                f"{_fmt(row['minimum'])} | {_fmt(row['maximum'])} |"
+            )
+        lines.append("")
+    lines.extend(["## Protocol and caveats", ""])
+    for note in payload["interpretation_notes"]:
+        lines.append(f"- {note}")
+    for limitation in payload["limitations"]:
+        lines.append(f"- Limitation: {limitation}")
+    lines.extend([
+        ("- No result here is a publication-grade or confirmatory claim. The datasets are "
+        "small, source-specific, and the run matrix has only three seeds per cell."),
+        ("- The full raw run records include unique IDs, applicability, activation receipts, "
+        "config/data/evaluator/output hashes, and source/environment provenance."),
+        "",
+        "## Artifact hashes",
+        "",
+        f"- Raw result: `{manifest['result_path']}`",
+        f"- Raw SHA-256: `{manifest['result_sha256']}`",
+        (f"- Summary source: `scripts/summarize_real_data_protocol.py` "
+        f"(SHA-256 `{manifest['summary_source_sha256']}`)."),
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--result", type=Path,
+                        default=Path("results/cross_family_real_v1/protocol_runs.json"))
+    parser.add_argument("--manifest", type=Path,
+                        default=Path("docs/evidence/cross-family-real-v1/manifest.json"))
+    args = parser.parse_args()
+    payload = json.loads(args.result.read_text())
+    manifest = json.loads(args.manifest.read_text())
+    summary_path = args.manifest.parent / "summary.csv"
+    report_path = args.manifest.parent / "REPORT.md"
+    manifest["summary_source_path"] = str(Path(__file__).relative_to(Path.cwd()))
+    manifest["summary_source_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    rows = summarize_by_dataset(payload)
+    for key, path in (("summary", summary_path), ("report", report_path)):
+        if path.exists():
+            expected = manifest.get(f"{key}_sha256")
+            if not expected or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                raise FileExistsError(f"Refusing to replace unverified artifact {path}")
+    with summary_path.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    report_path.write_text(build_report(payload, manifest, rows))
+    for key, path in (("summary", summary_path), ("report", report_path)):
+        manifest[f"{key}_path"] = str(path)
+        manifest[f"{key}_bytes"] = path.stat().st_size
+        manifest[f"{key}_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    args.manifest.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    print(json.dumps(manifest, indent=2))
+
+
+if __name__ == "__main__":
+    main()

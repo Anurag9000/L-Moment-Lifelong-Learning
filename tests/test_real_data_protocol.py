@@ -1,0 +1,54 @@
+import runpy
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+MODULE = runpy.run_path(str(ROOT / "experiments/run_real_data_protocol_v1.py"))
+
+
+def test_bundled_wine_split_keeps_features_finite_and_hashable():
+    train, test, test_y, metadata = MODULE["_dataset_split"]("wine", seed=7)
+    assert train.shape[1] == 13
+    assert test.shape[1] == 13
+    assert len(test) == len(test_y)
+    assert np.isfinite(train).all() and np.isfinite(test).all()
+    assert len(metadata["feature_sha256"]) == 64
+    assert metadata["split"].startswith("70/30 stratified")
+
+
+def test_uc_digit_csv_parser_keeps_64_features_separate_from_target(tmp_path):
+    rows = np.zeros((3, 65), dtype=int)
+    rows[:, :64] = np.arange(64) % 17
+    rows[:, 64] = [0, 5, 9]
+    path = tmp_path / "optdigits.tra"
+    np.savetxt(path, rows, delimiter=",", fmt="%d")
+    parsed = MODULE["_parse_optdigits"](path)
+    assert parsed.shape == (3, 65)
+    np.testing.assert_array_equal(parsed[:, :64], rows[:, :64])
+    np.testing.assert_array_equal(parsed[:, 64], [0, 5, 9])
+
+
+def test_order_five_and_ten_feature_adapters_are_train_fitted_and_finite():
+    train, test, _, _ = MODULE["_dataset_split"]("wine", seed=3)
+    for variant in ("LM5", "LM10", "MOM5", "MOM10", "NAIVE"):
+        augmented_train, augmented_test = MODULE["_augment"](train, test, variant)
+        expected_dimensions = train.shape[1] * (int(variant[-1]) - 1) if variant in ("LM5", "MOM5") else None
+        assert augmented_train.shape[1] == augmented_test.shape[1]
+        assert augmented_train.shape[0] == len(train)
+        assert np.isfinite(augmented_train).all() and np.isfinite(augmented_test).all()
+        if variant in ("LM5", "MOM5"):
+            assert augmented_train.shape[1] == expected_dimensions
+        else:
+            assert augmented_train.shape[1] > train.shape[1]
+
+
+def test_real_kde_variants_are_finite_and_have_explicit_activation_receipts():
+    train, test, _, _ = MODULE["_dataset_split"]("wine", seed=5)
+    projector = MODULE["PCA"](n_components=2, random_state=5).fit(train)
+    data = {"train_features": projector.transform(train),
+            "test_features": projector.transform(test)}
+    rows = MODULE["_kde_runner"](data, 5, {}, MODULE["VARIANTS"])
+    assert rows["ORIGINAL"]["mechanism_active"] is False
+    assert all(rows[name]["mechanism_active"] is True for name in MODULE["VARIANTS"][1:])
+    assert all(np.isfinite(row["output"]["log_density"]).all() for row in rows.values())
