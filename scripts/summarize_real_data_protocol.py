@@ -10,9 +10,29 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+EXPECTED_VARIANTS = {"ORIGINAL", "LM5", "LM10", "MOM5", "MOM10", "NAIVE"}
 
 
 def summarize_by_dataset(payload: dict) -> list[dict]:
+    expected = len(payload["datasets"]) * len(payload["methods"]) * len(payload["seeds"])
+    if len(payload["records"]) != expected:
+        raise ValueError(f"Expected {expected} dataset/method/seed records, found {len(payload['records'])}")
+    seen_run_ids = set()
+    for record in payload["records"]:
+        observations = record["observations"]
+        if {item["variant"] for item in observations} != EXPECTED_VARIANTS:
+            raise ValueError(f"Incomplete variant set for {record['algorithm_id']} seed {record['seed']}")
+        for observation in observations:
+            if observation["status"] != "executed":
+                continue
+            run_id = observation["run_id"]
+            if run_id in seen_run_ids:
+                raise ValueError(f"Duplicate logical run ID: {run_id}")
+            seen_run_ids.add(run_id)
+            if observation["variant"] != "ORIGINAL" and not observation["mechanism_active"]:
+                raise ValueError(f"Intervention did not activate: {run_id}")
+            if not observation["metrics"]:
+                raise ValueError(f"No metrics recorded: {run_id}")
     grouped = defaultdict(list)
     for record in payload["records"]:
         for observation in record["observations"]:
@@ -75,7 +95,9 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
         ("Wine is scikit-learn's bundled copy of UCI Wine and uses a fixed seed-specific "
         "stratified split. Digits uses the official UCI optdigits.tra and optdigits.tes "
         "partitions without reshuffling; those partitions were collected from disjoint "
-        "groups of contributors. Features are standardized using only the training "
+        "groups of contributors. Each seed uses 800 rows sampled without replacement "
+        "from the official training partition using indices independent of target values, "
+        "while retaining the complete official test partition. Features are standardized using only the training "
         "partition. Target arrays are not passed to estimator adapters; Wine targets "
         "affect only split stratification and held-out scoring."),
         "",
@@ -108,7 +130,8 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
         ("- No result here is a publication-grade or confirmatory claim. The datasets are "
         "small, source-specific, and the run matrix has only three seeds per cell."),
         ("- The full raw run records include unique IDs, applicability, activation receipts, "
-        "config/data/evaluator/output hashes, and source/environment provenance."),
+        "config/data/evaluator/output hashes, and source/environment provenance. The manifest "
+        "also hashes the downloaded UCI files and their exact source URLs."),
         "",
         "## Artifact hashes",
         "",

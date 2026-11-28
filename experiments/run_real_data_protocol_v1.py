@@ -1,4 +1,4 @@
-"""Run LM benchmark adapters on scikit-learn's bundled Wine and Digits data.
+"""Run LM benchmark adapters on UCI Wine and Optdigits data.
 
 This small real-data pilot complements synthetic mechanism checks; it is not
 confirmatory evidence. Target labels are used only for a stratified split and
@@ -46,6 +46,7 @@ DATASETS = {
         "source_url": "https://archive.ics.uci.edu/dataset/109/wine",
         "dataset_docs": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html",
         "anomaly_class": 2,
+        "class_count": 3,
     },
     "digits": {
         "loader": None,
@@ -53,6 +54,7 @@ DATASETS = {
         "source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
         "dataset_docs": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
         "anomaly_class": 0,
+        "class_count": 10,
         "files": {
             "train": "https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.tra",
             "test": "https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.tes",
@@ -144,6 +146,14 @@ def _download_optdigits(cache_dir: Path) -> tuple[np.ndarray, np.ndarray, dict]:
     return arrays["train"], arrays["test"], records
 
 
+def _sample_training_rows(rows: np.ndarray, seed: int, limit: int = 800) -> tuple[np.ndarray, np.ndarray]:
+    """Take a fixed-size, target-independent subset from the official train file."""
+    if limit <= 0 or limit > len(rows):
+        raise ValueError("Training subset limit must be within available rows")
+    chosen = np.sort(np.random.default_rng(seed).choice(len(rows), size=limit, replace=False))
+    return rows[chosen], chosen
+
+
 def _dataset_split(dataset: str, seed: int, cache_dir: Path | None = None):
     spec = DATASETS[dataset]
     source_files = {}
@@ -151,19 +161,33 @@ def _dataset_split(dataset: str, seed: int, cache_dir: Path | None = None):
         if cache_dir is None:
             cache_dir = Path.home() / ".cache/lmoment_lifelong_learning/datasets/optdigits"
         train_rows, test_rows, source_files = _download_optdigits(cache_dir)
-        train_x, train_y = train_rows[:, :64].astype(np.float64), train_rows[:, 64]
+        source_train_count = len(train_rows)
+        source_feature_data = np.vstack((train_rows[:, :64], test_rows[:, :64])).astype(np.float64)
+        train_rows, selected_rows = _sample_training_rows(train_rows, seed)
+        train_x = train_rows[:, :64].astype(np.float64)
         test_x, test_y = test_rows[:, :64].astype(np.float64), test_rows[:, 64]
-        raw_feature_data = np.vstack((train_x, test_x))
+        raw_dim = train_x.shape[1]
+        declared_dataset_shape = [source_train_count + len(test_x), raw_dim]
         split_description = "official UCI optdigits.tra/optdigits.tes partition; no reshuffling"
-        y = np.concatenate((train_y, test_y))
+        subset_metadata = {
+            "source_train_count": source_train_count,
+            "training_rows_used": len(selected_rows),
+            "training_subset_policy": "800-row seeded random subset without replacement from official training file; target-independent",
+            "training_subset_indices_sha256": content_hash(selected_rows),
+        }
     else:
         bunch = spec["loader"]()
         x = np.asarray(bunch.data, dtype=np.float64)
         y = np.asarray(bunch.target)
         train_x, test_x, _train_y, test_y = train_test_split(
             x, y, test_size=.30, random_state=seed, stratify=y)
-        raw_feature_data = x
+        source_feature_data = x
+        raw_dim = x.shape[1]
+        declared_dataset_shape = list(x.shape)
         split_description = "70/30 stratified train/test split; labels are not passed to learners"
+        subset_metadata = {"source_train_count": len(train_x),
+                           "training_rows_used": len(train_x),
+                           "training_subset_policy": "all rows in seeded stratified training partition"}
     scaler = StandardScaler().fit(train_x)
     train_x = scaler.transform(train_x)
     test_x = scaler.transform(test_x)
@@ -172,13 +196,14 @@ def _dataset_split(dataset: str, seed: int, cache_dir: Path | None = None):
         "dataset_source": spec["source"],
         "dataset_source_url": spec["source_url"],
         "dataset_docs": spec["dataset_docs"],
-        "dataset_shape": list(raw_feature_data.shape),
-        "feature_sha256": content_hash(raw_feature_data),
+        "dataset_shape": declared_dataset_shape,
+        "feature_sha256": content_hash(source_feature_data),
         "source_file_receipts": source_files,
         "preprocessing": "StandardScaler fit on train partition only",
         "split": split_description,
-        "n_components": max(2, x.shape[1] // 2),
-        "n_clusters": int(np.unique(y).size),
+        **subset_metadata,
+        "n_components": min(12, max(2, raw_dim // 2)),
+        "n_clusters": int(spec["class_count"]),
         "anomaly_target_policy": "predeclared one-class-versus-rest evaluation; labels scorer-only",
     }
     return train_x, test_x, test_y, metadata
@@ -323,12 +348,19 @@ def main():
             anomaly_label = DATASETS[dataset]["anomaly_class"]
             learner_metadata = {key: value for key, value in metadata.items()
                                 if key != "source_file_receipts"}
-            dataset_specs[dataset] = {k: v for k, v in metadata.items()
-                                      if k not in ("feature_sha256",)} | {
-                "feature_sha256": metadata["feature_sha256"],
-                "target_shape": [len(test_y)],
-                "anomaly_evaluation_class": anomaly_label,
-            }
+            if dataset not in dataset_specs:
+                dataset_specs[dataset] = {
+                    key: metadata[key] for key in (
+                        "dataset_id", "dataset_source", "dataset_source_url",
+                        "dataset_docs", "dataset_shape", "feature_sha256",
+                        "source_file_receipts", "preprocessing", "split",
+                    )
+                } | {
+                    "source_train_count": metadata["source_train_count"],
+                    "training_rows_used": metadata["training_rows_used"],
+                    "training_subset_policy": metadata["training_subset_policy"],
+                    "anomaly_evaluation_class": anomaly_label,
+                }
             for algorithm_id, method, reference in METHODS:
                 if method == "KernelDensity":
                     # Density baseline is evaluated in a train-fitted two-PC space.
@@ -404,7 +436,7 @@ def main():
         ],
         "limitations": [
             "Wine and Digits are small datasets bundled by scikit-learn; only two datasets and two broad data types are covered.",
-            "The Digits dataset is a copy of the UCI handwritten-digits test set, not the full source corpus.",
+            "Digits uses official UCI train/test files; each run takes a target-independent 800-row sample from the official training file, retaining the complete official test file.",
             "Three seeds per dataset-method, no hyperparameter search, and no confirmatory inference.",
             "Moment interventions are generic train-fitted feature augmentation or a fixed density-bandwidth wrapper, not canonical adaptations.",
             "The change-detection family remains evaluated only on the earlier synthetic controlled stream, not a real time series.",

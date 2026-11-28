@@ -15,6 +15,7 @@ def test_bundled_wine_split_keeps_features_finite_and_hashable():
     assert np.isfinite(train).all() and np.isfinite(test).all()
     assert len(metadata["feature_sha256"]) == 64
     assert metadata["split"].startswith("70/30 stratified")
+    assert metadata["feature_sha256"] == MODULE["_dataset_split"]("wine", seed=9)[3]["feature_sha256"]
 
 
 def test_uc_digit_csv_parser_keeps_64_features_separate_from_target(tmp_path):
@@ -27,6 +28,24 @@ def test_uc_digit_csv_parser_keeps_64_features_separate_from_target(tmp_path):
     assert parsed.shape == (3, 65)
     np.testing.assert_array_equal(parsed[:, :64], rows[:, :64])
     np.testing.assert_array_equal(parsed[:, 64], [0, 5, 9])
+
+
+def test_digit_training_subset_is_seeded_without_using_target_values():
+    rows = np.zeros((30, 65), dtype=int)
+    rows[:, :64] = np.arange(30)[:, None] % 17
+    rows[:, 64] = np.arange(30) % 10
+    first, indices = MODULE["_sample_training_rows"](rows, seed=11, limit=12)
+    repeated, repeated_indices = MODULE["_sample_training_rows"](rows, seed=11, limit=12)
+    assert len(np.unique(indices)) == 12
+    np.testing.assert_array_equal(indices, repeated_indices)
+    np.testing.assert_array_equal(first, repeated)
+    np.testing.assert_array_equal(first, rows[indices])
+    changed_targets = rows.copy()
+    changed_targets[:, 64] = 9 - changed_targets[:, 64]
+    same_features, same_indices = MODULE["_sample_training_rows"](
+        changed_targets, seed=11, limit=12)
+    np.testing.assert_array_equal(indices, same_indices)
+    np.testing.assert_array_equal(first[:, :64], same_features[:, :64])
 
 
 def test_order_five_and_ten_feature_adapters_are_train_fitted_and_finite():
