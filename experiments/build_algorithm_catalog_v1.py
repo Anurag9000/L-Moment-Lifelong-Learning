@@ -18,7 +18,7 @@ METHODS = [
     ("CL-03", "classical_ml", "clustering", "GaussianMixture", "sklearn.mixture.GaussianMixture", "augment", "Augment input coordinates; keep the original covariance model and EM objective intact.", "numeric feature vectors", None),
     ("CL-04", "classical_ml", "clustering", "AgglomerativeClustering", "sklearn.cluster.AgglomerativeClustering", "augment", "Augment numeric inputs under a declared metric; preserve linkage and cut rule.", "numeric feature vectors", None),
     ("CL-05", "classical_ml", "clustering", "SpectralClustering", "sklearn.cluster.SpectralClustering", "augment", "Apply moments only through declared input features; preserve affinity construction and eigensolver.", "numeric features and fixed affinity protocol", None),
-    ("CL-06", "classical_ml", "clustering", "DBSCAN", "sklearn.cluster.DBSCAN", "augment", "Refit distance scale on training data after feature augmentation; report noise coverage.", "numeric feature vectors", None),
+    ("CL-06", "classical_ml", "clustering", "DBSCAN", "sklearn.cluster.DBSCAN; Ester et al. (1996), KDD-96, pp. 226-231", "augment", "Preserve density connectivity and core-point expansion; calibrate epsilon without labels and report noise coverage.", "numeric feature vectors", None),
     ("CL-07", "classical_ml", "clustering", "OPTICS", "sklearn.cluster.OPTICS", "augment", "Preserve reachability ordering and report the exact cluster extraction rule.", "numeric feature vectors", None),
     ("CL-08", "classical_ml", "clustering", "Birch", "sklearn.cluster.Birch", "augment", "Keep the clustering-feature-tree update rule; report memory and threshold selection.", "numeric feature vectors", None),
     ("CL-09", "classical_ml", "clustering", "MeanShift", "sklearn.cluster.MeanShift", "augment", "Use a matched bandwidth procedure after the declared feature transform.", "numeric feature vectors", None),
@@ -362,6 +362,27 @@ def build_catalog() -> dict:
             assert metrics["configuration_comparable"] is True
             assert metrics["training_cluster_count"] == 1
             assert metrics["ari"] == 0.0 and metrics["nmi"] == 0.0
+            assert observation["mechanism_active"] is (observation["variant"] != "ORIGINAL")
+    dbscan_v2_manifest_path = ROOT / "docs/evidence/dbscan-real-v2/manifest.json"
+    dbscan_v2_manifest = json.loads(dbscan_v2_manifest_path.read_text())
+    dbscan_v2_payload = json.loads((ROOT / dbscan_v2_manifest["result_path"]).read_text())
+    assert hashlib.sha256((ROOT / dbscan_v2_manifest["result_path"]).read_bytes()).hexdigest() == dbscan_v2_manifest["result_sha256"]
+    assert dbscan_v2_payload["source_revision"] == dbscan_v2_manifest["source_revision"]
+    assert dbscan_v2_manifest["variant_observation_count"] == 36
+    assert dbscan_v2_manifest["derived_quality_audit"]["nondegenerate_training_cluster_cells"] == 36
+    assert dbscan_v2_manifest["derived_quality_audit"]["selected_epsilon_fallback_cells"] == 0
+    for key in ("summary", "report"):
+        artifact = ROOT / dbscan_v2_manifest[f"{key}_path"]
+        assert hashlib.sha256(artifact.read_bytes()).hexdigest() == dbscan_v2_manifest[f"{key}_sha256"]
+    for record in dbscan_v2_payload["records"]:
+        assert {item["variant"] for item in record["observations"]} == expected_variants
+        for observation in record["observations"]:
+            metrics = observation["metrics"]
+            assert observation["status"] == "executed"
+            assert metrics["training_cluster_count"] >= 2
+            assert metrics["selection_fallback"] is False
+            assert metrics["prequential_status"] == "not_applicable"
+            assert metrics["configuration_comparable"] is True
             assert observation["mechanism_active"] is (observation["variant"] != "ORIGINAL")
     pam_v2_manifest = json.loads(
         (ROOT / "docs/evidence/kmedoids-pam-real-v2/manifest.json").read_text())
@@ -822,7 +843,7 @@ def build_catalog() -> dict:
     ]))
     dbscan_manifest_sha = hashlib.sha256(dbscan_manifest_path.read_bytes()).hexdigest()
     dbscan_row = next(item for item in rows if item["algorithm_id"] == DBSCAN_REAL_DATA_ALGORITHM_ID)
-    dbscan_row["adapter_status"] = "real_data_dbscan_pilot_v1_degenerate"
+    dbscan_row["adapter_status"] = "real_data_dbscan_pilot_v2_mixed"
     dbscan_row["reference_status"] = "sklearn_DBSCAN_training_reference_executed"
     dbscan_row["reference_fidelity"] = (
         "sklearn.cluster.DBSCAN fit on training features; held-out assignments use an explicit nearest-core extension"
@@ -847,6 +868,25 @@ def build_catalog() -> dict:
         "held-out ARI and NMI were zero for all 36 cells despite nonzero coverage",
         "nearest-core test assignment is a declared wrapper, not part of sklearn DBSCAN",
         "only two datasets and three split seeds; exploratory negative result",
+    ]))
+    dbscan_v2_manifest_sha = hashlib.sha256(dbscan_v2_manifest_path.read_bytes()).hexdigest()
+    dbscan_row["dbscan_real_v2"] = {
+        "experiment_id": dbscan_v2_manifest["experiment_id"],
+        "status": dbscan_v2_manifest["status"],
+        "source_revision": dbscan_v2_manifest["source_revision"],
+        "dataset_ids": sorted(dbscan_v2_payload["datasets"]),
+        "seed_count": dbscan_v2_manifest["seed_count"],
+        "variant_observation_count": dbscan_v2_manifest["variant_observation_count"],
+        "manifest_sha256": dbscan_v2_manifest_sha,
+        "adapter_source_sha256": dbscan_v2_manifest["adapter_source_sha256"],
+        "selection_objective": "training-only silhouette among non-noise points multiplied by training coverage across nine fixed k-distance quantiles",
+        "derived_quality_audit": dbscan_v2_manifest["derived_quality_audit"],
+    }
+    dbscan_row["limitations"] = list(dict.fromkeys(dbscan_row["limitations"] + [
+        "v2 selection criterion is unsupervised but does not target semantic labels",
+        "v2 outcomes remain mixed and dataset-dependent with only three splits",
+        "LM5 exactly matches ORIGINAL on the recorded Optdigits split metrics; LM10 trades higher ARI for lower coverage/full mapped accuracy",
+        "ORIGINAL has higher Wine ARI/NMI than LM5/LM10 in v2",
     ]))
     ids = [r["algorithm_id"] for r in rows]
     assert len(rows) >= 45 and len(ids) == len(set(ids))
@@ -891,6 +931,8 @@ def build_catalog() -> dict:
         "fuzzy_cmeans_pp_result_sha256": fcm_pp_manifest["result_sha256"],
         "dbscan_real_data_source_revision": dbscan_manifest["source_revision"],
         "dbscan_real_data_result_sha256": dbscan_manifest["result_sha256"],
+        "dbscan_real_data_v2_source_revision": dbscan_v2_manifest["source_revision"],
+        "dbscan_real_data_v2_result_sha256": dbscan_v2_manifest["result_sha256"],
         "applicability_classes": sorted(CLASSES),
         "control_policy": {
             "MOM5_MOM10": "ordinary power-moment analogues; train-fitted, separately reported controls",
@@ -929,6 +971,7 @@ def build_catalog() -> dict:
             "fuzzy_cmeans_pp_variant_observations": fcm_pp_manifest["variant_observation_count"],
             "dbscan_real_data_adapters": 1,
             "dbscan_real_data_variant_observations": dbscan_manifest["variant_observation_count"],
+            "dbscan_real_data_v2_variant_observations": dbscan_v2_manifest["variant_observation_count"],
             "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
             "shared_protocol_manifest_sha256": hashlib.sha256(protocol_manifest_path.read_bytes()).hexdigest(),
             "real_data_protocol_manifest_sha256": real_manifest_sha,
@@ -945,6 +988,7 @@ def build_catalog() -> dict:
             "fuzzy_cmeans_multistart_manifest_sha256": fcm_multi_manifest_sha,
             "fuzzy_cmeans_pp_manifest_sha256": fcm_pp_manifest_sha,
             "dbscan_real_data_manifest_sha256": dbscan_manifest_sha,
+            "dbscan_real_data_v2_manifest_sha256": dbscan_v2_manifest_sha,
             "not_claimed": ["broad reference reproduction", "general external-domain validation", "publication-level results"],
         },
         "algorithms": rows,

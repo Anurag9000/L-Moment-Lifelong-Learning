@@ -98,10 +98,12 @@ held-out ARI/NMI were zero. See [the v1 report](evidence/dbscan-real-v1/REPORT.m
 
 The v2 follow-up selects epsilon from nine fixed k-distance quantiles using
 training-only silhouette multiplied by training coverage; single-cluster
-candidates cannot win. Unit tests pass. A seed-0 development smoke on both
-datasets produced 2–16 training clusters across the variants with no fallback.
-This smoke check did not use labels and is not a completed held-out benchmark;
-the v2 production run remains pending.
+candidates cannot win. Unit tests and the development smoke passed. The 36-cell
+held-out pilot completed with at least two training clusters and no selection
+fallback in every cell. Results are mixed: LM5 matches ORIGINAL on Optdigits,
+LM10 raises ARI but lowers coverage/full mapped accuracy there, and ORIGINAL
+has higher Wine ARI/NMI than LM5/LM10. This is exploratory only; see the
+[v2 report](evidence/dbscan-real-v2/REPORT.md).
 
 ## Cross-domain research status update — 2026-11-29
 

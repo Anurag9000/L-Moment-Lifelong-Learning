@@ -76,13 +76,23 @@ produced one training cluster with zero held-out ARI/NMI; this negative result
 is retained. The nearest-core rule is an adapter and is not part of the sklearn
 DBSCAN API. CL-06 is no longer counted among the planned contracts.
 
-The DBSCAN v2 follow-up is implemented and unit-tested. It replaces only the
-failed epsilon calibration with a fixed nine-quantile search, selecting by
-training-only non-noise silhouette multiplied by training coverage; candidates
-with fewer than two clusters are ineligible. A two-dataset development smoke
-run produced nondegenerate training clusters for all six variants on the
-seed-0 Wine and Optdigits splits. This is smoke evidence only, not a completed
-held-out benchmark; v2 remains pending execution and validation.
+The original method reference is Ester, Kriegel, Sander, and Xu, “A
+Density-Based Algorithm for Discovering Clusters in Large Spatial Databases
+with Noise,” KDD 1996 ([paper](https://cdn.aaai.org/KDD/1996/KDD96-037.pdf));
+the executed reference software is scikit-learn DBSCAN.
+
+The separately versioned DBSCAN v2 follow-up replaces only the failed epsilon
+calibration with a fixed nine-quantile search, selecting by training-only
+non-noise silhouette multiplied by training coverage; candidates with fewer
+than two clusters are ineligible. The 36-cell Wine/Optdigits pilot produced
+nondegenerate training clusters without fallback in every cell. Held-out
+results remain mixed: on Optdigits LM5 exactly matches ORIGINAL, while LM10
+has higher mean ARI (0.633 vs 0.576) but lower coverage (0.488 vs 0.557) and
+full mapped accuracy (0.237 vs 0.262). On Wine, ORIGINAL has higher ARI/NMI
+than both L-moment variants. The selection criterion was label-free, but three
+seeds and two small datasets do not support confirmatory conclusions. See
+[`docs/evidence/dbscan-real-v2/REPORT.md`](evidence/dbscan-real-v2/REPORT.md);
+v1 remains preserved as the failed calibration result.
 
 The normal-only anomaly pilot adds proper novelty-detection runs for
 IsolationForest, LocalOutlierFactor, OneClassSVM, and EllipticEnvelope (144

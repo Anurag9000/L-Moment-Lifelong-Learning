@@ -48,6 +48,8 @@
   "fuzzy_cmeans_pp_result_sha256": "003c4b93827077f6f0582d26383b97b2a6efb30306b478a5f527f24cc40a75eb",
   "dbscan_real_data_source_revision": "f391b919f3b224c76925d7a19c633dd6c795bfa5",
   "dbscan_real_data_result_sha256": "97fb67348c0cd67e718421a0f3a0df1ac7149a67377399b45db960ffa2f8e74d",
+  "dbscan_real_data_v2_source_revision": "e718ca73832f15b900b80da5b846a2be0e34b087",
+  "dbscan_real_data_v2_result_sha256": "eafbff05215d643e91a8cc3a456886eff47a6bfd6409785532d4fbfe794b47b0",
   "applicability_classes": [
     "augment",
     "control",
@@ -92,6 +94,7 @@
     "fuzzy_cmeans_pp_variant_observations": 36,
     "dbscan_real_data_adapters": 1,
     "dbscan_real_data_variant_observations": 36,
+    "dbscan_real_data_v2_variant_observations": 36,
     "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
     "shared_protocol_manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8",
     "real_data_protocol_manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
@@ -108,6 +111,7 @@
     "fuzzy_cmeans_multistart_manifest_sha256": "0bddbce5f981202e7f1c4b142a9a6828e57ba642a0b46afd94c964088d4e0b2a",
     "fuzzy_cmeans_pp_manifest_sha256": "9584850ca0dce520dae49778160dad180407b7e4dd61f3f38e58bdae24998173",
     "dbscan_real_data_manifest_sha256": "279c2666a65d947b1159c9635808fa952fb9643b0ee6464850922123fbb070f4",
+    "dbscan_real_data_v2_manifest_sha256": "879ba29ed8252ffed7749ca510ac1cf7c80dbb9661c1ce70f65683e02c4c23b0",
     "not_claimed": [
       "broad reference reproduction",
       "general external-domain validation",
@@ -554,10 +558,10 @@
       "domain": "classical_ml",
       "task_family": "clustering",
       "algorithm": "DBSCAN",
-      "original_reference": "sklearn.cluster.DBSCAN",
+      "original_reference": "sklearn.cluster.DBSCAN; Ester et al. (1996), KDD-96, pp. 226-231",
       "reference_status": "sklearn_DBSCAN_training_reference_executed",
       "reference_fidelity": "sklearn.cluster.DBSCAN fit on training features; held-out assignments use an explicit nearest-core extension",
-      "adapter_status": "real_data_dbscan_pilot_v1_degenerate",
+      "adapter_status": "real_data_dbscan_pilot_v2_mixed",
       "pilot_experiment": null,
       "pilot_method": null,
       "variants": {
@@ -567,12 +571,12 @@
         },
         "LM5": {
           "class": "augment",
-          "rationale": "Refit distance scale on training data after feature augmentation; report noise coverage.",
+          "rationale": "Preserve density connectivity and core-point expansion; calibrate epsilon without labels and report noise coverage.",
           "input_condition": "numeric feature vectors"
         },
         "LM10": {
           "class": "augment",
-          "rationale": "Refit distance scale on training data after feature augmentation; report noise coverage.",
+          "rationale": "Preserve density connectivity and core-point expansion; calibrate epsilon without labels and report noise coverage.",
           "input_condition": "numeric feature vectors"
         },
         "MOM5": {
@@ -596,7 +600,11 @@
         "q90 fifth-neighbor epsilon calibration yielded exactly one training cluster in all 36 cells",
         "held-out ARI and NMI were zero for all 36 cells despite nonzero coverage",
         "nearest-core test assignment is a declared wrapper, not part of sklearn DBSCAN",
-        "only two datasets and three split seeds; exploratory negative result"
+        "only two datasets and three split seeds; exploratory negative result",
+        "v2 selection criterion is unsupervised but does not target semantic labels",
+        "v2 outcomes remain mixed and dataset-dependent with only three splits",
+        "LM5 exactly matches ORIGINAL on the recorded Optdigits split metrics; LM10 trades higher ARI for lower coverage/full mapped accuracy",
+        "ORIGINAL has higher Wine ARI/NMI than LM5/LM10 in v2"
       ],
       "dbscan_real_v1": {
         "experiment_id": "dbscan_realdata_v1",
@@ -631,6 +639,950 @@
               "mean_coverage": 0.9104938271604939,
               "mean_full_mapped_accuracy": 0.3292181069958848,
               "single_training_cluster_count": 18
+            }
+          }
+        }
+      },
+      "dbscan_real_v2": {
+        "experiment_id": "dbscan_realdata_v2",
+        "status": "two_dataset_three_seed_label_free_training_selection_exploratory_pilot",
+        "source_revision": "e718ca73832f15b900b80da5b846a2be0e34b087",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "879ba29ed8252ffed7749ca510ac1cf7c80dbb9661c1ce70f65683e02c4c23b0",
+        "adapter_source_sha256": "9098155373bf76aa4625d78de05c742e6f12e6fcfcee667af02b1d904a37e3ed",
+        "selection_objective": "training-only silhouette among non-noise points multiplied by training coverage across nine fixed k-distance quantiles",
+        "derived_quality_audit": {
+          "all_cells_have_required_metrics_and_comparability": true,
+          "all_configurations_comparable": true,
+          "all_nonoriginal_mechanisms_active": true,
+          "cell_count": 36,
+          "interpretation": "The label-free training selection avoided the v1 one-cluster collapse in every cell. Held-out outcomes are mixed: LM5 exactly matches ORIGINAL in all Optdigits seeds, LM10 raises mean ARI while reducing mean coverage and full mapped accuracy; on Wine ORIGINAL has higher ARI/NMI than LM5/LM10. Three seeds and two small datasets are exploratory, not confirmatory.",
+          "nondegenerate_training_cluster_cells": 36,
+          "paired_deltas_vs_original": {
+            "digits:LM10": {
+              "ari": {
+                "max_delta": 0.0,
+                "mean_delta": 0.0,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.0
+              },
+              "coverage": {
+                "max_delta": 0.0,
+                "mean_delta": 0.0,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.0
+              },
+              "full_mapped_accuracy": {
+                "max_delta": 0.0,
+                "mean_delta": 0.0,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.0
+              },
+              "nmi": {
+                "max_delta": 0.0,
+                "mean_delta": 0.0,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.0
+              }
+            },
+            "digits:LM5": {
+              "ari": {
+                "max_delta": 0.0,
+                "mean_delta": 0.0,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.0
+              },
+              "coverage": {
+                "max_delta": 0.0,
+                "mean_delta": 0.0,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.0
+              },
+              "full_mapped_accuracy": {
+                "max_delta": 0.0,
+                "mean_delta": 0.0,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.0
+              },
+              "nmi": {
+                "max_delta": 0.0,
+                "mean_delta": 0.0,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.0
+              }
+            },
+            "digits:MOM10": {
+              "ari": {
+                "max_delta": 0.15728177272475485,
+                "mean_delta": 0.05707843749012481,
+                "min_delta": -0.00044597213200164073,
+                "n": 3,
+                "sample_sd": 0.08709551304733057
+              },
+              "coverage": {
+                "max_delta": -0.007234279354479678,
+                "mean_delta": -0.06918938972361342,
+                "min_delta": -0.13188647746243742,
+                "n": 3,
+                "sample_sd": 0.06232941136493458
+              },
+              "full_mapped_accuracy": {
+                "max_delta": -0.0038953811908736813,
+                "mean_delta": -0.024299758857354848,
+                "min_delta": -0.06455203116304953,
+                "n": 3,
+                "sample_sd": 0.03486060079328461
+              },
+              "nmi": {
+                "max_delta": 0.0576468617249718,
+                "mean_delta": 0.017822101972367648,
+                "min_delta": -0.008155682749014844,
+                "n": 3,
+                "sample_sd": 0.03501853442034952
+              }
+            },
+            "digits:MOM5": {
+              "ari": {
+                "max_delta": -1.5398772344378737e-05,
+                "mean_delta": -0.24615457776193994,
+                "min_delta": -0.7356113822163688,
+                "n": 3,
+                "sample_sd": 0.4238843744007663
+              },
+              "coverage": {
+                "max_delta": 0.24318308291597102,
+                "mean_delta": 0.07957707289927655,
+                "min_delta": -0.0027824151363383676,
+                "n": 3,
+                "sample_sd": 0.14168805369030477
+              },
+              "full_mapped_accuracy": {
+                "max_delta": 0.0,
+                "mean_delta": -0.08161751066592468,
+                "min_delta": -0.24373956594323873,
+                "n": 3,
+                "sample_sd": 0.14040292119063974
+              },
+              "nmi": {
+                "max_delta": 0.00099857279054949,
+                "mean_delta": -0.21828416515627685,
+                "min_delta": -0.6558895278389619,
+                "n": 3,
+                "sample_sd": 0.3789776649630262
+              }
+            },
+            "digits:NAIVE": {
+              "ari": {
+                "max_delta": 0.0,
+                "mean_delta": 0.0,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.0
+              },
+              "coverage": {
+                "max_delta": 0.0,
+                "mean_delta": 0.0,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.0
+              },
+              "full_mapped_accuracy": {
+                "max_delta": 0.0,
+                "mean_delta": 0.0,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.0
+              },
+              "nmi": {
+                "max_delta": 0.0,
+                "mean_delta": 0.0,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.0
+              }
+            },
+            "wine:LM10": {
+              "ari": {
+                "max_delta": 0.0004893870715342308,
+                "mean_delta": -0.08580431513588471,
+                "min_delta": -0.17892839587088316,
+                "n": 3,
+                "sample_sd": 0.08990370271638212
+              },
+              "coverage": {
+                "max_delta": 0.12962962962962954,
+                "mean_delta": 0.06790123456790124,
+                "min_delta": -0.01851851851851849,
+                "n": 3,
+                "sample_sd": 0.07709874072096784
+              },
+              "full_mapped_accuracy": {
+                "max_delta": 0.09259259259259256,
+                "mean_delta": 0.04938271604938269,
+                "min_delta": -0.018518518518518545,
+                "n": 3,
+                "sample_sd": 0.05952870840119108
+              },
+              "nmi": {
+                "max_delta": 0.0021501618429574654,
+                "mean_delta": -0.07924511242202532,
+                "min_delta": -0.1558636402496998,
+                "n": 3,
+                "sample_sd": 0.0791151274589071
+              }
+            },
+            "wine:LM5": {
+              "ari": {
+                "max_delta": 0.02194082595866287,
+                "mean_delta": -0.05161169757388732,
+                "min_delta": -0.17677591868032483,
+                "n": 3,
+                "sample_sd": 0.108949124112234
+              },
+              "coverage": {
+                "max_delta": 0.14814814814814814,
+                "mean_delta": 0.037037037037037056,
+                "min_delta": -0.03703703703703698,
+                "n": 3,
+                "sample_sd": 0.09799078929868851
+              },
+              "full_mapped_accuracy": {
+                "max_delta": 0.11111111111111105,
+                "mean_delta": 0.024691358024691357,
+                "min_delta": -0.03703703703703698,
+                "n": 3,
+                "sample_sd": 0.07709874072096783
+              },
+              "nmi": {
+                "max_delta": 0.013425185526866334,
+                "mean_delta": -0.0466190280357948,
+                "min_delta": -0.15328226963425073,
+                "n": 3,
+                "sample_sd": 0.09261665202773003
+              }
+            },
+            "wine:MOM10": {
+              "ari": {
+                "max_delta": 0.008335651993825466,
+                "mean_delta": -0.1655977083014598,
+                "min_delta": -0.5051287768982049,
+                "n": 3,
+                "sample_sd": 0.2940720671542543
+              },
+              "coverage": {
+                "max_delta": 0.09259259259259267,
+                "mean_delta": 0.030864197530864224,
+                "min_delta": -0.01851851851851849,
+                "n": 3,
+                "sample_sd": 0.05657500857970176
+              },
+              "full_mapped_accuracy": {
+                "max_delta": 0.01851851851851849,
+                "mean_delta": -0.05555555555555556,
+                "min_delta": -0.14814814814814814,
+                "n": 3,
+                "sample_sd": 0.08486251286955257
+              },
+              "nmi": {
+                "max_delta": 0.010513265355047041,
+                "mean_delta": -0.09680174996876956,
+                "min_delta": -0.3009185152613557,
+                "n": 3,
+                "sample_sd": 0.17684844526384147
+              }
+            },
+            "wine:MOM5": {
+              "ari": {
+                "max_delta": 0.06520896772157037,
+                "mean_delta": -0.17588215194468781,
+                "min_delta": -0.5106228436535318,
+                "n": 3,
+                "sample_sd": 0.299120795842921
+              },
+              "coverage": {
+                "max_delta": 0.16666666666666663,
+                "mean_delta": 0.06790123456790124,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.0875151041898631
+              },
+              "full_mapped_accuracy": {
+                "max_delta": 0.14814814814814814,
+                "mean_delta": -0.006172839506172849,
+                "min_delta": -0.18518518518518517,
+                "n": 3,
+                "sample_sd": 0.1680328097384716
+              },
+              "nmi": {
+                "max_delta": 0.03275900802237486,
+                "mean_delta": -0.11975210061358559,
+                "min_delta": -0.30388699579553635,
+                "n": 3,
+                "sample_sd": 0.17053645029222358
+              }
+            },
+            "wine:NAIVE": {
+              "ari": {
+                "max_delta": 0.08602000281730937,
+                "mean_delta": -0.1292008514870878,
+                "min_delta": -0.3840663044771384,
+                "n": 3,
+                "sample_sd": 0.23753748068492767
+              },
+              "coverage": {
+                "max_delta": 0.14814814814814814,
+                "mean_delta": 0.07407407407407407,
+                "min_delta": 0.0,
+                "n": 3,
+                "sample_sd": 0.07407407407407407
+              },
+              "full_mapped_accuracy": {
+                "max_delta": 0.12962962962962954,
+                "mean_delta": -3.700743415417188e-17,
+                "min_delta": -0.14814814814814814,
+                "n": 3,
+                "sample_sd": 0.13981174880131014
+              },
+              "nmi": {
+                "max_delta": 0.042894679023273374,
+                "mean_delta": -0.1228044650366195,
+                "min_delta": -0.31890857793445027,
+                "n": 3,
+                "sample_sd": 0.18280794781363072
+              }
+            }
+          },
+          "prequential_static_na_count": 36,
+          "selected_epsilon_fallback_cells": 0,
+          "summary_by_dataset_and_variant": {
+            "digits": {
+              "LM10": {
+                "ari": {
+                  "max": 0.9457594825869293,
+                  "mean": 0.5756329526424939,
+                  "min": 0.0003454556009391638,
+                  "n": 3,
+                  "sample_sd": 0.5049952350474562
+                },
+                "coverage": {
+                  "max": 0.8759042849193099,
+                  "mean": 0.557039510294936,
+                  "min": 0.2882582081246522,
+                  "n": 3,
+                  "sample_sd": 0.29700714394241917
+                },
+                "covered_mapped_accuracy": {
+                  "max": 0.9208494208494209,
+                  "mean": 0.6186446970664156,
+                  "min": 0.12388818297331639,
+                  "n": 3,
+                  "sample_sd": 0.4319652157673925
+                },
+                "full_mapped_accuracy": {
+                  "max": 0.4112409571508069,
+                  "mean": 0.26173251715822665,
+                  "min": 0.10851419031719532,
+                  "n": 3,
+                  "sample_sd": 0.15139747780166019
+                },
+                "nmi": {
+                  "max": 0.9439949601812747,
+                  "mean": 0.618170365557183,
+                  "min": 0.02261556611558854,
+                  "n": 3,
+                  "sample_sd": 0.5165276221998023
+                },
+                "selected_epsilon_quantile": {
+                  "max": 0.8,
+                  "mean": 0.4666666666666667,
+                  "min": 0.2,
+                  "n": 3,
+                  "sample_sd": 0.30550504633038933
+                },
+                "training_cluster_count": {
+                  "max": 16.0,
+                  "mean": 10.333333333333334,
+                  "min": 3.0,
+                  "n": 3,
+                  "sample_sd": 6.6583281184793925
+                }
+              },
+              "LM5": {
+                "ari": {
+                  "max": 0.9457594825869293,
+                  "mean": 0.5756329526424939,
+                  "min": 0.0003454556009391638,
+                  "n": 3,
+                  "sample_sd": 0.5049952350474562
+                },
+                "coverage": {
+                  "max": 0.8759042849193099,
+                  "mean": 0.557039510294936,
+                  "min": 0.2882582081246522,
+                  "n": 3,
+                  "sample_sd": 0.29700714394241917
+                },
+                "covered_mapped_accuracy": {
+                  "max": 0.9208494208494209,
+                  "mean": 0.6186446970664156,
+                  "min": 0.12388818297331639,
+                  "n": 3,
+                  "sample_sd": 0.4319652157673925
+                },
+                "full_mapped_accuracy": {
+                  "max": 0.4112409571508069,
+                  "mean": 0.26173251715822665,
+                  "min": 0.10851419031719532,
+                  "n": 3,
+                  "sample_sd": 0.15139747780166019
+                },
+                "nmi": {
+                  "max": 0.9439949601812747,
+                  "mean": 0.618170365557183,
+                  "min": 0.02261556611558854,
+                  "n": 3,
+                  "sample_sd": 0.5165276221998023
+                },
+                "selected_epsilon_quantile": {
+                  "max": 0.8,
+                  "mean": 0.4666666666666667,
+                  "min": 0.2,
+                  "n": 3,
+                  "sample_sd": 0.30550504633038933
+                },
+                "training_cluster_count": {
+                  "max": 16.0,
+                  "mean": 10.333333333333334,
+                  "min": 3.0,
+                  "n": 3,
+                  "sample_sd": 6.6583281184793925
+                }
+              },
+              "MOM10": {
+                "ari": {
+                  "max": 0.9601589944645506,
+                  "mean": 0.6327113901326188,
+                  "min": -0.00010051653106247692,
+                  "n": 3,
+                  "sample_sd": 0.5481424084745684
+                },
+                "coverage": {
+                  "max": 0.8074568725653868,
+                  "mean": 0.4878501205713226,
+                  "min": 0.2810239287701725,
+                  "n": 3,
+                  "sample_sd": 0.2807534543799852
+                },
+                "covered_mapped_accuracy": {
+                  "max": 0.9306930693069307,
+                  "mean": 0.6613006834409286,
+                  "min": 0.12887663680220537,
+                  "n": 3,
+                  "sample_sd": 0.46110371803455796
+                },
+                "full_mapped_accuracy": {
+                  "max": 0.34668892598775736,
+                  "mean": 0.23743275830087182,
+                  "min": 0.10406232609905398,
+                  "n": 3,
+                  "sample_sd": 0.12309768502376611
+                },
+                "nmi": {
+                  "max": 0.9479700871224207,
+                  "mean": 0.6359924675295505,
+                  "min": 0.014459883366573695,
+                  "n": 3,
+                  "sample_sd": 0.5382643701719173
+                },
+                "selected_epsilon_quantile": {
+                  "max": 0.7,
+                  "mean": 0.39999999999999997,
+                  "min": 0.2,
+                  "n": 3,
+                  "sample_sd": 0.264575131106459
+                },
+                "training_cluster_count": {
+                  "max": 18.0,
+                  "mean": 12.0,
+                  "min": 2.0,
+                  "n": 3,
+                  "sample_sd": 8.717797887081348
+                }
+              },
+              "MOM5": {
+                "ari": {
+                  "max": 0.9429225302898226,
+                  "mean": 0.32947837488055404,
+                  "min": 0.0003300568285947851,
+                  "n": 3,
+                  "sample_sd": 0.5317313561474997
+                },
+                "coverage": {
+                  "max": 0.8731218697829716,
+                  "mean": 0.6366165831942125,
+                  "min": 0.2865887590428492,
+                  "n": 3,
+                  "sample_sd": 0.3093069630635735
+                },
+                "covered_mapped_accuracy": {
+                  "max": 0.9223300970873788,
+                  "mean": 0.42330228280831994,
+                  "min": 0.124282982791587,
+                  "n": 3,
+                  "sample_sd": 0.43499695802617677
+                },
+                "full_mapped_accuracy": {
+                  "max": 0.2643294379521425,
+                  "mean": 0.180115006492302,
+                  "min": 0.10851419031719532,
+                  "n": 3,
+                  "sample_sd": 0.07866972299937523
+                },
+                "nmi": {
+                  "max": 0.9449935329718242,
+                  "mean": 0.39988620040090606,
+                  "min": 0.022654025695170447,
+                  "n": 3,
+                  "sample_sd": 0.48354326915182066
+                },
+                "selected_epsilon_quantile": {
+                  "max": 0.8,
+                  "mean": 0.5666666666666667,
+                  "min": 0.2,
+                  "n": 3,
+                  "sample_sd": 0.32145502536643183
+                },
+                "training_cluster_count": {
+                  "max": 15.0,
+                  "mean": 6.666666666666667,
+                  "min": 2.0,
+                  "n": 3,
+                  "sample_sd": 7.234178138070235
+                }
+              },
+              "NAIVE": {
+                "ari": {
+                  "max": 0.9457594825869293,
+                  "mean": 0.5756329526424939,
+                  "min": 0.0003454556009391638,
+                  "n": 3,
+                  "sample_sd": 0.5049952350474562
+                },
+                "coverage": {
+                  "max": 0.8759042849193099,
+                  "mean": 0.557039510294936,
+                  "min": 0.2882582081246522,
+                  "n": 3,
+                  "sample_sd": 0.29700714394241917
+                },
+                "covered_mapped_accuracy": {
+                  "max": 0.9208494208494209,
+                  "mean": 0.6186446970664156,
+                  "min": 0.12388818297331639,
+                  "n": 3,
+                  "sample_sd": 0.4319652157673925
+                },
+                "full_mapped_accuracy": {
+                  "max": 0.4112409571508069,
+                  "mean": 0.26173251715822665,
+                  "min": 0.10851419031719532,
+                  "n": 3,
+                  "sample_sd": 0.15139747780166019
+                },
+                "nmi": {
+                  "max": 0.9439949601812747,
+                  "mean": 0.618170365557183,
+                  "min": 0.02261556611558854,
+                  "n": 3,
+                  "sample_sd": 0.5165276221998023
+                },
+                "selected_epsilon_quantile": {
+                  "max": 0.8,
+                  "mean": 0.4666666666666667,
+                  "min": 0.2,
+                  "n": 3,
+                  "sample_sd": 0.30550504633038933
+                },
+                "training_cluster_count": {
+                  "max": 16.0,
+                  "mean": 10.333333333333334,
+                  "min": 3.0,
+                  "n": 3,
+                  "sample_sd": 6.6583281184793925
+                }
+              },
+              "ORIGINAL": {
+                "ari": {
+                  "max": 0.9457594825869293,
+                  "mean": 0.5756329526424939,
+                  "min": 0.0003454556009391638,
+                  "n": 3,
+                  "sample_sd": 0.5049952350474562
+                },
+                "coverage": {
+                  "max": 0.8759042849193099,
+                  "mean": 0.557039510294936,
+                  "min": 0.2882582081246522,
+                  "n": 3,
+                  "sample_sd": 0.29700714394241917
+                },
+                "covered_mapped_accuracy": {
+                  "max": 0.9208494208494209,
+                  "mean": 0.6186446970664156,
+                  "min": 0.12388818297331639,
+                  "n": 3,
+                  "sample_sd": 0.4319652157673925
+                },
+                "full_mapped_accuracy": {
+                  "max": 0.4112409571508069,
+                  "mean": 0.26173251715822665,
+                  "min": 0.10851419031719532,
+                  "n": 3,
+                  "sample_sd": 0.15139747780166019
+                },
+                "nmi": {
+                  "max": 0.9439949601812747,
+                  "mean": 0.618170365557183,
+                  "min": 0.02261556611558854,
+                  "n": 3,
+                  "sample_sd": 0.5165276221998023
+                },
+                "selected_epsilon_quantile": {
+                  "max": 0.8,
+                  "mean": 0.4666666666666667,
+                  "min": 0.2,
+                  "n": 3,
+                  "sample_sd": 0.30550504633038933
+                },
+                "training_cluster_count": {
+                  "max": 16.0,
+                  "mean": 10.333333333333334,
+                  "min": 3.0,
+                  "n": 3,
+                  "sample_sd": 6.6583281184793925
+                }
+              }
+            },
+            "wine": {
+              "LM10": {
+                "ari": {
+                  "max": 0.9210260633916948,
+                  "mean": 0.760632620294025,
+                  "min": 0.5398001933612633,
+                  "n": 3,
+                  "sample_sd": 0.19766877363503507
+                },
+                "coverage": {
+                  "max": 0.7592592592592593,
+                  "mean": 0.691358024691358,
+                  "min": 0.6481481481481481,
+                  "n": 3,
+                  "sample_sd": 0.059528708401191115
+                },
+                "covered_mapped_accuracy": {
+                  "max": 0.975609756097561,
+                  "mean": 0.8876371144663827,
+                  "min": 0.7428571428571429,
+                  "n": 3,
+                  "sample_sd": 0.12634773166538527
+                },
+                "full_mapped_accuracy": {
+                  "max": 0.7407407407407407,
+                  "mean": 0.6172839506172839,
+                  "min": 0.48148148148148145,
+                  "n": 3,
+                  "sample_sd": 0.13006979941793503
+                },
+                "nmi": {
+                  "max": 0.9159781411406663,
+                  "mean": 0.8265018849038497,
+                  "min": 0.7193911538205824,
+                  "n": 3,
+                  "sample_sd": 0.09947282002250306
+                },
+                "selected_epsilon_quantile": {
+                  "max": 0.5,
+                  "mean": 0.5,
+                  "min": 0.5,
+                  "n": 3,
+                  "sample_sd": 0.0
+                },
+                "training_cluster_count": {
+                  "max": 3.0,
+                  "mean": 2.6666666666666665,
+                  "min": 2.0,
+                  "n": 3,
+                  "sample_sd": 0.5773502691896257
+                }
+              },
+              "LM5": {
+                "ari": {
+                  "max": 1.0,
+                  "mean": 0.7948252378560223,
+                  "min": 0.5612516322483919,
+                  "n": 3,
+                  "sample_sd": 0.22074850686636563
+                },
+                "coverage": {
+                  "max": 0.6851851851851852,
+                  "mean": 0.6604938271604939,
+                  "min": 0.6296296296296297,
+                  "n": 3,
+                  "sample_sd": 0.028287504289850867
+                },
+                "covered_mapped_accuracy": {
+                  "max": 1.0,
+                  "mean": 0.8986486486486487,
+                  "min": 0.75,
+                  "n": 3,
+                  "sample_sd": 0.13154001576980937
+                },
+                "full_mapped_accuracy": {
+                  "max": 0.6481481481481481,
+                  "mean": 0.5925925925925926,
+                  "min": 0.5,
+                  "n": 3,
+                  "sample_sd": 0.08072035080630877
+                },
+                "nmi": {
+                  "max": 1.0,
+                  "mean": 0.8591279692900802,
+                  "min": 0.7306661775044913,
+                  "n": 3,
+                  "sample_sd": 0.13509510541699793
+                },
+                "selected_epsilon_quantile": {
+                  "max": 0.5,
+                  "mean": 0.4666666666666667,
+                  "min": 0.4,
+                  "n": 3,
+                  "sample_sd": 0.05773502691896256
+                },
+                "training_cluster_count": {
+                  "max": 3.0,
+                  "mean": 2.6666666666666665,
+                  "min": 2.0,
+                  "n": 3,
+                  "sample_sd": 0.5773502691896257
+                }
+              },
+              "MOM10": {
+                "ari": {
+                  "max": 1.0,
+                  "mean": 0.6808392271284499,
+                  "min": 0.4948712231017951,
+                  "n": 3,
+                  "sample_sd": 0.277658073117092
+                },
+                "coverage": {
+                  "max": 0.7592592592592593,
+                  "mean": 0.654320987654321,
+                  "min": 0.5555555555555556,
+                  "n": 3,
+                  "sample_sd": 0.10199204717196486
+                },
+                "covered_mapped_accuracy": {
+                  "max": 1.0,
+                  "mean": 0.7990708478513356,
+                  "min": 0.6829268292682927,
+                  "n": 3,
+                  "sample_sd": 0.17471473336490484
+                },
+                "full_mapped_accuracy": {
+                  "max": 0.5555555555555556,
+                  "mean": 0.5123456790123457,
+                  "min": 0.46296296296296297,
+                  "n": 3,
+                  "sample_sd": 0.046603916267103404
+                },
+                "nmi": {
+                  "max": 1.0,
+                  "mean": 0.8089452473571054,
+                  "min": 0.6990814847386443,
+                  "n": 3,
+                  "sample_sd": 0.1660782070370325
+                },
+                "selected_epsilon_quantile": {
+                  "max": 0.6,
+                  "mean": 0.5,
+                  "min": 0.4,
+                  "n": 3,
+                  "sample_sd": 0.09999999999999998
+                },
+                "training_cluster_count": {
+                  "max": 3.0,
+                  "mean": 2.3333333333333335,
+                  "min": 2.0,
+                  "n": 3,
+                  "sample_sd": 0.5773502691896257
+                }
+              },
+              "MOM5": {
+                "ari": {
+                  "max": 0.917767420097898,
+                  "mean": 0.6705547834852219,
+                  "min": 0.4893771563464681,
+                  "n": 3,
+                  "sample_sd": 0.2216980409846255
+                },
+                "coverage": {
+                  "max": 0.7037037037037037,
+                  "mean": 0.691358024691358,
+                  "min": 0.6666666666666666,
+                  "n": 3,
+                  "sample_sd": 0.021383343303319504
+                },
+                "covered_mapped_accuracy": {
+                  "max": 0.9736842105263158,
+                  "mean": 0.8118908382066277,
+                  "min": 0.6842105263157895,
+                  "n": 3,
+                  "sample_sd": 0.14772111944969363
+                },
+                "full_mapped_accuracy": {
+                  "max": 0.6851851851851852,
+                  "mean": 0.5617283950617284,
+                  "min": 0.48148148148148145,
+                  "n": 3,
+                  "sample_sd": 0.10850861624226514
+                },
+                "nmi": {
+                  "max": 0.9118716859324048,
+                  "mean": 0.7859948967122894,
+                  "min": 0.6961130042044636,
+                  "n": 3,
+                  "sample_sd": 0.11229281645430862
+                },
+                "selected_epsilon_quantile": {
+                  "max": 0.5,
+                  "mean": 0.5,
+                  "min": 0.5,
+                  "n": 3,
+                  "sample_sd": 0.0
+                },
+                "training_cluster_count": {
+                  "max": 3.0,
+                  "mean": 2.3333333333333335,
+                  "min": 2.0,
+                  "n": 3,
+                  "sample_sd": 0.5773502691896257
+                }
+              },
+              "NAIVE": {
+                "ari": {
+                  "max": 0.9104437471985657,
+                  "mean": 0.7172360839428219,
+                  "min": 0.6159336955228616,
+                  "n": 3,
+                  "sample_sd": 0.16738870120616609
+                },
+                "coverage": {
+                  "max": 0.7407407407407407,
+                  "mean": 0.6975308641975309,
+                  "min": 0.6666666666666666,
+                  "n": 3,
+                  "sample_sd": 0.03854937036048393
+                },
+                "covered_mapped_accuracy": {
+                  "max": 0.972972972972973,
+                  "mean": 0.8169169169169169,
+                  "min": 0.7,
+                  "n": 3,
+                  "sample_sd": 0.14063237590555222
+                },
+                "full_mapped_accuracy": {
+                  "max": 0.6666666666666666,
+                  "mean": 0.5679012345679012,
+                  "min": 0.5185185185185185,
+                  "n": 3,
+                  "sample_sd": 0.08553337321327789
+                },
+                "nmi": {
+                  "max": 0.9076005038013184,
+                  "mean": 0.7829425322892555,
+                  "min": 0.6810914220655497,
+                  "n": 3,
+                  "sample_sd": 0.11496393225079359
+                },
+                "selected_epsilon_quantile": {
+                  "max": 0.5,
+                  "mean": 0.5,
+                  "min": 0.5,
+                  "n": 3,
+                  "sample_sd": 0.0
+                },
+                "training_cluster_count": {
+                  "max": 3.0,
+                  "mean": 2.3333333333333335,
+                  "min": 2.0,
+                  "n": 3,
+                  "sample_sd": 0.5773502691896257
+                }
+              },
+              "ORIGINAL": {
+                "ari": {
+                  "max": 1.0,
+                  "mean": 0.8464369354299097,
+                  "min": 0.539310806289729,
+                  "n": 3,
+                  "sample_sd": 0.26597903000137657
+                },
+                "coverage": {
+                  "max": 0.6666666666666666,
+                  "mean": 0.6234567901234568,
+                  "min": 0.5370370370370371,
+                  "n": 3,
+                  "sample_sd": 0.0748417015616181
+                },
+                "covered_mapped_accuracy": {
+                  "max": 1.0000000000000002,
+                  "mean": 0.9166666666666667,
+                  "min": 0.75,
+                  "n": 3,
+                  "sample_sd": 0.14433756729740652
+                },
+                "full_mapped_accuracy": {
+                  "max": 0.6666666666666666,
+                  "mean": 0.5679012345679012,
+                  "min": 0.5,
+                  "n": 3,
+                  "sample_sd": 0.0875151041898631
+                },
+                "nmi": {
+                  "max": 1.0,
+                  "mean": 0.9057469973258749,
+                  "min": 0.7172409919776249,
+                  "n": 3,
+                  "sample_sd": 0.16325098939750982
+                },
+                "selected_epsilon_quantile": {
+                  "max": 0.5,
+                  "mean": 0.43333333333333335,
+                  "min": 0.4,
+                  "n": 3,
+                  "sample_sd": 0.05773502691896256
+                },
+                "training_cluster_count": {
+                  "max": 3.0,
+                  "mean": 2.6666666666666665,
+                  "min": 2.0,
+                  "n": 3,
+                  "sample_sd": 0.5773502691896257
+                }
+              }
             }
           }
         }
