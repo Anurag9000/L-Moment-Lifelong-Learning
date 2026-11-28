@@ -5,6 +5,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULE = runpy.run_path(str(ROOT / "experiments/run_real_data_protocol_v2.py"))
+MODULE_V3 = runpy.run_path(str(ROOT / "experiments/run_real_data_protocol_v3.py"))
 
 
 def test_bundled_wine_split_keeps_features_finite_and_hashable():
@@ -88,3 +89,20 @@ def test_real_kde_variants_are_finite_and_have_explicit_activation_receipts():
     assert rows["ORIGINAL"]["mechanism_active"] is False
     assert all(rows[name]["mechanism_active"] is True for name in MODULE["VARIANTS"][1:])
     assert all(np.isfinite(row["output"]["log_density"]).all() for row in rows.values())
+
+
+def test_v3_additional_clustering_references_predict_heldout_rows():
+    train, test, test_y, metadata = MODULE_V3["_dataset_split"]("wine", seed=5)
+    config = {"n_clusters": metadata["n_clusters"]}
+    for method in ("MiniBatchKMeans", "Birch"):
+        output = MODULE_V3["_fit_method"](method, train, test, config, seed=5)
+        assert output["predictions"].shape == (len(test_y),)
+        assert np.isfinite(output["predictions"]).all()
+        if method == "MiniBatchKMeans":
+            assert np.isfinite(output["inertia"])
+        else:
+            assert output["subcluster_count"] > 0
+    assert MODULE_V3["_scorer"]("Birch", 0)(
+        "ORIGINAL", {"predictions": np.zeros(len(test_y), dtype=int)},
+        {"test_labels": test_y},
+    )["coverage"] == 1.0
