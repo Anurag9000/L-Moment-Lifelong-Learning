@@ -136,8 +136,8 @@ def _change(seed):
     n, width, shift = 640, 64, 320
     seq = rng.normal(size=n)
     seq[shift:] += .85
-    # Threshold calibration uses only the stable prefix and the same window
-    # score family used at evaluation; no labels from post-change windows.
+    # The first stable windows calibrate each threshold; later stable windows
+    # are reserved for a held-out false-alarm estimate.
     scores = {v: [] for v in ("ORIGINAL", "LM5", "LM10", "MOM5", "MOM10")}
     ends = []
     for end in range(width, n + 1, 8):
@@ -163,10 +163,17 @@ def _change(seed):
     rows = []
     for v, vals in scores.items():
         paired = [(end, value) for end, value in zip(ends, vals) if end <= shift]
-        threshold = float(np.quantile([s for _, s in paired], .99)) if paired else float("inf")
+        cut = max(1, int(.65 * len(paired)))
+        calibration, stable_eval = paired[:cut], paired[cut:]
+        threshold = float(max((s for _, s in calibration), default=float("inf")))
         post = [(end, value) for end, value in zip(ends, vals) if end > shift]
         alarm = next((end for end, value in post if value > threshold), None)
-        rows.append({"variant": v, "false_alarms_calibration": int(sum(s > threshold for _, s in paired)),
+        false_alarms = sum(s > threshold for _, s in stable_eval)
+        rows.append({"variant": v, "calibration_windows": len(calibration),
+                     "stable_evaluation_windows": len(stable_eval),
+                     "stable_false_alarms": int(false_alarms),
+                     "stable_false_alarm_rate": (float(false_alarms / len(stable_eval))
+                                                 if stable_eval else None),
                      "threshold": threshold,
                      "detection_delay": None if alarm is None else int(max(0, alarm - shift)),
                      "mechanism_active": v != "ORIGINAL"})
@@ -244,7 +251,9 @@ def _autoencoder(seed):
         model.eval()
         with torch.no_grad():
             pred = model(torch.as_tensor(b, dtype=torch.float32)).numpy()
-        rows.append({"variant": v, "reconstruction_mse": float(mean_squared_error(b, pred)),
+        original_dims = x.shape[1]
+        rows.append({"variant": v, "reconstruction_mse": float(mean_squared_error(
+                         b[:, :original_dims], pred[:, :original_dims])),
                      "epochs": 40, "mechanism_active": v != "ORIGINAL"})
     return rows
 

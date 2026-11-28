@@ -9,8 +9,9 @@ The shared LM/MOM input adapters append feature powers weighted by statistics
 estimated only from the training partition. For density estimation, L-moments
 or ordinary moments set a bounded bandwidth multiplier. The change detector
 compares reference and current windows using mean/scale, L-moment signatures,
-or ordinary standardized moments; its threshold is calibrated on stable
-pre-change windows. All arrays are generated synthetically by fixed seeded
+or ordinary standardized moments; its threshold is calibrated on an initial
+stable prefix and false alarms are measured on later held-out stable windows.
+All arrays are generated synthetically by fixed seeded
 scikit-learn generators or NumPy; there are no external data downloads.
 
 The method matrix covers KMeans; PCA and FastICA reconstruction; Isolation
