@@ -92,18 +92,23 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
             f"{spec['dataset_source']} | [UCI record]({spec['dataset_source_url']}) | "
             f"[documentation]({spec['dataset_docs']}) |"
         )
-    lines.extend([
-        "",
-        ("Wine is scikit-learn's bundled copy of UCI Wine and uses a fixed seed-specific "
-        "stratified split. Digits uses the official UCI optdigits.tra and optdigits.tes "
-        "partitions without reshuffling; those partitions were collected from disjoint "
-        "groups of contributors. Each seed uses 800 rows sampled without replacement "
-        "from the official training partition using indices independent of target values, "
-        "while retaining the complete official test partition. Features are standardized using only the training "
-        "partition. Target arrays are not passed to estimator adapters; Wine targets "
-        "affect only split stratification and held-out scoring."),
-        "",
-    ])
+    lines.append("")
+    if set(payload["datasets"]) == {"wine", "digits"}:
+        lines.extend([
+            ("Wine is scikit-learn's bundled copy of UCI Wine and uses a fixed seed-specific "
+             "stratified split. Digits uses the official UCI optdigits.tra and optdigits.tes "
+             "partitions without reshuffling; those partitions were collected from disjoint "
+             "groups of contributors. Each seed uses 800 rows sampled without replacement "
+             "from the official training partition using indices independent of target values, "
+             "while retaining the complete official test partition. Features are standardized "
+             "using only the training partition. Target arrays are not passed to estimator "
+             "adapters; Wine targets affect only split stratification and held-out scoring."),
+            "",
+        ])
+    else:
+        for spec in payload["datasets"].values():
+            if spec.get("provenance_note"):
+                lines.extend([spec["provenance_note"], ""])
     if any("both bundled" in str(item).lower() or "bundled by scikit-learn" in str(item).lower()
            for item in payload.get("limitations", [])):
         lines.extend([
