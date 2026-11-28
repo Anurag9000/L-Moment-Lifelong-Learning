@@ -261,22 +261,54 @@ def _autoencoder(seed):
 def run(seeds):
     records = []
     families = [
-        ("classical_clustering", "KMeans", _cluster),
-        ("representation", "PCA", lambda s: _representation(s, "PCA")),
-        ("representation", "FastICA", lambda s: _representation(s, "FastICA")),
-        ("anomaly_detection", "IsolationForest", lambda s: _anomaly(s, "IsolationForest")),
-        ("anomaly_detection", "LocalOutlierFactor", lambda s: _anomaly(s, "LocalOutlierFactor")),
-        ("change_detection", "window_statistic_shift", _change),
-        ("density_estimation", "KernelDensity", None),
-        ("small_deep_learning", "MLPClassifier", lambda s: _deep(s, "MLPClassifier")),
-        ("small_deep_learning", "TorchAutoencoder", _autoencoder),
+        ("classical_clustering", "KMeans", _cluster,
+         {"data": "make_blobs(n=800, centers=4, dimensions=6, cluster_std=1.5)",
+          "split": "70/30 stratified", "n_clusters": 4, "n_init": 10}),
+        ("representation", "PCA", lambda s: _representation(s, "PCA"),
+         {"data": "make_blobs(n=600, centers=5, dimensions=8, cluster_std=2.0)",
+          "split": "75/25", "n_components": 4}),
+        ("representation", "FastICA", lambda s: _representation(s, "FastICA"),
+         {"data": "make_blobs(n=600, centers=5, dimensions=8, cluster_std=2.0)",
+          "split": "75/25", "n_components": 4, "max_iter": 1000,
+          "tol": 0.001, "whiten": "unit-variance"}),
+        ("anomaly_detection", "IsolationForest", lambda s: _anomaly(s, "IsolationForest"),
+         {"data": "700 N(0,I) inliers + 100 uniform[-5,5]^6 outliers",
+          "split": "65/35", "n_estimators": 120, "contamination": "auto"}),
+        ("anomaly_detection", "LocalOutlierFactor", lambda s: _anomaly(s, "LocalOutlierFactor"),
+         {"data": "700 N(0,I) inliers + 100 uniform[-5,5]^6 outliers",
+          "split": "65/35", "n_neighbors": 25, "novelty": True}),
+        ("change_detection", "window_statistic_shift", _change,
+         {"data": "N=640 Gaussian series; +0.85 mean shift at 320",
+          "reference_window": 64, "current_window": 64, "step": 8,
+          "calibration_fraction": 0.65, "threshold": "max calibration score"}),
+        ("density_estimation", "KernelDensity", None,
+         {"data": "500 N(-1.2,0.45^2) + 500 N(1.0,0.7^2)",
+          "split": "700/300", "kernel": "gaussian", "base_bandwidth": "0.35 * train std"}),
+        ("small_deep_learning", "MLPClassifier", lambda s: _deep(s, "MLPClassifier"),
+         {"data": "make_moons(n=900, noise=0.18)", "split": "70/30 stratified",
+          "hidden_layers": [32, 16], "activation": "relu", "solver": "adam",
+          "alpha": 0.001, "batch_size": 64, "learning_rate": 0.005,
+          "max_iter": 250, "early_stopping": True}),
+        ("small_deep_learning", "TorchAutoencoder", _autoencoder,
+         {"data": "make_moons(n=600, noise=0.16)", "split": "75/25",
+          "layers": ["input", 24, 6, 24, "input"], "activation": "relu",
+          "optimizer": "Adam", "learning_rate": 0.002, "epochs": 40}),
     ]
     for seed in seeds:
-        for family, method, runner in families:
+        for family, method, runner, method_config in families:
             start = time.monotonic()
             result = ([_density(seed, v) for v in VARIANTS] if runner is None else runner(seed))
+            config = {"seed": seed, "family": family, "method": method,
+                      "method_config": method_config, "variants": list(VARIANTS),
+                      "moment_augmentation": "append sign(z)*abs(z)^r * train-set moment-ratio weights",
+                      "comparability": "matched method hyperparameters; representation/statistic change is intervention"}
             records.append({"family": family, "method": method, "seed": seed,
                             "metrics": result, "elapsed_seconds": time.monotonic() - start,
+                            "config": config,
+                            "configuration_hash": hashlib.sha256(json.dumps(
+                                config, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+                            "configuration_comparable": True,
+                            "expected_configuration_differences": ["input representation or statistic by variant"],
                             "applicability": "augment" if method != "window_statistic_shift" else "core+control"})
     return records
 

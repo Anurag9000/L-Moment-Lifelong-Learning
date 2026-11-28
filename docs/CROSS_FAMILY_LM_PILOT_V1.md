@@ -41,8 +41,11 @@ high-order moment control can be numerically sensitive by design. A higher
 score on this pilot does not establish broad empirical benefit or novelty.
 
 The JSON result contains source SHA-256, Git commit, package versions, fixed
-seed list, per-family metrics, elapsed time and limitations. Preserve every
-run as a new experiment ID; do not edit historical STL-10 records. The pilot
+seed list, per-family configuration and its canonical SHA-256, a
+configuration-comparability flag, per-family metrics, elapsed time and
+limitations. Model hyperparameters are held fixed across variants; the
+representation/statistic change itself is the declared intervention. Preserve
+every run as a new experiment ID; do not edit historical STL-10 records. The pilot
 does not yet satisfy the master goal's catalog breadth (141 planned entries,
 at least 45 distinct method families) or its multi-dataset/multi-seed
 confirmatory evidence bar.
