@@ -1,8 +1,17 @@
+from itertools import combinations
+
 import numpy as np
 import pytest
-from itertools import combinations
-from lmoment_lifelong.statistics import (lmoments,trimmed_lmoments,l_signature,
-  projector,compare_groups,permutation_pvalue,signature)
+
+from lmoment_lifelong.statistics import (
+    compare_groups,
+    l_signature,
+    lmoments,
+    permutation_pvalue,
+    projector,
+    signature,
+    trimmed_lmoments,
+)
 
 
 def test_lmoments_constant():
@@ -66,6 +75,22 @@ def _subset_lmoment_reference(x, order):
     return np.mean(estimates, axis=0)
 
 
+def _subset_trimmed_lmoment_reference(x, order, trim):
+    """Definition-level unbiased t-trimmed L-moment over (r+2t)-subsets."""
+    x = np.asarray(x, dtype=float)
+    subset_size = order + 2 * trim
+    estimates = []
+    for subset in combinations(x, subset_size):
+        ordered = np.sort(subset, axis=0)
+        value = np.zeros(x.shape[1], dtype=float)
+        for q in range(order):
+            rank = order + trim - q - 1
+            value += ((-1) ** q * __import__("math").comb(order - 1, q)
+                      * ordered[rank] / order)
+        estimates.append(value)
+    return np.mean(estimates, axis=0)
+
+
 @pytest.mark.parametrize("order", [5, 10])
 def test_high_order_lmoments_match_unbiased_subset_definition(order):
     rng = np.random.default_rng(20261128 + order)
@@ -78,3 +103,14 @@ def test_high_order_lmoments_match_unbiased_subset_definition(order):
 def test_lmoments_reject_order_above_ten():
     with pytest.raises(ValueError, match="1 <= order <= 10"):
         lmoments(np.arange(12), order=11)
+
+
+@pytest.mark.parametrize("order", [5, 10])
+def test_high_order_trimmed_lmoments_match_unbiased_subset_definition(order):
+    rng = np.random.default_rng(20261129 + order)
+    x = rng.normal(size=(order + 3, 2))
+    actual = trimmed_lmoments(x, trim=1, order=order)
+    expected = np.vstack([
+        _subset_trimmed_lmoment_reference(x, r, 1) for r in range(1, order + 1)
+    ])
+    np.testing.assert_allclose(actual, expected, rtol=3e-9, atol=3e-10)
