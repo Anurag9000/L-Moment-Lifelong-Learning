@@ -26,7 +26,7 @@ MLPRegressor autoencoder. Per-method status and the protocol manifest hash are
 in the JSON catalog. The complete run report and seed-level statistics are in
 [`docs/evidence/cross-family-lm-v4/REPORT.md`](evidence/cross-family-lm-v4/REPORT.md).
 
-The remaining 51 rows are candidate adapter contracts. Their reference API
+The remaining 50 rows are candidate adapter contracts. Their reference API
 identifies the intended original baseline; it does not assert that the
 dependency is installed, pinned, or validated in this repository. Before an
 adapter is implemented, pin the dependency and method version, record the
@@ -44,6 +44,13 @@ their iteration limit; these flags remain in the run records. The earlier
 unbounded-feature v1 real-data run is retained but superseded. See
 [`docs/evidence/cross-family-real-v2/REPORT.md`](evidence/cross-family-real-v2/REPORT.md)
 and its raw result and manifest.
+
+GaussianMixture (CL-03) now has a separate full-covariance scikit-learn real-data
+adapter and a matched six-variant run over Wine and Optdigits (36 observations).
+All fits converged. The outcome is dataset-dependent: the ORIGINAL reference
+outperformed LM5/LM10 on Wine, while LM10 exceeded ORIGINAL on Optdigits. The
+seed count is three and no tuning or confirmatory inference was performed; see
+[`docs/evidence/gmm-real-v1/REPORT.md`](evidence/gmm-real-v1/REPORT.md).
 
 ## Applicability contract
 
@@ -89,7 +96,7 @@ metrics and explicit mechanism activation/reasons, and emits a reasoned
 `not_applicable` row without invoking that variant. Adapter-specific code must
 still implement the reference method faithfully, define its data-access
 boundary, and compute task-specific metrics. The interface tests are not
-evidence that all 61 methods have adapters; 51 remain planned.
+evidence that all 61 methods have adapters; 50 remain planned.
 
 The first adapter using this shared contract has also executed: KMeans with
 ORIGINAL, LM5, LM10, MOM5, MOM10, and NAIVE on three synthetic seeds. Its run

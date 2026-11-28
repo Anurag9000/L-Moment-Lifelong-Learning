@@ -24,7 +24,7 @@ Wine is scikit-learn's bundled copy of UCI Wine and uses a fixed seed-specific s
 
 ## Execution quality flags
 
-- FastICA non-convergence flags: 8 observations.
+- Estimator non-convergence flags by method: FastICA: 8.
 - MLP iteration-limit flags: 9 observations.
 - Reconstruction MSE above 1e6: 9 observations (examples: digits/PCA/NAIVE=1.55e+65, digits/FastICA/NAIVE=1.55e+65, digits/MLPRegressor_autoencoder/NAIVE=5.76e+64, digits/PCA/NAIVE=2.17e+65, digits/FastICA/NAIVE=2.17e+65). These outputs remain recorded and should not be interpreted as stable estimator performance without a separate numerical audit.
 
@@ -278,4 +278,4 @@ Values are mean ± sample SD across the three seeds. `summary.csv` includes n, m
 
 - Raw result: `results/cross_family_real_v1/protocol_runs.json`
 - Raw SHA-256: `7a5ef9acf7213ab5f22a0cc0d7e205ced76ec73889df90108896d609d7a424af`
-- Summary source: `scripts/summarize_real_data_protocol.py` (SHA-256 `ef022044c0dbe612bb5afc75fef857bda7b8eece11ec2044322d00ee84a054f3`).
+- Summary source: `scripts/summarize_real_data_protocol.py` (SHA-256 `eca8f8ef6114272afa3bfbf36e3895163abbe0293c68e76ac455fde2d4ef9b31`).

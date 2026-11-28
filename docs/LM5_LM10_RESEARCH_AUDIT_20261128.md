@@ -130,3 +130,22 @@ variant records). It is not a broad real-data benchmark or confirmatory
 result. The 60-method catalog, 45-family minimum research census, and
 141-entry plan remain incomplete. Do not report historical STL-10 or
 synthetic pilot outcomes as evidence for general LM5/LM10 performance.
+
+## Additive progress after the initial audit
+
+The real-data protocol v2 executed seven methods on Wine and official UCI
+Optdigits (252 observations). A separate GaussianMixture adapter adds 36
+matched observations on those datasets. These are CPU exploratory pilots, not
+confirmatory results. GaussianMixture outcomes differ by dataset; the report
+retains every seed and convergence receipt. FastICA and MLP iteration warnings
+remain explicit in the seven-method run. The earlier unbounded real-data pilot
+is retained as superseded evidence, including its numerical failure mode.
+
+The algorithm catalog still names 61 methods, with 11 distinct methods having
+an adapter recorded in at least one synthetic or real-data scope; 50 candidate
+adapters remain planned. This method catalog does not fulfill the separate
+141 research-family ledger. Change detection is represented by the synthetic
+window-shift pilot only; Page-Hinkley and ADWIN remain unimplemented. See the
+[`cross-family-real-v2`](evidence/cross-family-real-v2/REPORT.md),
+[`gmm-real-v1`](evidence/gmm-real-v1/REPORT.md), and updated
+[`catalog`](CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md).

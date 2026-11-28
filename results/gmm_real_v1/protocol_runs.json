@@ -1,0 +1,1275 @@
+{
+  "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+  "datasets": {
+    "digits": {
+      "dataset_docs": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+      "dataset_id": "digits",
+      "dataset_shape": [
+        5620,
+        64
+      ],
+      "dataset_source": "UCI Optical Recognition of Handwritten Digits official train/test files",
+      "dataset_source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+      "feature_sha256": "725543de09dda657832e8fd07724fde285cf014ac984e4a53d1aee062741fa6a",
+      "preprocessing": "StandardScaler fit on train partition only",
+      "source_file_receipts": {
+        "test": {
+          "bytes": 264712,
+          "filename": "optdigits.tes",
+          "sha256": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8",
+          "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.tes"
+        },
+        "train": {
+          "bytes": 563639,
+          "filename": "optdigits.tra",
+          "sha256": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd",
+          "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.tra"
+        }
+      },
+      "source_train_count": 3823,
+      "split": "official UCI optdigits.tra/optdigits.tes partition; no reshuffling",
+      "training_rows_used": 800,
+      "training_subset_policy": "800-row seeded random subset without replacement from official training file; target-independent"
+    },
+    "wine": {
+      "dataset_docs": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html",
+      "dataset_id": "wine",
+      "dataset_shape": [
+        178,
+        13
+      ],
+      "dataset_source": "scikit-learn bundled copy of UCI Wine Data Set",
+      "dataset_source_url": "https://archive.ics.uci.edu/dataset/109/wine",
+      "feature_sha256": "9fcc8a69a98c4962bbd3e5e970348d75b88cb192fa62341e6cc7cb7800ffafba",
+      "preprocessing": "StandardScaler fit on train partition only",
+      "source_file_receipts": {},
+      "source_train_count": 124,
+      "split": "70/30 stratified train/test split; labels are not passed to learners",
+      "training_rows_used": 124,
+      "training_subset_policy": "all rows in seeded stratified training partition"
+    }
+  },
+  "execution_resources": {
+    "device": "CPU",
+    "gpu_used": false,
+    "logical_cpu_count": 20
+  },
+  "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+  "interpretation_notes": [
+    "GaussianMixture is the named scikit-learn full-covariance reference; class count is a predeclared task parameter and labels are evaluator-only.",
+    "LM and control variants use the same pooled train-fitted higher-order feature adapter as real-data protocol v2.",
+    "Held-out ARI is external evaluation only; it is not used for fitting, component selection, or configuration choice.",
+    "Convergence flags, lower bounds, and warnings are retained for each variant."
+  ],
+  "limitations": [
+    "Only Wine and Optdigits are covered, with three seeds per dataset.",
+    "No hyperparameter search, strong published baseline reproduction, or confirmatory inference.",
+    "Anomaly and clustering labels are task evaluation labels, not learner inputs."
+  ],
+  "methods": [
+    {
+      "algorithm_id": "CL-03",
+      "method": "GaussianMixture",
+      "reference": "sklearn.mixture.GaussianMixture"
+    }
+  ],
+  "numpy": "2.4.6",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.11.17 (main, Oct 14 2026, 01:05:33) [Clang 23.1.3 ]",
+  "records": [
+    {
+      "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+      "algorithm_id": "WINE:CL-03",
+      "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+      "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+      "dataset_id": "wine",
+      "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+      "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+      "family": "classical_clustering",
+      "method": "GaussianMixture",
+      "observations": [
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged Gaussian mixture reference",
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7313260274514066,
+            "iterations": 2,
+            "lower_bound": -11.056542609747847,
+            "warning_count": 0
+          },
+          "output_sha256": "c006c3871ef90c175895dbae394f7b4c21b07ca91b4bc1321250b5968f8729a7",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "89d999c2c41956ef07de70a2f93afd7ba227a49333ca3ce6bc0695c8fd29e841",
+          "seed": 0,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4499755319687484,
+            "iterations": 7,
+            "lower_bound": -9.524052193967355,
+            "warning_count": 0
+          },
+          "output_sha256": "7c5185c3ac4a3eba66f3666a18516946b7788c9cab6dfa2aefb344bc6e92c548",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "899b71070995410a5658941599f56e32444a2185db7a023ad09547f3206fa104",
+          "seed": 0,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.3809863824144438,
+            "iterations": 7,
+            "lower_bound": 1.5959379167223466,
+            "warning_count": 0
+          },
+          "output_sha256": "174ff0cfd749f2f8a7f313512ad86cb88b5b24f64333fd19fab8f49b8bf82585",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "95a16643f488dd6e6b7f31205d9150b2c281620e368c7a5bd45dc335aa10b3cb",
+          "seed": 0,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5899297702654446,
+            "iterations": 8,
+            "lower_bound": -11.151562124349429,
+            "warning_count": 0
+          },
+          "output_sha256": "8d491199ed7a1e70017fd5be71d243be231a1b80cf9c54c63b5c57c807188c60",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "31ccdbc569362451d22aff23a2cf2262d3c80da9cbf2b04d0b10b88b70bc0a48",
+          "seed": 0,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.36150057490003606,
+            "iterations": 8,
+            "lower_bound": 1.496316638805131,
+            "warning_count": 0
+          },
+          "output_sha256": "28acda91c7770aafb3977150e57ee53c236a25fe8fe63f534b42cdeaf88f3f9b",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "d51270650c854a2fe30e069e83b1eb93e9c355b047c35bfc920429dd41a5ad07",
+          "seed": 0,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "04ad8ebe9b7303e1e0f505a59d6dabc187677a4f924e449bfe28b05b1f03155d",
+          "evaluator_data_sha256": "7e57f5995c133e9200666203c9dbe8d129fc386344b8cae3fb24960780e0c6cf",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5994882149497212,
+            "iterations": 2,
+            "lower_bound": -8.500167100262411,
+            "warning_count": 0
+          },
+          "output_sha256": "840d72cc652ad145d352679ed88862c72770da754e06029e17b89e86e53a0fe2",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "df1d9ae0b21294d54def1fc459fa9484595f06206aaf8d27bda4142e5908f91a",
+          "seed": 0,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 0,
+      "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536"
+    },
+    {
+      "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+      "algorithm_id": "WINE:CL-03",
+      "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+      "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+      "dataset_id": "wine",
+      "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+      "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+      "family": "classical_clustering",
+      "method": "GaussianMixture",
+      "observations": [
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged Gaussian mixture reference",
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8285406182602444,
+            "iterations": 2,
+            "lower_bound": -11.091008955896628,
+            "warning_count": 0
+          },
+          "output_sha256": "a945ca096ee807e430922b335835152d8291ef189109e2523b8d791abfd3b9cf",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "c62fbd90aa6fe4dd46a0270e16adf2ab6d17e2f98c200279cb33ca36cbb07c43",
+          "seed": 1,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.47521244683606706,
+            "iterations": 2,
+            "lower_bound": -10.407052412025168,
+            "warning_count": 0
+          },
+          "output_sha256": "0257e77829650ad2ca158a1ac644c3d48951c7b82f1ad22b4ae7efe5871c0c79",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "752140641d6239d7960f52610479c2e87d82d14495c06ff5a5f448b6023357e7",
+          "seed": 1,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": -0.010905170626529005,
+            "iterations": 21,
+            "lower_bound": 0.2523233066065556,
+            "warning_count": 0
+          },
+          "output_sha256": "c2bf71a7b9162ec440ea73e3bf190ee2c0975589c1208cbf142f62588d6be63d",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "54ecca64d02ec267b2c85fc9acd28f5c290d3fea306a6abbbd7dc7787ef10aa2",
+          "seed": 1,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.42478102096580606,
+            "iterations": 3,
+            "lower_bound": -11.511492273613651,
+            "warning_count": 0
+          },
+          "output_sha256": "dad605d0f719f3311ecf3b53288ee9443a77de2ededb1e34ad930b9b3e717dda",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "cb00e149168a8f3afb2954236043ef9dca47b67f982005860238435ff72e0437",
+          "seed": 1,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4193263638881196,
+            "iterations": 5,
+            "lower_bound": 0.4190791884426275,
+            "warning_count": 0
+          },
+          "output_sha256": "4f86297e22fcfed704be3b4de32f40619fb71ace84431ccd232621745be830ca",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "dec035042a150573db790823b67605cad1fc2406b2eb836d2877e7b6b5d5608d",
+          "seed": 1,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "cb3567781f2f96987a2ce4ec6c540656a2d851d24fdcbda65266b74be8d80e8b",
+          "evaluator_data_sha256": "4bec02f7d578cf37d844c0ab67d3cb006930682eb260b2e5d39dbbcbf5c34a39",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.3570918893205423,
+            "iterations": 17,
+            "lower_bound": -7.363882264856495,
+            "warning_count": 0
+          },
+          "output_sha256": "6ee8b34393b887cfebf511288bdd0c94c24d31b309bd382a97d4c1646877b276",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "0847acdfd4bc250a6562847bda23ef50f8ec45343288626569e7f3a78642933e",
+          "seed": 1,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 1,
+      "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536"
+    },
+    {
+      "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+      "algorithm_id": "WINE:CL-03",
+      "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+      "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+      "dataset_id": "wine",
+      "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+      "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+      "family": "classical_clustering",
+      "method": "GaussianMixture",
+      "observations": [
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged Gaussian mixture reference",
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8823893964534896,
+            "iterations": 2,
+            "lower_bound": -11.141186807935364,
+            "warning_count": 0
+          },
+          "output_sha256": "0796477750b22d22c61ac04d99bc72620637c30cefd4c1f47aa6b6a3e9337728",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "3f1c7949ea70263d475345cf057729d1947d831270d64e633924e8f418966e6b",
+          "seed": 2,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8296604823933438,
+            "iterations": 2,
+            "lower_bound": -10.821127599283212,
+            "warning_count": 0
+          },
+          "output_sha256": "42419c7c9c5e574da8c1103293d492caae9514ed8e244fab710d3a740dcac02a",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "f97ee5ea20792f46676a318b99e8b1f8c09e37187ece08d20398fecef20ef1ce",
+          "seed": 2,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.35228529788765783,
+            "iterations": 18,
+            "lower_bound": 1.349608724246196,
+            "warning_count": 0
+          },
+          "output_sha256": "8549d76ba7724f6896f29bfe1a04e947385483f475779cb2d8c9018b721b4fda",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "394a2bc398a6ccee0cbb0813810f679aab1da73877d5953a147bf645712f34c2",
+          "seed": 2,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.7801887359499909,
+            "iterations": 2,
+            "lower_bound": -11.392591673999037,
+            "warning_count": 0
+          },
+          "output_sha256": "15e56c6796edd66c2f2ecfdbe99a1ca850297b1d16aeb73962ea5c2f6014e421",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "7a144342a5a648137f0457d9abc25b70e0b43888aaec9dec033339c40d95e735",
+          "seed": 2,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5867735551068551,
+            "iterations": 2,
+            "lower_bound": -1.7309146302424832,
+            "warning_count": 0
+          },
+          "output_sha256": "0729ae4f88dbe30bb904798ef8bdb6d9586acd62ab32f234f2d62b469acaa7c2",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "78b1bf377f0b25772c2d372ffd1d371d926c84e03211f36ab946c060fd3b7772",
+          "seed": 2,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "WINE:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          },
+          "configuration_sha256": "92cfd506ff8fb79ae50837d21504ba28401081a36492ffc57ea19e79c6ae247d",
+          "data_sha256": "e0141a6ade26d6cc0f26d416fff6d307678eb820ceef3fa50420fee84f3c774b",
+          "evaluator_data_sha256": "c064f1182fcab8303a93cd5c7c33007e8be6664190b9ab2d3d3fa7f1c1faa89e",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.8296604823933438,
+            "iterations": 4,
+            "lower_bound": -7.665925758819237,
+            "warning_count": 0
+          },
+          "output_sha256": "2070d4d8a00fa2448c5fe6946874facdddb05e494a32aaa64baee0892d600a73",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "959ae39f8af0e1784a0d10d7a5f727132e30a9f92b598fe28574f99016b9bdca",
+          "seed": 2,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 2,
+      "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536"
+    },
+    {
+      "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+      "algorithm_id": "DIGITS:CL-03",
+      "configuration_sha256": "a12ed2a553d078fa75098d0c257c649f93acfdf1fe767ba6217a0d3e0ba89e35",
+      "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+      "dataset_id": "digits",
+      "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+      "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+      "family": "classical_clustering",
+      "method": "GaussianMixture",
+      "observations": [
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "configuration_sha256": "a12ed2a553d078fa75098d0c257c649f93acfdf1fe767ba6217a0d3e0ba89e35",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged Gaussian mixture reference",
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4468806322822344,
+            "iterations": 6,
+            "lower_bound": 36.988938941238295,
+            "warning_count": 0
+          },
+          "output_sha256": "3dffe24f09070140c28a4f348adf0113e307bfeabdab85aef1b014133bcae848",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "7069e99af472fe55b3637ff100534b1a1bed94d684e6c276423d7eceb24ae44d",
+          "seed": 0,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "configuration_sha256": "a12ed2a553d078fa75098d0c257c649f93acfdf1fe767ba6217a0d3e0ba89e35",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4091780049968621,
+            "iterations": 5,
+            "lower_bound": 44.22253493150771,
+            "warning_count": 0
+          },
+          "output_sha256": "a979b841a7425c16a3cd046794cf233f73255e62ffb9965c383bb8ccfe2129d0",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "e25ffcb64d1484869edbcdd9cca221588704e1eb1f3d6082087da30b848e9a02",
+          "seed": 0,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "configuration_sha256": "a12ed2a553d078fa75098d0c257c649f93acfdf1fe767ba6217a0d3e0ba89e35",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.5218516130693521,
+            "iterations": 4,
+            "lower_bound": 61.6960435731041,
+            "warning_count": 0
+          },
+          "output_sha256": "b3c02785f0448f8d13dcad57ad48fcc6ef85678b50e41a8ad5afcabe275d5df3",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "2b8feadc1c6061964052e63de658b929d84bf094f801b2b5c68bef037f26fcde",
+          "seed": 0,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "configuration_sha256": "a12ed2a553d078fa75098d0c257c649f93acfdf1fe767ba6217a0d3e0ba89e35",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4078776641977798,
+            "iterations": 8,
+            "lower_bound": 39.23561667026862,
+            "warning_count": 0
+          },
+          "output_sha256": "ac499e17371761e8c6060d6a6ebb90586d7f620a98a1796feb143a0253c31335",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "b739a61c43002658729f0c0b5b899f0446e944afb3be08af9ec2f71d89b310da",
+          "seed": 0,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "configuration_sha256": "a12ed2a553d078fa75098d0c257c649f93acfdf1fe767ba6217a0d3e0ba89e35",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.39157505345838567,
+            "iterations": 3,
+            "lower_bound": 50.396651892581524,
+            "warning_count": 0
+          },
+          "output_sha256": "acac3f1254f1047e99585e2ed5728a7c3ae1b0c7cb7df24f4b2a89741c9d5c2b",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "438876f89389cfc0935eea853f359ac35b29a3dd24ebe00f4d7eca48b63899f4",
+          "seed": 0,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          },
+          "configuration_sha256": "a12ed2a553d078fa75098d0c257c649f93acfdf1fe767ba6217a0d3e0ba89e35",
+          "data_sha256": "fdaae35756cd0a9515cc2254b244686522739e035279428fd1c9a2da8589bae4",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.49122551764005773,
+            "iterations": 5,
+            "lower_bound": 43.78378126705798,
+            "warning_count": 0
+          },
+          "output_sha256": "3ab9f3cf9010f3795ea464dc94b416cf0918d3eee319b918e902a8e6643edc64",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "cfb7bfc9d5150c0ced4e423ead8e6ce58796389dbe852378da351681076f92a6",
+          "seed": 0,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 0,
+      "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536"
+    },
+    {
+      "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+      "algorithm_id": "DIGITS:CL-03",
+      "configuration_sha256": "4a9d5e1e8eafb598e3e0bbd459fee7840162ffb8c39c33f4b2a81d019b20468c",
+      "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+      "dataset_id": "digits",
+      "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+      "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+      "family": "classical_clustering",
+      "method": "GaussianMixture",
+      "observations": [
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "configuration_sha256": "4a9d5e1e8eafb598e3e0bbd459fee7840162ffb8c39c33f4b2a81d019b20468c",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged Gaussian mixture reference",
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.3759216543801985,
+            "iterations": 7,
+            "lower_bound": 36.892008457973915,
+            "warning_count": 0
+          },
+          "output_sha256": "c220c03552a6fd91459de479f00be1ad8c19998d6c0cc6c1044841c8ce4b6703",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "2f9c9a985403340731495edc4b8bc03c131578b1b924ac3895c8f654fcb56685",
+          "seed": 1,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "configuration_sha256": "4a9d5e1e8eafb598e3e0bbd459fee7840162ffb8c39c33f4b2a81d019b20468c",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.36406036802168396,
+            "iterations": 9,
+            "lower_bound": 43.00516814806029,
+            "warning_count": 0
+          },
+          "output_sha256": "c1e3a2f8ed10a721235fa5ae3ed5dab1a09683d3d147b24824330e655fe24fbd",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "3fd05668e0b6bb15082f6b2c0b8fce182a90301dd50d4a0577881d4843d13509",
+          "seed": 1,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "configuration_sha256": "4a9d5e1e8eafb598e3e0bbd459fee7840162ffb8c39c33f4b2a81d019b20468c",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4294574656843423,
+            "iterations": 4,
+            "lower_bound": 62.41794526775513,
+            "warning_count": 0
+          },
+          "output_sha256": "ec08cb34b8a95b555c14c15c7d7627d6a579a1817272b0dd0c2ba7ad2c6f5de4",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "efa3873189f7e5e4cc785a2f010794e1579b24a8e74dd983aeb9a7f22c8b49f7",
+          "seed": 1,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "configuration_sha256": "4a9d5e1e8eafb598e3e0bbd459fee7840162ffb8c39c33f4b2a81d019b20468c",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4024067422839829,
+            "iterations": 5,
+            "lower_bound": 42.08883308708857,
+            "warning_count": 0
+          },
+          "output_sha256": "f260fc4d402c51800c2c57b94265ce098cc90d62e7b0d7584e70015513cce16f",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "ede4429fae3c991cec32ba7f531fa155a8a15c58332815432581eda7c9c0ef7c",
+          "seed": 1,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "configuration_sha256": "4a9d5e1e8eafb598e3e0bbd459fee7840162ffb8c39c33f4b2a81d019b20468c",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.3007304707300053,
+            "iterations": 10,
+            "lower_bound": 50.91332606555346,
+            "warning_count": 0
+          },
+          "output_sha256": "46aa8591f84c2e54f3fe2e356b1de932f8f952b72e300ea7183b64ed08f1fe3d",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "583fb8af6b92f0900d5083fdf258dce5a9633ffa8f4e1e24954d65d73f05b9af",
+          "seed": 1,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          },
+          "configuration_sha256": "4a9d5e1e8eafb598e3e0bbd459fee7840162ffb8c39c33f4b2a81d019b20468c",
+          "data_sha256": "0d18e2807d8eecccf594ea6dcedda9f430adff9ed09dcac5ea36c7127f8acf2b",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.42198011887054604,
+            "iterations": 7,
+            "lower_bound": 44.46188094805764,
+            "warning_count": 0
+          },
+          "output_sha256": "58e1ab35faf5ed0c30a6dc72fbe544b0f81e3e4420846ff33eb49b348c525922",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "1cb797063cc0511ce40681b5ec52a067737b57439b287f3240ffa4b8acdacc10",
+          "seed": 1,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 1,
+      "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536"
+    },
+    {
+      "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+      "algorithm_id": "DIGITS:CL-03",
+      "configuration_sha256": "6f9591932a56ffd540276b1ab0224e461067d2028b52264da6a8e344d522f59f",
+      "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+      "dataset_id": "digits",
+      "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+      "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+      "family": "classical_clustering",
+      "method": "GaussianMixture",
+      "observations": [
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "configuration_sha256": "6f9591932a56ffd540276b1ab0224e461067d2028b52264da6a8e344d522f59f",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": false,
+          "mechanism_inactive_reason": "unchanged Gaussian mixture reference",
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.41325720537870797,
+            "iterations": 4,
+            "lower_bound": 34.01880581307727,
+            "warning_count": 0
+          },
+          "output_sha256": "4b47bd4999b47fd81f74c9d2c01eb0ed55d283ee34b1596cd2664e97c055fad7",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "83eed76bd6e124b51f115200e6dc103449bc751ef91f902aeeb69133e91b7a79",
+          "seed": 2,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "ORIGINAL"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "configuration_sha256": "6f9591932a56ffd540276b1ab0224e461067d2028b52264da6a8e344d522f59f",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4356059185243367,
+            "iterations": 4,
+            "lower_bound": 42.88641336686546,
+            "warning_count": 0
+          },
+          "output_sha256": "86f30044dfe62f0e2d37c209d5f76c2ce6bd0c4b8030e40c8bdb32075e094eb1",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "2fd04bbb93b7f8d1e4808c987df5abaa40d55be981d7bcbd4422446b0118a5c5",
+          "seed": 2,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "LM5"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "configuration_sha256": "6f9591932a56ffd540276b1ab0224e461067d2028b52264da6a8e344d522f59f",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4802925109379401,
+            "iterations": 9,
+            "lower_bound": 60.61838445347099,
+            "warning_count": 0
+          },
+          "output_sha256": "4989e8e05892157a923793653dfe2cee77a5a0811821915778a207dd086bc405",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "f6b6888a48f971e1ceb3680c20e8f1d59c25c63ebef6e8b69d36c7f864883d2f",
+          "seed": 2,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "LM10"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "configuration_sha256": "6f9591932a56ffd540276b1ab0224e461067d2028b52264da6a8e344d522f59f",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.30990271474600223,
+            "iterations": 2,
+            "lower_bound": 43.86200971164324,
+            "warning_count": 0
+          },
+          "output_sha256": "d6e5ba4f7dcf1cffc6e606ad77baf284872f19ebcd505fb79c84d9c6705ac6c9",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "ac745e62b8f39811b607ef8b73c28c02023f5432232e0a184984983747f74c86",
+          "seed": 2,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "MOM5"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "configuration_sha256": "6f9591932a56ffd540276b1ab0224e461067d2028b52264da6a8e344d522f59f",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.46442699074736626,
+            "iterations": 2,
+            "lower_bound": 52.72137336356082,
+            "warning_count": 0
+          },
+          "output_sha256": "e09d53684b83edd8ae4b9fee4e8c0fe9919ca17095810f9b61037b218d619905",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "e61f7ce08494c07c217670970d067fbb0bf0a4d591e27c09face61826c74006b",
+          "seed": 2,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "MOM10"
+        },
+        {
+          "adapter_source_sha256": "4f87fcd53e8d767cd976a79024860a0a6799254ecc1926118c8ed4c4f174a8d1",
+          "algorithm_id": "DIGITS:CL-03",
+          "applicability": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          },
+          "configuration_sha256": "6f9591932a56ffd540276b1ab0224e461067d2028b52264da6a8e344d522f59f",
+          "data_sha256": "e1b95becbc03d2175704872873185b37f0b8a98e3b619108298bc8926c043397",
+          "evaluator_data_sha256": "c9f284fa4c6a9143057b72580cd2535295f8c1b07212e81b2cc95929dcb27020",
+          "experiment_id": "gaussian_mixture_real_data_protocol_v1",
+          "mechanism_active": true,
+          "mechanism_inactive_reason": null,
+          "method": "GaussianMixture",
+          "metrics": {
+            "converged": true,
+            "coverage": 1.0,
+            "heldout_ari": 0.4345554902574029,
+            "iterations": 4,
+            "lower_bound": 42.79846410088148,
+            "warning_count": 0
+          },
+          "output_sha256": "6d4fe37781cb4d677b172e1306d1ef0ba0f2287bcc3610523829691b3180f2f5",
+          "reference_implementation": "sklearn.mixture.GaussianMixture",
+          "run_id": "405a25dee591bd3aa8835b39dac9b1618b649a8e840d1d93307d45dd5380df75",
+          "seed": 2,
+          "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+          "status": "executed",
+          "variant": "NAIVE"
+        }
+      ],
+      "schema": 1,
+      "seed": 2,
+      "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536"
+    }
+  ],
+  "schema": 1,
+  "scikit_learn": "1.9.1",
+  "scipy": "1.17.1",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_revision": "13d11067cc7ec5ae1cbcb1762defd11ca60d5536",
+  "status": "real_data_exploratory_pilot_not_confirmatory",
+  "variants": [
+    "ORIGINAL",
+    "LM5",
+    "LM10",
+    "MOM5",
+    "MOM10",
+    "NAIVE"
+  ]
+}

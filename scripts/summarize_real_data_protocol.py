@@ -6,7 +6,7 @@ import csv
 import hashlib
 import json
 import statistics
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,9 +119,10 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
                 f"{attempt['diagnostic']}"
             )
         lines.append("")
-    nonconverged = sum(
-        observation.get("metrics", {}).get("converged") is False
+    nonconverged = Counter(
+        record["method"]
         for record in payload["records"] for observation in record["observations"]
+        if observation.get("metrics", {}).get("converged") is False
     )
     iteration_limited = sum(
         observation.get("metrics", {}).get("hit_iteration_limit") is True
@@ -134,7 +135,9 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
         if observation.get("metrics", {}).get("reconstruction_mse", 0) > 1e6
     ]
     lines.extend(["## Execution quality flags", ""])
-    lines.append(f"- FastICA non-convergence flags: {nonconverged} observations.")
+    nonconvergence_text = (", ".join(f"{method}: {count}" for method, count in sorted(nonconverged.items()))
+                           if nonconverged else "none")
+    lines.append(f"- Estimator non-convergence flags by method: {nonconvergence_text}.")
     lines.append(f"- MLP iteration-limit flags: {iteration_limited} observations.")
     if extreme_reconstruction:
         examples = ", ".join(

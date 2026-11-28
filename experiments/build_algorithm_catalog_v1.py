@@ -97,6 +97,7 @@ REAL_DATA_ALGORITHM_IDS = {
     "KernelDensity": "DE-01",
     "MLPRegressor_autoencoder": "DL-06",
 }
+GMM_REAL_DATA_ALGORITHM_ID = "CL-03"
 
 
 def build_catalog() -> dict:
@@ -116,6 +117,11 @@ def build_catalog() -> dict:
     real_methods = {row["method"] for row in real_payload["methods"]}
     assert real_methods == set(REAL_DATA_ALGORITHM_IDS)
     assert real_manifest["variant_observation_count"] == 252
+    gmm_manifest_path = ROOT / "docs/evidence/gmm-real-v1/manifest.json"
+    gmm_manifest = json.loads(gmm_manifest_path.read_text())
+    gmm_payload = json.loads((ROOT / gmm_manifest["result_path"]).read_text())
+    assert {item["method"] for item in gmm_payload["methods"]} == {"GaussianMixture"}
+    assert gmm_manifest["variant_observation_count"] == 36
     rows = []
     for (identifier, domain, family, name, reference, applicability, rationale,
          condition, pilot_name) in METHODS:
@@ -208,6 +214,34 @@ def build_catalog() -> dict:
             "generic pooled higher-order features or fixed density wrapper",
             "FastICA non-convergence and MLP iteration limits are recorded per observation",
         ]))
+    gmm_row = next(row for row in rows if row["algorithm_id"] == GMM_REAL_DATA_ALGORITHM_ID)
+    gmm_row["adapter_status"] = "real_data_pilot_v1"
+    gmm_row["reference_status"] = "named_sklearn_reference_executed_on_two_real_datasets"
+    gmm_row["reference_fidelity"] = "sklearn GaussianMixture full-covariance reference with fixed three-restart configuration"
+    gmm_row["evidence_status"] = "two_dataset_three_seed_exploratory_pilot"
+    gmm_row["variants"]["ORIGINAL"]["status"] = "pilot_executed"
+    gmm_row["limitations"] = [
+        "only Wine and Optdigits, three seeds per dataset",
+        "no hyperparameter search or confirmatory inference",
+        "one-class count is supplied as a predeclared task setting",
+    ]
+    gmm_row["gmm_real_v1"] = {
+        "experiment_id": gmm_manifest["experiment_id"],
+        "status": "exploratory_two_dataset_pilot_executed",
+        "dataset_ids": sorted(gmm_payload["datasets"]),
+        "seed_count": gmm_manifest["seed_count"],
+        "variant_observation_count": gmm_manifest["variant_observation_count"],
+        "manifest_sha256": hashlib.sha256(gmm_manifest_path.read_bytes()).hexdigest(),
+        "adapter_source_sha256": gmm_manifest["adapter_source_sha256"],
+        "nonconverged_observations": sum(
+            observation.get("metrics", {}).get("converged") is False
+            for record in gmm_payload["records"] for observation in record["observations"]
+        ),
+        "variant_applicability": {
+            item["variant"]: item["applicability"]
+            for item in gmm_payload["records"][0]["observations"]
+        },
+    }
     ids = [r["algorithm_id"] for r in rows]
     assert len(rows) >= 45 and len(ids) == len(set(ids))
     assert all(r["variants"]["LM5"]["class"] in CLASSES for r in rows)
@@ -225,6 +259,8 @@ def build_catalog() -> dict:
         "shared_protocol_result_sha256": protocol_manifest["result_sha256"],
         "real_data_protocol_source_revision": real_manifest["source_revision"],
         "real_data_protocol_result_sha256": real_manifest["result_sha256"],
+        "gmm_real_data_source_revision": gmm_manifest["source_revision"],
+        "gmm_real_data_result_sha256": gmm_manifest["result_sha256"],
         "applicability_classes": sorted(CLASSES),
         "control_policy": {
             "MOM5_MOM10": "ordinary power-moment analogues; train-fitted, separately reported controls",
@@ -239,9 +275,12 @@ def build_catalog() -> dict:
             "real_data_protocol_adapters": len(REAL_DATA_ALGORITHM_IDS),
             "real_data_protocol_datasets": real_manifest["dataset_count"],
             "real_data_protocol_variant_observations": real_manifest["variant_observation_count"],
+            "gmm_real_data_adapters": 1,
+            "gmm_real_data_variant_observations": gmm_manifest["variant_observation_count"],
             "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
             "shared_protocol_manifest_sha256": hashlib.sha256(protocol_manifest_path.read_bytes()).hexdigest(),
             "real_data_protocol_manifest_sha256": real_manifest_sha,
+            "gmm_real_data_manifest_sha256": hashlib.sha256(gmm_manifest_path.read_bytes()).hexdigest(),
             "not_claimed": ["broad reference reproduction", "general external-domain validation", "publication-level results"],
         },
         "algorithms": rows,

@@ -22,7 +22,7 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
              if row["adapter_status"] == "synthetic_pilot_v1"]
     planned = [row for row in catalog["algorithms"] if row["adapter_status"] == "planned"]
     assert len(pilot) == 9
-    assert len(planned) == 51
+    assert len(planned) == 50
     assert all(row["evidence_status"] == "not_run" for row in planned)
     shared = [row for row in catalog["algorithms"] if "shared_protocol_v2" in row]
     assert len(shared) == 8
@@ -32,7 +32,12 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     real = [row for row in catalog["algorithms"] if "real_data_v2" in row]
     assert len(real) == 7
     assert all(row["real_data_v2"]["variant_observation_count"] == 36 for row in real)
+    gmm = next(row for row in catalog["algorithms"] if row["algorithm_id"] == "CL-03")
+    assert gmm["adapter_status"] == "real_data_pilot_v1"
+    assert gmm["gmm_real_v1"]["variant_observation_count"] == 36
+    assert gmm["gmm_real_v1"]["nonconverged_observations"] == 0
     assert catalog["implementation_summary"]["real_data_protocol_variant_observations"] == 252
+    assert catalog["implementation_summary"]["gmm_real_data_variant_observations"] == 36
     for row in catalog["algorithms"]:
         for variant in ("LM5", "LM10", "MOM5", "MOM10", "NAIVE"):
             assert row["variants"][variant]["class"] in builder.CLASSES
