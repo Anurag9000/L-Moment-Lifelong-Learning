@@ -4,7 +4,7 @@
   "scope": "bounded first-pass candidate catalog; not an exhaustive enumeration of all ML methods",
   "pilot_source_revision": "4dfb21f2da4200493f85e1415d33c7e0dbb5816f",
   "pilot_manifest_sha256": "76185ea96ff2d96fbfb18d823efa4ee6e16476fb571ba5d3f8afdb8c6dcf774b",
-  "candidate_algorithm_count": 65,
+  "candidate_algorithm_count": 66,
   "domain_count": 10,
   "domains": [
     "anomaly_detection",
@@ -44,6 +44,8 @@
   "fuzzy_cmeans_result_sha256": "feae53ae7b175cd5b7f49979a520d658ec3894430cb60f7ca61a6e9bb3f2ffa7",
   "fuzzy_cmeans_multistart_source_revision": "5ce20e730cb5c298b11a6cb96cb06fe4497cd0e7",
   "fuzzy_cmeans_multistart_result_sha256": "a693e30c464758e28f7942ba370dea824dd278a5d1b642f552de1e7bde5e6742",
+  "fuzzy_cmeans_pp_source_revision": "e03b0479e59a7d38892f05d8afa44d49e3af244f",
+  "fuzzy_cmeans_pp_result_sha256": "003c4b93827077f6f0582d26383b97b2a6efb30306b478a5f527f24cc40a75eb",
   "applicability_classes": [
     "augment",
     "control",
@@ -85,6 +87,7 @@
     "fuzzy_cmeans_adapters": 1,
     "fuzzy_cmeans_variant_observations": 36,
     "fuzzy_cmeans_multistart_variant_observations": 36,
+    "fuzzy_cmeans_pp_variant_observations": 36,
     "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
     "shared_protocol_manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8",
     "real_data_protocol_manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
@@ -99,6 +102,7 @@
     "clarans_manifest_sha256": "efc7b7f88e783696cd8f79f94f2ffbf96b9d1e23538dcd6539d2ef4af0267221",
     "fuzzy_cmeans_manifest_sha256": "31819cc50e37c07e03813e178856a855ca99e3bff65a58430151e4e6f134b87e",
     "fuzzy_cmeans_multistart_manifest_sha256": "0bddbce5f981202e7f1c4b142a9a6828e57ba642a0b46afd94c964088d4e0b2a",
+    "fuzzy_cmeans_pp_manifest_sha256": "9584850ca0dce520dae49778160dad180407b7e4dd61f3f38e58bdae24998173",
     "not_claimed": [
       "broad reference reproduction",
       "general external-domain validation",
@@ -1246,6 +1250,87 @@
           "configured_clusters": 10,
           "fuzzy_partition_coefficient_mean": 0.1,
           "interpretation": "five starts do not resolve degenerate fuzzy memberships; do not interpret hard-label metrics as successful ten-cluster output",
+          "optdigits_all_variants_near_uniform_membership": true,
+          "partition_entropy_mean": 2.302585092994046
+        }
+      }
+    },
+    {
+      "algorithm_id": "CL-15",
+      "domain": "classical_ml",
+      "task_family": "clustering",
+      "algorithm": "Fuzzy C-means++",
+      "original_reference": "K-means++-seeded Fuzzy C-means; Stetco, Zeng, and Keane (2015), doi:10.1016/j.eswa.2015.05.014",
+      "reference_status": "custom_kmeans_pp_seeded_fuzzy_cmeans_executed",
+      "reference_fidelity": "K-means++ observation seeding followed by standard fuzzy membership and weighted-centroid updates; custom implementation informed by Stetco et al. (2015)",
+      "adapter_status": "real_data_fuzzy_cmeans_pp_pilot_v1",
+      "pilot_experiment": null,
+      "pilot_method": null,
+      "variants": {
+        "ORIGINAL": {
+          "class": "reference",
+          "status": "pilot_executed"
+        },
+        "LM5": {
+          "class": "augment",
+          "rationale": "Preserve K-means++ center seeding followed by the fuzzy objective; moments modify only train-fitted input geometry.",
+          "input_condition": "numeric feature vectors and known cluster count"
+        },
+        "LM10": {
+          "class": "augment",
+          "rationale": "Preserve K-means++ center seeding followed by the fuzzy objective; moments modify only train-fitted input geometry.",
+          "input_condition": "numeric feature vectors and known cluster count"
+        },
+        "MOM5": {
+          "class": "control",
+          "rationale": "ordinary raw-moment analogue; fit on training data only"
+        },
+        "MOM10": {
+          "class": "control",
+          "rationale": "ordinary raw-moment analogue; fit on training data only"
+        },
+        "NAIVE": {
+          "class": "control",
+          "rationale": "declared naive statistic replacement/feature power control"
+        }
+      },
+      "evidence_status": "two_dataset_three_seed_exploratory_pilot_with_optdigits_degeneracy",
+      "limitations": [
+        "adapter absent",
+        "dependency and version not pinned",
+        "no empirical result",
+        "only Wine and Optdigits with three splits and one K-means++ initialization",
+        "all Optdigits variants still converged to near-uniform memberships and did not yield a meaningful ten-cluster partition",
+        "custom implementation follows the published initialization idea but is not the authors' software reproduction",
+        "the matched LM and MOM feature geometry changes the distance space",
+        "exploratory outcomes only; no confirmatory inference"
+      ],
+      "fuzzy_cmeans_pp_real_v1": {
+        "experiment_id": "fuzzy_cmeans_pp_realdata_v1",
+        "status": "two_dataset_three_seed_exploratory_pilot_not_confirmatory",
+        "source_revision": "e03b0479e59a7d38892f05d8afa44d49e3af244f",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "9584850ca0dce520dae49778160dad180407b7e4dd61f3f38e58bdae24998173",
+        "adapter_source_sha256": "619ad550237ef320af3514bc7dccd81129a72b5f002412b5e586ad45b24e8506",
+        "initialization": "K-means++ sample seeding then standard FCM membership update",
+        "prior_art_citation": "Stetco, Zeng, and Keane (2015), doi:10.1016/j.eswa.2015.05.014",
+        "derived_quality_audit": {
+          "argmax_estimated_cluster_count_means": {
+            "LM10": 6.0,
+            "LM5": 6.666666666666667,
+            "MOM10": 6.666666666666667,
+            "MOM5": 6.333333333333333,
+            "NAIVE": 6.666666666666667,
+            "ORIGINAL": 6.0
+          },
+          "configured_clusters": 10,
+          "fuzzy_partition_coefficient_mean": 0.1,
+          "interpretation": "K-means++ initialization did not resolve the uniform-membership failure; hard-label clustering metrics are not evidence of a valid ten-cluster solution",
           "optdigits_all_variants_near_uniform_membership": true,
           "partition_entropy_mean": 2.302585092994046
         }

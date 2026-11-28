@@ -67,7 +67,7 @@ To enumerate immutable paired-seed smoke jobs, use `lmoment-sweep --studies E01 
 See [research plan](docs/RESEARCH_PLAN.md) for mechanism-by-mechanism completion criteria and the [limitations ledger](docs/IMPLEMENTATION_STATUS.md) for truthful current support.
 
 The [cross-domain algorithm catalog v1](docs/CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md)
-tracks 65 candidate methods across 10 domains. The legacy v1 pilot covers nine
+tracks 66 candidate methods across 10 domains. The legacy v1 pilot covers nine
 methods; the shared-protocol pilot covers eight methods, including one newly
 catalogued MLPRegressor autoencoder. The real-data pilots cover seven methods
 plus a separate GaussianMixture run. Page-Hinkley and ADWIN now have a
@@ -96,8 +96,10 @@ randomized-search results, hashes, and limitations.
 Fuzzy C-means adds 36 cells; its Optdigits memberships collapsed to uniform
 assignments, which are recorded as failed clustering outputs in the
 [FCM report](docs/evidence/fuzzy-cmeans-real-v1/REPORT.md).
-The matched five-start follow-up used training objective selection, but the
+The matched five-start follow-up used training-objective selection, but the
 Optdigits memberships remained uniform; see the [multi-start report](docs/evidence/fuzzy-cmeans-multistart-real-v1/REPORT.md).
+Fuzzy C-means++ adds a separate 36-cell K-means++ initialization comparison;
+it also retained near-uniform Optdigits memberships ([report](docs/evidence/fuzzy-cmeans-pp-real-v1/REPORT.md)).
 The v2 report is retained as the superseded tie-order audit; its 36 output
 hashes match v3.
 The seven-method real-data protocol v2 pilot adds Wine and official UCI

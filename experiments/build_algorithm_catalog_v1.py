@@ -27,6 +27,7 @@ METHODS = [
     ("CL-12", "classical_ml", "clustering", "CLARA", "custom sampled PAM candidate generation with full-training-set scoring; Kaufman and Rousseeuw (1990), ch. 3", "augment", "Preserve sampled medoid search and full-data candidate scoring; fit any moment feature geometry on training data only.", "numeric feature vectors; sampled PAM candidate sets", None),
     ("CL-13", "classical_ml", "clustering", "CLARANS", "custom randomized medoid-neighbor search; Ng and Han (1994), section 3.2", "augment", "Preserve randomized one-medoid/one-nonmedoid search and sum-of-dissimilarities objective; fit feature geometry on training data only.", "numeric feature vectors with medoid partition objective", None),
     ("CL-14", "classical_ml", "clustering", "Fuzzy C-means", "custom Bezdek-style fuzzy squared-error objective and alternating updates; Bezdek (1981), doi:10.1007/978-1-4757-0450-1", "augment", "Preserve fuzzy membership and weighted-centroid updates; test moments only as train-fitted input augmentation.", "numeric feature vectors and known cluster count", None),
+    ("CL-15", "classical_ml", "clustering", "Fuzzy C-means++", "K-means++-seeded Fuzzy C-means; Stetco, Zeng, and Keane (2015), doi:10.1016/j.eswa.2015.05.014", "augment", "Preserve K-means++ center seeding followed by the fuzzy objective; moments modify only train-fitted input geometry.", "numeric feature vectors and known cluster count", None),
     ("DR-01", "representation", "dimensionality_reduction", "PCA", "sklearn.decomposition.PCA", "wrapper", "L-moments may rank or select a PCA representation; the covariance-eigenvector reference remains unchanged.", "numeric feature vectors", "PCA"),
     ("DR-02", "representation", "dimensionality_reduction", "FastICA", "sklearn.decomposition.FastICA", "wrapper", "L-moments may select components or score held-out projections; do not replace the ICA objective silently.", "numeric feature vectors", "FastICA"),
     ("DR-03", "representation", "dimensionality_reduction", "KernelPCA", "sklearn.decomposition.KernelPCA", "wrapper", "Use L-moments only for declared component selection or downstream features; preserve the kernel eigensystem.", "numeric feature vectors and fixed kernel", None),
@@ -118,6 +119,7 @@ PAM_REAL_DATA_ALGORITHM_ID = "CL-11"
 CLARA_REAL_DATA_ALGORITHM_ID = "CL-12"
 CLARANS_REAL_DATA_ALGORITHM_ID = "CL-13"
 FUZZY_CMEANS_REAL_DATA_ALGORITHM_ID = "CL-14"
+FUZZY_CMEANS_PP_REAL_DATA_ALGORITHM_ID = "CL-15"
 
 
 def build_catalog() -> dict:
@@ -307,6 +309,36 @@ def build_catalog() -> dict:
     assert all(abs(item["metrics"]["fuzzy_partition_coefficient"] - 0.1) < 1e-8
                and abs(item["metrics"]["partition_entropy"] - math.log(10)) < 1e-8
                for item in multi_digits)
+    fcm_pp_manifest_path = ROOT / "docs/evidence/fuzzy-cmeans-pp-real-v1/manifest.json"
+    fcm_pp_manifest = json.loads(fcm_pp_manifest_path.read_text())
+    fcm_pp_payload = json.loads((ROOT / fcm_pp_manifest["result_path"]).read_text())
+    assert hashlib.sha256((ROOT / fcm_pp_manifest["result_path"]).read_bytes()).hexdigest() == fcm_pp_manifest["result_sha256"]
+    assert fcm_pp_payload["source_revision"] == fcm_pp_manifest["source_revision"]
+    for key in ("summary", "report"):
+        artifact = ROOT / fcm_pp_manifest[f"{key}_path"]
+        assert hashlib.sha256(artifact.read_bytes()).hexdigest() == fcm_pp_manifest[f"{key}_sha256"]
+    assert {item["method"] for item in fcm_pp_payload["methods"]} == {"FuzzyCMeansPlusPlus"}
+    assert fcm_pp_manifest["variant_observation_count"] == 36
+    assert len(fcm_pp_payload["records"]) == 6
+    fcm_pp_run_ids = set()
+    for record in fcm_pp_payload["records"]:
+        observations = record["observations"]
+        assert {item["variant"] for item in observations} == expected_pam_variants
+        for observation in observations:
+            assert observation["status"] == "executed"
+            assert observation["run_id"] not in fcm_pp_run_ids
+            fcm_pp_run_ids.add(observation["run_id"])
+            metrics = observation["metrics"]
+            assert observation["mechanism_active"] is (observation["variant"] != "ORIGINAL")
+            assert metrics["coverage"] == 1.0 and metrics["converged"] is True
+            assert metrics["prequential_status"] == "not_applicable"
+            assert metrics["configuration_comparable"] is True
+    pp_digits = [observation for record in fcm_pp_payload["records"]
+                 if record["dataset_id"] == "digits" for observation in record["observations"]]
+    assert len(pp_digits) == 18
+    assert all(abs(item["metrics"]["fuzzy_partition_coefficient"] - 0.1) < 1e-8
+               and abs(item["metrics"]["partition_entropy"] - math.log(10)) < 1e-8
+               for item in pp_digits)
     pam_v2_manifest = json.loads(
         (ROOT / "docs/evidence/kmedoids-pam-real-v2/manifest.json").read_text())
     assert pam_v2_manifest["audit_status"] == "superseded_for_exact_upstream_tie_order_conformance"
@@ -734,6 +766,36 @@ def build_catalog() -> dict:
         "selection_protocol": fcm_multi_manifest["selection_protocol"],
         "derived_quality_audit": fcm_multi_manifest["derived_quality_audit"],
     }
+    fcm_pp_manifest_sha = hashlib.sha256(fcm_pp_manifest_path.read_bytes()).hexdigest()
+    fcm_pp_row = next(item for item in rows if item["algorithm_id"] == FUZZY_CMEANS_PP_REAL_DATA_ALGORITHM_ID)
+    fcm_pp_row["adapter_status"] = "real_data_fuzzy_cmeans_pp_pilot_v1"
+    fcm_pp_row["reference_status"] = "custom_kmeans_pp_seeded_fuzzy_cmeans_executed"
+    fcm_pp_row["reference_fidelity"] = (
+        "K-means++ observation seeding followed by standard fuzzy membership and weighted-centroid updates; "
+        "custom implementation informed by Stetco et al. (2015)"
+    )
+    fcm_pp_row["evidence_status"] = "two_dataset_three_seed_exploratory_pilot_with_optdigits_degeneracy"
+    fcm_pp_row["variants"]["ORIGINAL"]["status"] = "pilot_executed"
+    fcm_pp_row["fuzzy_cmeans_pp_real_v1"] = {
+        "experiment_id": fcm_pp_manifest["experiment_id"],
+        "status": fcm_pp_manifest["status"],
+        "source_revision": fcm_pp_manifest["source_revision"],
+        "dataset_ids": sorted(fcm_pp_payload["datasets"]),
+        "seed_count": fcm_pp_manifest["seed_count"],
+        "variant_observation_count": fcm_pp_manifest["variant_observation_count"],
+        "manifest_sha256": fcm_pp_manifest_sha,
+        "adapter_source_sha256": fcm_pp_manifest["adapter_source_sha256"],
+        "initialization": "K-means++ sample seeding then standard FCM membership update",
+        "prior_art_citation": "Stetco, Zeng, and Keane (2015), doi:10.1016/j.eswa.2015.05.014",
+        "derived_quality_audit": fcm_pp_manifest["derived_quality_audit"],
+    }
+    fcm_pp_row["limitations"] = list(dict.fromkeys(fcm_pp_row["limitations"] + [
+        "only Wine and Optdigits with three splits and one K-means++ initialization",
+        "all Optdigits variants still converged to near-uniform memberships and did not yield a meaningful ten-cluster partition",
+        "custom implementation follows the published initialization idea but is not the authors' software reproduction",
+        "the matched LM and MOM feature geometry changes the distance space",
+        "exploratory outcomes only; no confirmatory inference",
+    ]))
     ids = [r["algorithm_id"] for r in rows]
     assert len(rows) >= 45 and len(ids) == len(set(ids))
     assert all(r["variants"]["LM5"]["class"] in CLASSES for r in rows)
@@ -773,6 +835,8 @@ def build_catalog() -> dict:
         "fuzzy_cmeans_result_sha256": fcm_manifest["result_sha256"],
         "fuzzy_cmeans_multistart_source_revision": fcm_multi_manifest["source_revision"],
         "fuzzy_cmeans_multistart_result_sha256": fcm_multi_manifest["result_sha256"],
+        "fuzzy_cmeans_pp_source_revision": fcm_pp_manifest["source_revision"],
+        "fuzzy_cmeans_pp_result_sha256": fcm_pp_manifest["result_sha256"],
         "applicability_classes": sorted(CLASSES),
         "control_policy": {
             "MOM5_MOM10": "ordinary power-moment analogues; train-fitted, separately reported controls",
@@ -808,6 +872,7 @@ def build_catalog() -> dict:
             "fuzzy_cmeans_adapters": 1,
             "fuzzy_cmeans_variant_observations": fcm_manifest["variant_observation_count"],
             "fuzzy_cmeans_multistart_variant_observations": fcm_multi_manifest["variant_observation_count"],
+            "fuzzy_cmeans_pp_variant_observations": fcm_pp_manifest["variant_observation_count"],
             "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
             "shared_protocol_manifest_sha256": hashlib.sha256(protocol_manifest_path.read_bytes()).hexdigest(),
             "real_data_protocol_manifest_sha256": real_manifest_sha,
@@ -822,6 +887,7 @@ def build_catalog() -> dict:
             "clarans_manifest_sha256": clarans_manifest_sha,
             "fuzzy_cmeans_manifest_sha256": fcm_manifest_sha,
             "fuzzy_cmeans_multistart_manifest_sha256": fcm_multi_manifest_sha,
+            "fuzzy_cmeans_pp_manifest_sha256": fcm_pp_manifest_sha,
             "not_claimed": ["broad reference reproduction", "general external-domain validation", "publication-level results"],
         },
         "algorithms": rows,

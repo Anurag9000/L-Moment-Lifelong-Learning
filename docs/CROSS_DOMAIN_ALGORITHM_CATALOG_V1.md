@@ -6,7 +6,7 @@ Regenerate it with `python experiments/build_algorithm_catalog_v1.py`.
 
 ## Scope and status
 
-This first-pass index now names **65 candidate methods across 10 domains**. It is a
+This first-pass index now names **66 candidate methods across 10 domains**. It is a
 bounded working catalog, not a claim that every machine-learning algorithm has
 been enumerated. It is separate from `experiments/research_families.json`, whose
 141 rows are research scenarios rather than reference algorithms.
@@ -134,6 +134,15 @@ A matched five-initialization follow-up selected only by training objective;
 it did not resolve the Optdigits collapse. The failed initial report attempt
 and the corrected run are both preserved. See the
 [`multi-start report`](evidence/fuzzy-cmeans-multistart-real-v1/REPORT.md).
+
+Fuzzy C-means++ (CL-15) is separately cataloged because K-means++ sample
+seeding changes the FCM initialization algorithm. Its Wine/Optdigits pilot has
+three splits and all six variants (36 cells). K-means++ seeding also failed to
+resolve the Optdigits near-uniform memberships; the mean hard-label estimate
+remained well below ten clusters. This is a negative result for the tested
+initialization and data representation, not a reproduction of Stetco et al.'s
+original software. See the
+[`Fuzzy C-means++ report`](evidence/fuzzy-cmeans-pp-real-v1/REPORT.md).
 
 The remaining 44 rows are candidate adapter contracts. Their reference API
 identifies the intended original baseline; it does not assert that the

@@ -1,0 +1,50 @@
+{
+  "adapter_source_sha256": "619ad550237ef320af3514bc7dccd81129a72b5f002412b5e586ad45b24e8506",
+  "dataset_count": 2,
+  "derived_quality_audit": {
+    "argmax_estimated_cluster_count_means": {
+      "LM10": 6.0,
+      "LM5": 6.666666666666667,
+      "MOM10": 6.666666666666667,
+      "MOM5": 6.333333333333333,
+      "NAIVE": 6.666666666666667,
+      "ORIGINAL": 6.0
+    },
+    "configured_clusters": 10,
+    "fuzzy_partition_coefficient_mean": 0.1,
+    "interpretation": "K-means++ initialization did not resolve the uniform-membership failure; hard-label clustering metrics are not evidence of a valid ten-cluster solution",
+    "optdigits_all_variants_near_uniform_membership": true,
+    "partition_entropy_mean": 2.302585092994046
+  },
+  "execution_resources": {
+    "device": "CPU",
+    "gpu_used": false,
+    "logical_cpu_count": 20,
+    "process_peak_rss_kib": 444940
+  },
+  "experiment_id": "fuzzy_cmeans_pp_realdata_v1",
+  "logical_run_count": 36,
+  "method_count": 1,
+  "not_applicable_count": 0,
+  "reference_fidelity": {
+    "citation": "Stetco, Zeng, Keane (2015), doi:10.1016/j.eswa.2015.05.014",
+    "implementation": "custom implementation, not original software reproduction",
+    "method": "Fuzzy C-means++ K-means++-seeded FCM"
+  },
+  "report_bytes": 30193,
+  "report_path": "docs/evidence/fuzzy-cmeans-pp-real-v1/REPORT.md",
+  "report_sha256": "5f2c42fa63052954b17c3a408088b192f33d167d3523bf8d55310c791985bd6c",
+  "result_bytes": 125156,
+  "result_path": "results/fuzzy_cmeans_pp_realdata_v1/protocol_runs.json",
+  "result_sha256": "003c4b93827077f6f0582d26383b97b2a6efb30306b478a5f527f24cc40a75eb",
+  "seed_count": 3,
+  "source_revision": "e03b0479e59a7d38892f05d8afa44d49e3af244f",
+  "started_unix": 1795885505.7668123,
+  "status": "two_dataset_three_seed_exploratory_pilot_not_confirmatory",
+  "summary_bytes": 35869,
+  "summary_path": "docs/evidence/fuzzy-cmeans-pp-real-v1/summary.csv",
+  "summary_sha256": "8147da2af6c14fd02097e8df56dcca5e27ecf1c89a594d3e65e371ccb81e68b7",
+  "summary_source_path": "scripts/summarize_real_data_protocol.py",
+  "summary_source_sha256": "03dbc953515772db9fd982f8094d531639175f5055c3a69ef8748d1f63cf0e88",
+  "variant_observation_count": 36
+}
