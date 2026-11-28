@@ -204,6 +204,12 @@ The catalog therefore does not force every method to run every variant.
 The catalog can grow additively. A planned row is not evidence of an adapter,
 test, smoke run, full execution, or empirical result.
 
+Large checkpoints, feature caches, and intermediate arrays follow the
+[artifact storage policy](ARTIFACT_STORAGE_POLICY.md); compact metrics,
+manifests, checksums, and reports remain reviewable in Git. The historical
+STL-10 snapshot is preserved in its existing commit and is not rewritten by
+this policy.
+
 ## Shared adapter record contract
 
 `lmoment_lifelong.benchmark_protocol.run_adapter` now provides the common

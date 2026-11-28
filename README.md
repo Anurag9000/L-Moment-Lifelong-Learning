@@ -66,6 +66,10 @@ To enumerate immutable paired-seed smoke jobs, use `lmoment-sweep --studies E01 
 
 See [research plan](docs/RESEARCH_PLAN.md) for mechanism-by-mechanism completion criteria and the [limitations ledger](docs/IMPLEMENTATION_STATUS.md) for truthful current support.
 
+The [artifact storage policy](docs/ARTIFACT_STORAGE_POLICY.md) defines future
+large-output retention and transfer. The historical STL-10 snapshot stays in
+Git; no history rewrite or external migration is implied.
+
 The [cross-domain algorithm catalog v1](docs/CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md)
 tracks 66 candidate methods across 10 domains. The legacy v1 pilot covers nine
 methods; the shared-protocol pilot covers eight methods, including one newly
