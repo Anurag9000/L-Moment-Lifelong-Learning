@@ -3,6 +3,7 @@ import pytest
 
 from lmoment_lifelong.clara import CLARA
 from lmoment_lifelong.clarans import CLARANS
+from lmoment_lifelong.fuzzy_cmeans import FuzzyCMeans
 from lmoment_lifelong.medoids import PAM
 
 
@@ -170,3 +171,27 @@ def test_clarans_default_parameter_follows_paper_recommendation_and_caps_graph()
     result = CLARANS(2, random_state=1).fit(x)
     assert result.max_neighbors_ == min(2 * 8, max(250, int(np.ceil(0.0125 * 16))))
     assert result.local_minima_ == 2
+
+
+def test_fuzzy_cmeans_membership_and_center_updates_match_definition():
+    x = np.array([[-3.0], [-2.0], [2.0], [3.0]])
+    model = FuzzyCMeans(2, fuzzifier=2, max_iter=300, tolerance=1e-10,
+                        random_state=4).fit(x)
+    memberships = model.membership_
+    assert memberships.shape == (4, 2)
+    np.testing.assert_allclose(memberships.sum(axis=1), 1.0, atol=1e-12)
+    expected_centers = (memberships**2).T @ x / (memberships**2).sum(axis=0)[:, None]
+    np.testing.assert_allclose(model.cluster_centers_, expected_centers, atol=1e-12)
+    expected_objective = np.sum(
+        memberships**2 * np.linalg.norm(x[:, None, :] - model.cluster_centers_[None, :, :],
+                                        axis=2)**2
+    )
+    assert model.objective_ == pytest.approx(expected_objective)
+    assert model.converged_
+    np.testing.assert_allclose(model.predict_proba(x), memberships, atol=1e-8)
+
+
+def test_fuzzy_cmeans_exact_zero_distances_split_membership_equally():
+    membership = FuzzyCMeans._memberships(np.array([[0.0, 0.0, 2.0], [1.0, 2.0, 4.0]]), 2)
+    np.testing.assert_allclose(membership[0], [0.5, 0.5, 0.0])
+    np.testing.assert_allclose(membership.sum(axis=1), 1.0)
