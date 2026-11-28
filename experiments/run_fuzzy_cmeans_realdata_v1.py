@@ -80,11 +80,12 @@ def _runner(data, seed, configuration, variants):
 def _scorer(variant, output, evaluator):
     predictions = np.asarray(output["predictions"], dtype=int)
     labels = np.asarray(evaluator["test_labels"], dtype=int)
+    n_clusters = int(np.asarray(output["membership"]).shape[1])
     report = discovery_report(
         labels, predictions, streaming=False, mechanism_active=variant != "ORIGINAL",
         mechanism_reason="unchanged fuzzy C-means reference" if variant == "ORIGINAL" else None,
-        config={"n_clusters": evaluator["n_clusters"], "fuzzifier": 2.0, "max_iter": 300},
-        baseline_config={"n_clusters": evaluator["n_clusters"], "fuzzifier": 2.0, "max_iter": 300},
+        config={"n_clusters": n_clusters, "fuzzifier": 2.0, "max_iter": 300},
+        baseline_config={"n_clusters": n_clusters, "fuzzifier": 2.0, "max_iter": 300},
     )
     membership = np.asarray(output["membership"], dtype=float)
     return {
