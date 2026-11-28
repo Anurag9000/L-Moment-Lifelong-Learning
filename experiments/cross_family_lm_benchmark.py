@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.metadata
 import json
 import platform
 import sys
@@ -17,6 +18,7 @@ import time
 from pathlib import Path
 
 import numpy as np
+import scipy
 import sklearn
 from sklearn.cluster import KMeans
 from sklearn.datasets import make_blobs, make_moons
@@ -330,7 +332,8 @@ def main(argv=None):
         "git_commit": __import__("subprocess").check_output(
             ["git", "rev-parse", "HEAD"], text=True).strip(),
         "python": sys.version, "platform": platform.platform(), "numpy": np.__version__,
-        "scikit_learn": sklearn.__version__, "seeds": args.seeds,
+        "scipy": scipy.__version__, "scikit_learn": sklearn.__version__,
+        "torch": importlib.metadata.version("torch"), "seeds": args.seeds,
         "variants": list(VARIANTS),
         "limitations": [
             "synthetic generated datasets only; no external benchmark datasets",
