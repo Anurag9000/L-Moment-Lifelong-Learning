@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 from lmoment_lifelong.clara import CLARA
+from lmoment_lifelong.clarans import CLARANS
 from lmoment_lifelong.medoids import PAM
 
 
@@ -146,3 +147,26 @@ def test_clara_uses_deterministic_subsamples_and_scores_full_training_set():
 def test_clara_rejects_invalid_sample_configuration():
     with pytest.raises(ValueError, match="at least n_clusters"):
         CLARA(3, n_sampling=2)
+
+
+def test_clarans_is_reproducible_and_scores_all_training_rows():
+    rng = np.random.default_rng(101)
+    x = np.r_[rng.normal(-3, 0.35, size=(12, 2)),
+              rng.normal(3, 0.35, size=(12, 2))]
+    first = CLARANS(2, num_local=3, max_neighbors=40, random_state=7).fit(x)
+    second = CLARANS(2, num_local=3, max_neighbors=40, random_state=7).fit(x)
+    np.testing.assert_array_equal(first.medoid_indices_, second.medoid_indices_)
+    assert first.inertia_ == pytest.approx(
+        np.linalg.norm(x[:, None, :] - first.medoids_[None, :, :], axis=2)
+        .min(axis=1).sum()
+    )
+    assert first.local_minima_ == 3
+    assert first.neighbors_examined_ >= 3 * first.max_neighbors_
+    np.testing.assert_array_equal(first.predict(x), second.predict(x))
+
+
+def test_clarans_default_parameter_follows_paper_recommendation_and_caps_graph():
+    x = np.arange(10, dtype=float).reshape(-1, 1)
+    result = CLARANS(2, random_state=1).fit(x)
+    assert result.max_neighbors_ == min(2 * 8, max(250, int(np.ceil(0.0125 * 16))))
+    assert result.local_minima_ == 2
