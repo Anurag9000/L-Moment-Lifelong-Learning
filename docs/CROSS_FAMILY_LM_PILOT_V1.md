@@ -43,7 +43,9 @@ score on this pilot does not establish broad empirical benefit or novelty.
 The JSON result contains source SHA-256, Git commit, package versions, fixed
 seed list, per-family configuration and its canonical SHA-256, a
 configuration-comparability flag, per-family metrics, elapsed time and
-limitations. Model hyperparameters are held fixed across variants; the
+limitations. Each record includes the named reference implementation and a
+per-variant `reference`/`augment`/`wrapper`/`core`/`control` applicability
+classification with a rationale. Model hyperparameters are held fixed across variants; the
 representation/statistic change itself is the declared intervention. Preserve
 every run as a new experiment ID; do not edit historical STL-10 records. The pilot
 does not yet satisfy the master goal's catalog breadth (141 planned entries,

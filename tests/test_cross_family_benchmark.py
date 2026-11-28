@@ -8,6 +8,7 @@ _benchmark = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_benchmark)
 MomentAugmenter = _benchmark.MomentAugmenter
 _change = _benchmark._change
+_applicability = _benchmark._applicability
 
 
 def test_moment_augmenters_are_training_fitted_and_have_expected_dimensions():
@@ -26,3 +27,11 @@ def test_change_detection_family_emits_all_frozen_variants():
     rows = _change(7)
     assert {row["variant"] for row in rows} == {"ORIGINAL", "LM5", "LM10", "MOM5", "MOM10"}
     assert all("threshold" in row and "detection_delay" in row for row in rows)
+
+
+def test_applicability_labels_match_the_actual_intervention():
+    assert _applicability("PCA", "ORIGINAL")["class"] == "reference"
+    assert _applicability("PCA", "LM10")["class"] == "augment"
+    assert _applicability("KernelDensity", "LM5")["class"] == "wrapper"
+    assert _applicability("window_statistic_shift", "LM10")["class"] == "core"
+    assert _applicability("KMeans", "MOM10")["class"] == "control"

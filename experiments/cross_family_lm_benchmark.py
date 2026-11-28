@@ -35,6 +35,30 @@ from lmoment_lifelong.statistics import lmoments
 
 VARIANTS = ("ORIGINAL", "LM5", "LM10", "MOM5", "MOM10")
 
+REFERENCE_IMPLEMENTATIONS = {
+    "KMeans": "sklearn.cluster.KMeans",
+    "PCA": "sklearn.decomposition.PCA",
+    "FastICA": "sklearn.decomposition.FastICA",
+    "IsolationForest": "sklearn.ensemble.IsolationForest",
+    "LocalOutlierFactor": "sklearn.neighbors.LocalOutlierFactor(novelty=True)",
+    "window_statistic_shift": "explicit rolling mean/scale reference detector",
+    "KernelDensity": "sklearn.neighbors.KernelDensity(kernel='gaussian')",
+    "MLPClassifier": "sklearn.neural_network.MLPClassifier",
+    "TorchAutoencoder": "fixed PyTorch fully-connected reconstruction network",
+}
+
+
+def _applicability(method, variant):
+    if variant == "ORIGINAL":
+        return {"class": "reference", "rationale": "unmodified reference implementation"}
+    if variant.startswith("MOM"):
+        return {"class": "control", "rationale": "ordinary central-moment counterpart to the LM intervention"}
+    if method == "KernelDensity":
+        return {"class": "wrapper", "rationale": "L-moment shape adjusts the KDE bandwidth; KDE estimator is unchanged"}
+    if method == "window_statistic_shift":
+        return {"class": "core", "rationale": "L-moment signature is the change score itself"}
+    return {"class": "augment", "rationale": "train-fitted L-moment weights define appended input features"}
+
 
 class MomentAugmenter:
     """Append bounded standardized powers weighted by train-set shape moments."""
@@ -306,6 +330,9 @@ def run(seeds):
                       "comparability": "matched method hyperparameters; representation/statistic change is intervention"}
             records.append({"family": family, "method": method, "seed": seed,
                             "metrics": result, "elapsed_seconds": time.monotonic() - start,
+                            "reference_implementation": REFERENCE_IMPLEMENTATIONS[method],
+                            "reference_fidelity": "ORIGINAL branch instantiates the named reference with its declared fixed configuration",
+                            "variant_applicability": {v: _applicability(method, v) for v in VARIANTS},
                             "config": config,
                             "configuration_hash": hashlib.sha256(json.dumps(
                                 config, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
