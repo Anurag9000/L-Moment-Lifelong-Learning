@@ -88,6 +88,13 @@ single 100,000-sample seeded draw with an absolute `0.003` Monte Carlo
 tolerance. Both complement the exact unbiased-subset reference tests for L5
 and L10; they are statistical correctness checks rather than model results.
 
+DBSCAN (catalog CL-06) has a tested real-data adapter implementation for the
+Wine/Optdigits protocol. It preserves sklearn's training estimator and uses a
+predeclared label-free epsilon calibration plus a nearest-core held-out
+assignment extension. The extension test confirms abstention outside fitted
+epsilon. Production runs and result validation are still pending; the adapter
+does not yet count as empirical evidence.
+
 ## Cross-domain research status update — 2026-11-29
 
 The separate cross-domain census now names 66 candidate methods across 10

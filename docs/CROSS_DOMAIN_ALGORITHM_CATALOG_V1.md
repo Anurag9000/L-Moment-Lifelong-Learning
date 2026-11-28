@@ -66,6 +66,15 @@ score. It covers KMeans, MiniBatchKMeans, GaussianMixture, and Birch on both
 datasets and all three seeds (144 observations). See
 [`docs/evidence/clustering-discovery-reporting-v1/REPORT.md`](evidence/clustering-discovery-reporting-v1/REPORT.md).
 
+DBSCAN (CL-06) now has a separate real-data adapter contract. The named
+scikit-learn estimator is fitted on training features with a label-free
+training-only fifth-neighbor epsilon rule; a declared nearest-core extension
+assigns held-out samples or abstains. Noise coverage, full mapped accuracy,
+covered accuracy, ARI/NMI, activation, and configuration comparability are
+mandatory. This is a planned exploratory run until its versioned result and
+checksums are recorded; the nearest-core rule is an adapter and is not part of
+the sklearn DBSCAN API.
+
 The normal-only anomaly pilot adds proper novelty-detection runs for
 IsolationForest, LocalOutlierFactor, OneClassSVM, and EllipticEnvelope (144
 observations across two datasets, three seeds, and six variants). Training
