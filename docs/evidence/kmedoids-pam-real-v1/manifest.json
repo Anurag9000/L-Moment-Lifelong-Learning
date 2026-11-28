@@ -1,0 +1,55 @@
+{
+  "adapter_source_sha256": "c9b293da48e6d933ecd3a2115983ef9467d4c8e6d8c87822f512c7a58ac32408",
+  "attempt_audit": {
+    "aggregate_source_bundle_sha256": "c9b293da48e6d933ecd3a2115983ef9467d4c8e6d8c87822f512c7a58ac32408",
+    "base_source_revision": "97effa8dd1b4cc3aaa5b85942d885b563824d87f",
+    "reason": "Runner was invoked with --help before a CLI parser existed, so it executed while the implementation files were uncommitted. The exact source bundle is preserved and its aggregate hash matches the run receipt; source_revision identifies the base commit only.",
+    "reproduction_source_bundle": [
+      {
+        "bytes": 9968,
+        "repository_path": "experiments/run_kmedoids_realdata_v1.py",
+        "sha256": "a67dd663a2a2e4ed14ca56d052f0d1582f4991dd71c967261b49658cd76f9ede",
+        "snapshot_path": "docs/evidence/kmedoids-pam-real-v1/source_snapshot/run_kmedoids_realdata_v1.py"
+      },
+      {
+        "bytes": 28321,
+        "repository_path": "experiments/run_real_data_protocol_v3.py",
+        "sha256": "d2fd0bcfaca678e46eec4f754b87b771a062f26956eb8b9b5b42edc61adcfb30",
+        "snapshot_path": "docs/evidence/kmedoids-pam-real-v1/source_snapshot/run_real_data_protocol_v3.py"
+      },
+      {
+        "bytes": 4428,
+        "repository_path": "src/lmoment_lifelong/medoids.py",
+        "sha256": "a5d3a9fa064623e1b3db676e0fb25d96c4d85ec0e0a814838ec997d7f4ae02df",
+        "snapshot_path": "docs/evidence/kmedoids-pam-real-v1/source_snapshot/medoids.py"
+      },
+      {
+        "bytes": 8452,
+        "repository_path": "src/lmoment_lifelong/benchmark_protocol.py",
+        "sha256": "494b81e2781d560f914f4e79838141e59471926745ca858164dcd350881d44e9",
+        "snapshot_path": "docs/evidence/kmedoids-pam-real-v1/source_snapshot/benchmark_protocol.py"
+      },
+      {
+        "bytes": 7402,
+        "repository_path": "src/lmoment_lifelong/statistics.py",
+        "sha256": "d0e8f91bf80b5225a544df4b6ab6ba4019c9b790598e6b59cad8f89c3a5ab677",
+        "snapshot_path": "docs/evidence/kmedoids-pam-real-v1/source_snapshot/statistics.py"
+      }
+    ],
+    "superseding_run": "kmedoids_pam_realdata_v2 will be run from a clean committed source revision",
+    "validity": "retained_attempt_not_authoritative_committed_run"
+  },
+  "dataset_count": 2,
+  "experiment_id": "kmedoids_pam_realdata_v1",
+  "logical_run_count": 36,
+  "method_count": 1,
+  "not_applicable_count": 0,
+  "result_bytes": 62097,
+  "result_path": "results/kmedoids_pam_realdata_v1/protocol_runs.json",
+  "result_sha256": "9bf8cbfddfa190e8e019ab2cf9e1ec54aa3a8795c6e33d59858b6689ec6d3a55",
+  "seed_count": 3,
+  "source_revision": "97effa8dd1b4cc3aaa5b85942d885b563824d87f",
+  "started_unix": 1795882635.7885876,
+  "status": "two_dataset_three_seed_exploratory_pilot_not_confirmatory",
+  "variant_observation_count": 36
+}
