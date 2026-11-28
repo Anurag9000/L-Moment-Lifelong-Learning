@@ -6,7 +6,7 @@ Regenerate it with `python experiments/build_algorithm_catalog_v1.py`.
 
 ## Scope and status
 
-This first-pass index now names **64 candidate methods across 10 domains**. It is a
+This first-pass index now names **65 candidate methods across 10 domains**. It is a
 bounded working catalog, not a claim that every machine-learning algorithm has
 been enumerated. It is separate from `experiments/research_families.json`, whose
 141 rows are research scenarios rather than reference algorithms.
@@ -118,6 +118,18 @@ This small untuned pilot is not confirmatory. The method follows Ng and Han's
 [original CLARANS paper](https://www2.cs.sfu.ca/CourseCentral/459/han/papers/ng94.pdf)
 but uses a custom implementation. See
 [`docs/evidence/clarans-real-v1/REPORT.md`](evidence/clarans-real-v1/REPORT.md).
+
+Fuzzy C-means (CL-14) preserves the fuzzy squared-error objective and
+alternating membership/weighted-centroid updates, with the same six variants
+over Wine and Optdigits (36 cells). All fits met the numerical stopping
+criterion. However, every Optdigits fit collapsed to nearly uniform
+memberships (partition coefficient 0.1; entropy log 10), so the emitted
+argmax labels are not meaningful ten-cluster solutions. The report retains
+these outputs as a failure case, not successful clustering evidence. The
+implementation follows the standard formulation in Bezdek's
+[*Pattern Recognition with Fuzzy Objective Function Algorithms*](https://doi.org/10.1007/978-1-4757-0450-1)
+but is custom code. See
+[`docs/evidence/fuzzy-cmeans-real-v1/REPORT.md`](evidence/fuzzy-cmeans-real-v1/REPORT.md).
 
 The remaining 44 rows are candidate adapter contracts. Their reference API
 identifies the intended original baseline; it does not assert that the

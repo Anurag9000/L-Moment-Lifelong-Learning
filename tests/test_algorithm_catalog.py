@@ -13,7 +13,7 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     path = ROOT / "experiments/cross_domain_algorithm_catalog_v1.json"
     catalog = json.loads(path.read_text())
     assert catalog == builder.build_catalog()
-    assert catalog["candidate_algorithm_count"] == len(catalog["algorithms"]) == 64
+    assert catalog["candidate_algorithm_count"] == len(catalog["algorithms"]) == 65
     assert catalog["domain_count"] == len(catalog["domains"]) == 10
 
     ids = [row["algorithm_id"] for row in catalog["algorithms"]]
@@ -62,6 +62,13 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     assert clarans["algorithm"] == "CLARANS"
     assert clarans["adapter_status"] == "real_data_clarans_pilot_v1"
     assert clarans["clarans_real_v1"]["variant_observation_count"] == 36
+    fcm = next(row for row in catalog["algorithms"] if row["algorithm_id"] == "CL-14")
+    assert fcm["algorithm"] == "Fuzzy C-means"
+    assert fcm["adapter_status"] == "real_data_fuzzy_cmeans_pilot_v1"
+    assert fcm["fuzzy_cmeans_real_v1"]["variant_observation_count"] == 36
+    assert fcm["fuzzy_cmeans_real_v1"]["prequential_status"] == "not_applicable_static_batch"
+    assert fcm["fuzzy_cmeans_real_v1"]["derived_quality_audit"][
+        "optdigits_all_variants_near_uniform_membership"] is True
     real_v3 = [row for row in catalog["algorithms"] if "real_data_v3" in row]
     assert {row["algorithm"] for row in real_v3} == {"MiniBatchKMeans", "Birch"}
     assert all(row["real_data_v3"]["variant_observation_count"] == 36 for row in real_v3)

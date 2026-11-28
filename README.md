@@ -67,7 +67,7 @@ To enumerate immutable paired-seed smoke jobs, use `lmoment-sweep --studies E01 
 See [research plan](docs/RESEARCH_PLAN.md) for mechanism-by-mechanism completion criteria and the [limitations ledger](docs/IMPLEMENTATION_STATUS.md) for truthful current support.
 
 The [cross-domain algorithm catalog v1](docs/CROSS_DOMAIN_ALGORITHM_CATALOG_V1.md)
-tracks 64 candidate methods across 10 domains. The legacy v1 pilot covers nine
+tracks 65 candidate methods across 10 domains. The legacy v1 pilot covers nine
 methods; the shared-protocol pilot covers eight methods, including one newly
 catalogued MLPRegressor autoencoder. The real-data pilots cover seven methods
 plus a separate GaussianMixture run. Page-Hinkley and ADWIN now have a
@@ -79,10 +79,10 @@ that pilot is a single deterministic temporal split. K-medoids PAM adds another
 variants; LM5/LM10 match ORIGINAL on Optdigits while MOM5 is slightly higher on
 average, and ORIGINAL is slightly higher than LM5/LM10 on Wine. CLARA adds a
 separate 36-cell pilot using five sampled PAM fits per candidate selection; its
-results are mixed and exploratory. The custom PAM and CLARA code are not
-reproductions of original software. CLARANS adds randomized medoid-neighbor
-search with two restarts and 36 more exploratory cells. Forty-four other catalog rows remain
-planned and do not imply implementation. Read the
+results are mixed and exploratory. The custom PAM, CLARA, and CLARANS code are
+not reproductions of original software. CLARANS adds randomized medoid-neighbor
+search with two restarts and 36 more exploratory cells. Forty-four other
+catalog rows remain planned and do not imply implementation. Read the
 [legacy pilot report](docs/evidence/cross-family-lm-v1/REPORT.md) and the
 [shared-protocol report](docs/evidence/cross-family-lm-v4/REPORT.md).
 Read the [NAB real-series report](docs/evidence/nab-real-series-v1/REPORT.md)
@@ -93,6 +93,9 @@ Read the [CLARA real-data report](docs/evidence/clara-real-v1/REPORT.md) for
 sampled-medoid results, hashes, and limitations.
 Read the [CLARANS real-data report](docs/evidence/clarans-real-v1/REPORT.md) for
 randomized-search results, hashes, and limitations.
+Fuzzy C-means adds 36 cells; its Optdigits memberships collapsed to uniform
+assignments, which are recorded as failed clustering outputs in the
+[FCM report](docs/evidence/fuzzy-cmeans-real-v1/REPORT.md).
 The v2 report is retained as the superseded tie-order audit; its 36 output
 hashes match v3.
 The seven-method real-data protocol v2 pilot adds Wine and official UCI
