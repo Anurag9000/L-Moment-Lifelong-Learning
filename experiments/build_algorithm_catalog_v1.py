@@ -277,6 +277,36 @@ def build_catalog() -> dict:
     assert all(abs(observation["metrics"]["fuzzy_partition_coefficient"] - 0.1) < 1e-8
                and abs(observation["metrics"]["partition_entropy"] - math.log(10)) < 1e-8
                for observation in digits_observations)
+    fcm_multi_manifest_path = ROOT / "docs/evidence/fuzzy-cmeans-multistart-real-v1/manifest.json"
+    fcm_multi_manifest = json.loads(fcm_multi_manifest_path.read_text())
+    fcm_multi_payload = json.loads((ROOT / fcm_multi_manifest["result_path"]).read_text())
+    assert hashlib.sha256((ROOT / fcm_multi_manifest["result_path"]).read_bytes()).hexdigest() == fcm_multi_manifest["result_sha256"]
+    assert fcm_multi_payload["source_revision"] == fcm_multi_manifest["source_revision"]
+    for key in ("summary", "report"):
+        artifact = ROOT / fcm_multi_manifest[f"{key}_path"]
+        assert hashlib.sha256(artifact.read_bytes()).hexdigest() == fcm_multi_manifest[f"{key}_sha256"]
+    assert fcm_multi_manifest["variant_observation_count"] == 36
+    assert len(fcm_multi_payload["records"]) == 6
+    fcm_multi_run_ids = set()
+    for record in fcm_multi_payload["records"]:
+        observations = record["observations"]
+        assert {item["variant"] for item in observations} == expected_pam_variants
+        for observation in observations:
+            assert observation["status"] == "executed"
+            assert observation["run_id"] not in fcm_multi_run_ids
+            fcm_multi_run_ids.add(observation["run_id"])
+            metrics = observation["metrics"]
+            assert observation["mechanism_active"] is (observation["variant"] != "ORIGINAL")
+            assert metrics["n_init"] == 5
+            assert metrics["coverage"] == 1.0 and metrics["converged"] is True
+            assert metrics["prequential_status"] == "not_applicable"
+            assert metrics["configuration_comparable"] is True
+    multi_digits = [observation for record in fcm_multi_payload["records"]
+                    if record["dataset_id"] == "digits" for observation in record["observations"]]
+    assert len(multi_digits) == 18
+    assert all(abs(item["metrics"]["fuzzy_partition_coefficient"] - 0.1) < 1e-8
+               and abs(item["metrics"]["partition_entropy"] - math.log(10)) < 1e-8
+               for item in multi_digits)
     pam_v2_manifest = json.loads(
         (ROOT / "docs/evidence/kmedoids-pam-real-v2/manifest.json").read_text())
     assert pam_v2_manifest["audit_status"] == "superseded_for_exact_upstream_tie_order_conformance"
@@ -691,6 +721,19 @@ def build_catalog() -> dict:
         "custom implementation of the standard objective, not direct upstream package execution",
         "feature augmentation changes Euclidean geometry by design",
     ]))
+    fcm_multi_manifest_sha = hashlib.sha256(fcm_multi_manifest_path.read_bytes()).hexdigest()
+    fcm_row["fuzzy_cmeans_multistart_real_v1"] = {
+        "experiment_id": fcm_multi_manifest["experiment_id"],
+        "status": fcm_multi_manifest["status"],
+        "source_revision": fcm_multi_manifest["source_revision"],
+        "dataset_ids": sorted(fcm_multi_payload["datasets"]),
+        "seed_count": fcm_multi_manifest["seed_count"],
+        "variant_observation_count": fcm_multi_manifest["variant_observation_count"],
+        "manifest_sha256": fcm_multi_manifest_sha,
+        "adapter_source_sha256": fcm_multi_manifest["adapter_source_sha256"],
+        "selection_protocol": fcm_multi_manifest["selection_protocol"],
+        "derived_quality_audit": fcm_multi_manifest["derived_quality_audit"],
+    }
     ids = [r["algorithm_id"] for r in rows]
     assert len(rows) >= 45 and len(ids) == len(set(ids))
     assert all(r["variants"]["LM5"]["class"] in CLASSES for r in rows)
@@ -728,6 +771,8 @@ def build_catalog() -> dict:
         "clarans_result_sha256": clarans_manifest["result_sha256"],
         "fuzzy_cmeans_source_revision": fcm_manifest["source_revision"],
         "fuzzy_cmeans_result_sha256": fcm_manifest["result_sha256"],
+        "fuzzy_cmeans_multistart_source_revision": fcm_multi_manifest["source_revision"],
+        "fuzzy_cmeans_multistart_result_sha256": fcm_multi_manifest["result_sha256"],
         "applicability_classes": sorted(CLASSES),
         "control_policy": {
             "MOM5_MOM10": "ordinary power-moment analogues; train-fitted, separately reported controls",
@@ -762,6 +807,7 @@ def build_catalog() -> dict:
             "clarans_variant_observations": clarans_manifest["variant_observation_count"],
             "fuzzy_cmeans_adapters": 1,
             "fuzzy_cmeans_variant_observations": fcm_manifest["variant_observation_count"],
+            "fuzzy_cmeans_multistart_variant_observations": fcm_multi_manifest["variant_observation_count"],
             "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
             "shared_protocol_manifest_sha256": hashlib.sha256(protocol_manifest_path.read_bytes()).hexdigest(),
             "real_data_protocol_manifest_sha256": real_manifest_sha,
@@ -775,6 +821,7 @@ def build_catalog() -> dict:
             "clara_manifest_sha256": clara_manifest_sha,
             "clarans_manifest_sha256": clarans_manifest_sha,
             "fuzzy_cmeans_manifest_sha256": fcm_manifest_sha,
+            "fuzzy_cmeans_multistart_manifest_sha256": fcm_multi_manifest_sha,
             "not_claimed": ["broad reference reproduction", "general external-domain validation", "publication-level results"],
         },
         "algorithms": rows,

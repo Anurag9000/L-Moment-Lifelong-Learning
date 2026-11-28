@@ -65,9 +65,10 @@ The separate cross-domain census now names 65 candidate methods across 10
 domains; 44 entries remain planned contracts. Named adapter evidence includes
 classical clustering, PCA/ICA, novelty detection, density estimation, online
 change detection, and a small MLP autoencoder. PAM, CLARA, and CLARANS add
-medoid evidence; Fuzzy C-means adds a matched fuzzy-partition comparison on
-Wine and Optdigits (three splits and six variants per method). PAM source tie
-behavior matches independent definition-level tests;
+medoid evidence; Fuzzy C-means adds a matched fuzzy-partition comparison and a
+five-start follow-up on Wine and Optdigits (three splits and six variants per
+method). The multi-start result still collapsed to near-uniform Optdigits
+memberships. PAM source tie behavior matches independent definition-level tests;
 the upstream package itself was not executed. A pinned NAB real-series pilot
 measures anomaly-window detection for Page-Hinkley and ADWIN, but NAB anomaly
 windows are not verified process-change labels.
@@ -80,4 +81,5 @@ the [PAM report](evidence/kmedoids-pam-real-v3/REPORT.md), the
 [CLARA report](evidence/clara-real-v1/REPORT.md), the
 [CLARANS report](evidence/clarans-real-v1/REPORT.md), and the
 [Fuzzy C-means report](evidence/fuzzy-cmeans-real-v1/REPORT.md), and
+[multi-start report](evidence/fuzzy-cmeans-multistart-real-v1/REPORT.md), and
 [NAB report](evidence/nab-real-series-v1/REPORT.md).

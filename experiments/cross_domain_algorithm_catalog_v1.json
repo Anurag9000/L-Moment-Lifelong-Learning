@@ -42,6 +42,8 @@
   "clarans_result_sha256": "7aa9120c3be5ef1f82ebd3dce02be6aad9e818d413fcbb7bab95c4e80021a558",
   "fuzzy_cmeans_source_revision": "684161e8bf5f306d69aa7fa641b00ea683579296",
   "fuzzy_cmeans_result_sha256": "feae53ae7b175cd5b7f49979a520d658ec3894430cb60f7ca61a6e9bb3f2ffa7",
+  "fuzzy_cmeans_multistart_source_revision": "5ce20e730cb5c298b11a6cb96cb06fe4497cd0e7",
+  "fuzzy_cmeans_multistart_result_sha256": "a693e30c464758e28f7942ba370dea824dd278a5d1b642f552de1e7bde5e6742",
   "applicability_classes": [
     "augment",
     "control",
@@ -82,6 +84,7 @@
     "clarans_variant_observations": 36,
     "fuzzy_cmeans_adapters": 1,
     "fuzzy_cmeans_variant_observations": 36,
+    "fuzzy_cmeans_multistart_variant_observations": 36,
     "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
     "shared_protocol_manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8",
     "real_data_protocol_manifest_sha256": "f4d7bdb42fb9f8cede5fd257ea7d60da2bc3a4a6e98ccf7fed244fcc22ef97e1",
@@ -95,6 +98,7 @@
     "clara_manifest_sha256": "abcb342383078aa9d947437ed915c332d714fd4d3986549f984bc3632b9dd68c",
     "clarans_manifest_sha256": "efc7b7f88e783696cd8f79f94f2ffbf96b9d1e23538dcd6539d2ef4af0267221",
     "fuzzy_cmeans_manifest_sha256": "31819cc50e37c07e03813e178856a855ca99e3bff65a58430151e4e6f134b87e",
+    "fuzzy_cmeans_multistart_manifest_sha256": "0bddbce5f981202e7f1c4b142a9a6828e57ba642a0b46afd94c964088d4e0b2a",
     "not_claimed": [
       "broad reference reproduction",
       "general external-domain validation",
@@ -1210,6 +1214,40 @@
             "class": "control",
             "rationale": "unweighted standardized signed-power feature control"
           }
+        }
+      },
+      "fuzzy_cmeans_multistart_real_v1": {
+        "experiment_id": "fuzzy_cmeans_multistart_realdata_v1",
+        "status": "two_dataset_three_seed_exploratory_pilot_not_confirmatory",
+        "source_revision": "5ce20e730cb5c298b11a6cb96cb06fe4497cd0e7",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "0bddbce5f981202e7f1c4b142a9a6828e57ba642a0b46afd94c964088d4e0b2a",
+        "adapter_source_sha256": "cf3775f56e39f6d611b0b259ef2ac1b3677e1962b28fe4d653a6c523901f89c0",
+        "selection_protocol": {
+          "initializations_per_cell": 5,
+          "selection_metric": "minimum training fuzzy objective",
+          "uses_evaluation_labels": false,
+          "variants_matched": true
+        },
+        "derived_quality_audit": {
+          "argmax_estimated_cluster_count_means": {
+            "LM10": 8.666666666666666,
+            "LM5": 8.666666666666666,
+            "MOM10": 7.333333333333333,
+            "MOM5": 8.333333333333334,
+            "NAIVE": 8.666666666666666,
+            "ORIGINAL": 8.666666666666666
+          },
+          "configured_clusters": 10,
+          "fuzzy_partition_coefficient_mean": 0.1,
+          "interpretation": "five starts do not resolve degenerate fuzzy memberships; do not interpret hard-label metrics as successful ten-cluster output",
+          "optdigits_all_variants_near_uniform_membership": true,
+          "partition_entropy_mean": 2.302585092994046
         }
       }
     },

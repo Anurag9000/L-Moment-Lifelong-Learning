@@ -130,6 +130,10 @@ implementation follows the standard formulation in Bezdek's
 [*Pattern Recognition with Fuzzy Objective Function Algorithms*](https://doi.org/10.1007/978-1-4757-0450-1)
 but is custom code. See
 [`docs/evidence/fuzzy-cmeans-real-v1/REPORT.md`](evidence/fuzzy-cmeans-real-v1/REPORT.md).
+A matched five-initialization follow-up selected only by training objective;
+it did not resolve the Optdigits collapse. The failed initial report attempt
+and the corrected run are both preserved. See the
+[`multi-start report`](evidence/fuzzy-cmeans-multistart-real-v1/REPORT.md).
 
 The remaining 44 rows are candidate adapter contracts. Their reference API
 identifies the intended original baseline; it does not assert that the

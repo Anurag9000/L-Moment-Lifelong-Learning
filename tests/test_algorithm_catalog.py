@@ -69,6 +69,11 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     assert fcm["fuzzy_cmeans_real_v1"]["prequential_status"] == "not_applicable_static_batch"
     assert fcm["fuzzy_cmeans_real_v1"]["derived_quality_audit"][
         "optdigits_all_variants_near_uniform_membership"] is True
+    assert fcm["fuzzy_cmeans_multistart_real_v1"]["variant_observation_count"] == 36
+    assert fcm["fuzzy_cmeans_multistart_real_v1"]["selection_protocol"][
+        "initializations_per_cell"] == 5
+    assert fcm["fuzzy_cmeans_multistart_real_v1"]["derived_quality_audit"][
+        "optdigits_all_variants_near_uniform_membership"] is True
     real_v3 = [row for row in catalog["algorithms"] if "real_data_v3" in row]
     assert {row["algorithm"] for row in real_v3} == {"MiniBatchKMeans", "Birch"}
     assert all(row["real_data_v3"]["variant_observation_count"] == 36 for row in real_v3)

@@ -96,6 +96,8 @@ randomized-search results, hashes, and limitations.
 Fuzzy C-means adds 36 cells; its Optdigits memberships collapsed to uniform
 assignments, which are recorded as failed clustering outputs in the
 [FCM report](docs/evidence/fuzzy-cmeans-real-v1/REPORT.md).
+The matched five-start follow-up used training objective selection, but the
+Optdigits memberships remained uniform; see the [multi-start report](docs/evidence/fuzzy-cmeans-multistart-real-v1/REPORT.md).
 The v2 report is retained as the superseded tie-order audit; its 36 output
 hashes match v3.
 The seven-method real-data protocol v2 pilot adds Wine and official UCI
