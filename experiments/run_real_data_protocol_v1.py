@@ -106,10 +106,23 @@ def _augment(train: np.ndarray, other: np.ndarray, variant: str):
         weights = np.ones((order - 2, train.shape[1]))
     weights /= np.maximum(1.0, np.max(np.abs(weights), axis=0, keepdims=True))
 
-    def apply(x):
+    powers = tuple(range(3, order + 1))
+
+    def power_terms(x):
         zx = (x - center) / scale
-        higher = [weights[i] * np.sign(zx) * np.abs(zx) ** power
-                  for i, power in enumerate(range(3, order + 1))]
+        return [(weights[i] * np.sign(zx) * np.abs(zx) ** power).mean(axis=1, keepdims=True)
+                for i, power in enumerate(powers)]
+
+    train_terms = power_terms(train)
+    power_scales = []
+    for term in train_terms:
+        term_scale = float(np.std(term))
+        power_scales.append(term_scale if np.isfinite(term_scale) and term_scale > 1e-8 else 1.0)
+
+    def apply(x):
+        higher = [term / power_scales[i] for i, term in enumerate(power_terms(x))]
+        if not all(np.isfinite(term).all() for term in higher):
+            raise FloatingPointError("Non-finite train-scaled higher-moment feature")
         return np.concatenate([x, *higher], axis=1)
 
     return apply(train), apply(other)
@@ -376,14 +389,18 @@ def main():
                     data = {"train_features": train, "test_features": test}
                     if method == "KMeans":
                         evaluator = {"test_labels": test_y}
-                        config = {"dataset": dataset, **learner_metadata, "n_init": 10}
+                        config = {"dataset": dataset, **learner_metadata, "n_init": 10,
+                                  "moment_feature_scaling": "per-order weighted power pooled across features; scaled by training standard deviation"}
                     elif method in ("PCA", "FastICA"):
                         evaluator = {"test_features": test}
-                        config = {"dataset": dataset, **learner_metadata, "raw_dim": int(train.shape[1])}
+                        config = {"dataset": dataset, **learner_metadata,
+                                  "raw_dim": int(train.shape[1]),
+                                  "moment_feature_scaling": "per-order weighted power pooled across features; scaled by training standard deviation"}
                     elif method in ("IsolationForest", "LocalOutlierFactor"):
                         evaluator = {"anomaly_labels": (test_y == anomaly_label).astype(np.int64)}
                         config = {"dataset": dataset, **learner_metadata,
                                   "n_estimators": 120, "n_neighbors": 25,
+                                  "moment_feature_scaling": "per-order weighted power pooled across features; scaled by training standard deviation",
                                   "anomaly_target_selection": "evaluator-only one-class-versus-rest"}
                     else:
                         evaluator = {"test_features": test}
@@ -391,6 +408,7 @@ def main():
                         config = {"dataset": dataset, **learner_metadata,
                                   "raw_dim": int(train.shape[1]),
                                   "hidden_layer_sizes": [hidden, max(2, hidden // 4), hidden],
+                                  "moment_feature_scaling": "per-order weighted power pooled across features; scaled by training standard deviation",
                                   "training_target": "input-as-target reconstruction",
                                   "max_iter": 250}
                     runner = _estimator_runner(method)

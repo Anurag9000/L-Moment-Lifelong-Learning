@@ -52,11 +52,13 @@ def test_order_five_and_ten_feature_adapters_are_train_fitted_and_finite():
     train, test, _, _ = MODULE["_dataset_split"]("wine", seed=3)
     for variant in ("LM5", "LM10", "MOM5", "MOM10", "NAIVE"):
         augmented_train, augmented_test = MODULE["_augment"](train, test, variant)
-        expected_dimensions = train.shape[1] * (int(variant[-1]) - 1) if variant in ("LM5", "MOM5") else None
+        order = 10 if variant in ("LM10", "MOM10") else 5
+        expected_dimensions = (train.shape[1] + order - 2
+                               if variant in ("LM5", "LM10", "MOM5", "MOM10") else None)
         assert augmented_train.shape[1] == augmented_test.shape[1]
         assert augmented_train.shape[0] == len(train)
         assert np.isfinite(augmented_train).all() and np.isfinite(augmented_test).all()
-        if variant in ("LM5", "MOM5"):
+        if expected_dimensions is not None:
             assert augmented_train.shape[1] == expected_dimensions
         else:
             assert augmented_train.shape[1] > train.shape[1]
