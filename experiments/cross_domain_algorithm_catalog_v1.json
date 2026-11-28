@@ -20,6 +20,8 @@
   ],
   "shared_protocol_source_revision": "719ec995b3d4a5975205d3f5424f52d538170ae0",
   "shared_protocol_result_sha256": "1b24df7aa01451a3fe3566263d75a8643febb75b68244fdaebbaa16fbbc4c353",
+  "real_data_protocol_source_revision": "a3fccc59532a937e86a3b624f74fcbe4bcf87f21",
+  "real_data_protocol_result_sha256": "edbc84361a3461c285592276140cc484d454c43e7220b359f3963b9bf31e8cb3",
   "applicability_classes": [
     "augment",
     "control",
@@ -37,11 +39,15 @@
     "planned_adapters": 51,
     "shared_protocol_adapters": 8,
     "shared_protocol_variant_observations": 144,
+    "real_data_protocol_adapters": 7,
+    "real_data_protocol_datasets": 2,
+    "real_data_protocol_variant_observations": 252,
     "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
     "shared_protocol_manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8",
+    "real_data_protocol_manifest_sha256": "e8f6933247507b0ea52687af48143e93f1a4fc9b1da30cad14b1028659f4bd84",
     "not_claimed": [
       "broad reference reproduction",
-      "external-domain validation",
+      "general external-domain validation",
       "publication-level results"
     ]
   },
@@ -89,7 +95,11 @@
       "limitations": [
         "synthetic data only",
         "three seeds",
-        "not confirmatory"
+        "not confirmatory",
+        "only two small datasets for the real-data pilot",
+        "three seeds; no hyperparameter search or confirmatory inference",
+        "generic pooled higher-order features or fixed density wrapper",
+        "FastICA non-convergence and MLP iteration limits are recorded per observation"
       ],
       "shared_protocol_v2": {
         "experiment_id": "cross_family_protocol_v2",
@@ -98,6 +108,47 @@
         "seed_count": 3,
         "variant_observation_count": 18,
         "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      },
+      "real_data_v2": {
+        "experiment_id": "cross_family_real_data_protocol_v2",
+        "method": "KMeans",
+        "status": "exploratory_two_dataset_pilot_executed",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "e8f6933247507b0ea52687af48143e93f1a4fc9b1da30cad14b1028659f4bd84",
+        "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "LM5": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "LM10": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          }
+        },
+        "fastica_nonconvergence_observations": 0,
+        "mlp_iteration_limit_observations": 0
       }
     },
     {
@@ -557,7 +608,11 @@
       "limitations": [
         "synthetic data only",
         "three seeds",
-        "not confirmatory"
+        "not confirmatory",
+        "only two small datasets for the real-data pilot",
+        "three seeds; no hyperparameter search or confirmatory inference",
+        "generic pooled higher-order features or fixed density wrapper",
+        "FastICA non-convergence and MLP iteration limits are recorded per observation"
       ],
       "shared_protocol_v2": {
         "experiment_id": "cross_family_protocol_v2",
@@ -566,6 +621,47 @@
         "seed_count": 3,
         "variant_observation_count": 18,
         "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      },
+      "real_data_v2": {
+        "experiment_id": "cross_family_real_data_protocol_v2",
+        "method": "PCA",
+        "status": "exploratory_two_dataset_pilot_executed",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "e8f6933247507b0ea52687af48143e93f1a4fc9b1da30cad14b1028659f4bd84",
+        "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "LM5": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "LM10": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          }
+        },
+        "fastica_nonconvergence_observations": 0,
+        "mlp_iteration_limit_observations": 0
       }
     },
     {
@@ -611,7 +707,11 @@
       "limitations": [
         "synthetic data only",
         "three seeds",
-        "not confirmatory"
+        "not confirmatory",
+        "only two small datasets for the real-data pilot",
+        "three seeds; no hyperparameter search or confirmatory inference",
+        "generic pooled higher-order features or fixed density wrapper",
+        "FastICA non-convergence and MLP iteration limits are recorded per observation"
       ],
       "shared_protocol_v2": {
         "experiment_id": "cross_family_protocol_v2",
@@ -620,6 +720,47 @@
         "seed_count": 3,
         "variant_observation_count": 18,
         "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      },
+      "real_data_v2": {
+        "experiment_id": "cross_family_real_data_protocol_v2",
+        "method": "FastICA",
+        "status": "exploratory_two_dataset_pilot_executed",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "e8f6933247507b0ea52687af48143e93f1a4fc9b1da30cad14b1028659f4bd84",
+        "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "LM5": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "LM10": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          }
+        },
+        "fastica_nonconvergence_observations": 9,
+        "mlp_iteration_limit_observations": 0
       }
     },
     {
@@ -849,7 +990,11 @@
       "limitations": [
         "synthetic data only",
         "three seeds",
-        "not confirmatory"
+        "not confirmatory",
+        "only two small datasets for the real-data pilot",
+        "three seeds; no hyperparameter search or confirmatory inference",
+        "generic pooled higher-order features or fixed density wrapper",
+        "FastICA non-convergence and MLP iteration limits are recorded per observation"
       ],
       "shared_protocol_v2": {
         "experiment_id": "cross_family_protocol_v2",
@@ -858,6 +1003,47 @@
         "seed_count": 3,
         "variant_observation_count": 18,
         "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      },
+      "real_data_v2": {
+        "experiment_id": "cross_family_real_data_protocol_v2",
+        "method": "IsolationForest",
+        "status": "exploratory_two_dataset_pilot_executed",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "e8f6933247507b0ea52687af48143e93f1a4fc9b1da30cad14b1028659f4bd84",
+        "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "LM5": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "LM10": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          }
+        },
+        "fastica_nonconvergence_observations": 0,
+        "mlp_iteration_limit_observations": 0
       }
     },
     {
@@ -903,7 +1089,11 @@
       "limitations": [
         "synthetic data only",
         "three seeds",
-        "not confirmatory"
+        "not confirmatory",
+        "only two small datasets for the real-data pilot",
+        "three seeds; no hyperparameter search or confirmatory inference",
+        "generic pooled higher-order features or fixed density wrapper",
+        "FastICA non-convergence and MLP iteration limits are recorded per observation"
       ],
       "shared_protocol_v2": {
         "experiment_id": "cross_family_protocol_v2",
@@ -912,6 +1102,47 @@
         "seed_count": 3,
         "variant_observation_count": 18,
         "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      },
+      "real_data_v2": {
+        "experiment_id": "cross_family_real_data_protocol_v2",
+        "method": "LocalOutlierFactor",
+        "status": "exploratory_two_dataset_pilot_executed",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "e8f6933247507b0ea52687af48143e93f1a4fc9b1da30cad14b1028659f4bd84",
+        "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "LM5": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "LM10": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          }
+        },
+        "fastica_nonconvergence_observations": 0,
+        "mlp_iteration_limit_observations": 0
       }
     },
     {
@@ -1471,7 +1702,11 @@
       "limitations": [
         "synthetic data only",
         "three seeds",
-        "not confirmatory"
+        "not confirmatory",
+        "only two small datasets for the real-data pilot",
+        "three seeds; no hyperparameter search or confirmatory inference",
+        "generic pooled higher-order features or fixed density wrapper",
+        "FastICA non-convergence and MLP iteration limits are recorded per observation"
       ],
       "shared_protocol_v2": {
         "experiment_id": "cross_family_protocol_v2",
@@ -1480,6 +1715,47 @@
         "seed_count": 3,
         "variant_observation_count": 18,
         "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      },
+      "real_data_v2": {
+        "experiment_id": "cross_family_real_data_protocol_v2",
+        "method": "KernelDensity",
+        "status": "exploratory_two_dataset_pilot_executed",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "e8f6933247507b0ea52687af48143e93f1a4fc9b1da30cad14b1028659f4bd84",
+        "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "LM5": {
+            "class": "wrapper",
+            "rationale": "L-moment shape changes bandwidth; KDE estimator unchanged"
+          },
+          "LM10": {
+            "class": "wrapper",
+            "rationale": "L-moment shape changes bandwidth; KDE estimator unchanged"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          }
+        },
+        "fastica_nonconvergence_observations": 0,
+        "mlp_iteration_limit_observations": 0
       }
     },
     {
@@ -2169,7 +2445,11 @@
       "limitations": [
         "adapter absent",
         "dependency and version not pinned",
-        "no empirical result"
+        "no empirical result",
+        "only two small datasets for the real-data pilot",
+        "three seeds; no hyperparameter search or confirmatory inference",
+        "generic pooled higher-order features or fixed density wrapper",
+        "FastICA non-convergence and MLP iteration limits are recorded per observation"
       ],
       "shared_protocol_v2": {
         "experiment_id": "cross_family_protocol_v2",
@@ -2178,6 +2458,47 @@
         "seed_count": 3,
         "variant_observation_count": 18,
         "manifest_sha256": "3e38e02e135c1c7d411df17f8d2dce6a63d93f16a418c87300d4e347edae66f8"
+      },
+      "real_data_v2": {
+        "experiment_id": "cross_family_real_data_protocol_v2",
+        "method": "MLPRegressor_autoencoder",
+        "status": "exploratory_two_dataset_pilot_executed",
+        "dataset_ids": [
+          "digits",
+          "wine"
+        ],
+        "seed_count": 3,
+        "variant_observation_count": 36,
+        "manifest_sha256": "e8f6933247507b0ea52687af48143e93f1a4fc9b1da30cad14b1028659f4bd84",
+        "adapter_source_sha256": "31b0576ba05343417d8ce2d17a7914e98edc10e47b86d1d94bf991f6f0494b74",
+        "variant_applicability": {
+          "ORIGINAL": {
+            "class": "reference",
+            "rationale": "unmodified named reference estimator"
+          },
+          "LM5": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "LM10": {
+            "class": "augment",
+            "rationale": "train-fitted L-moment weights add standardized power features"
+          },
+          "MOM5": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "MOM10": {
+            "class": "control",
+            "rationale": "train-fitted ordinary central-moment power weights"
+          },
+          "NAIVE": {
+            "class": "control",
+            "rationale": "unweighted standardized signed-power features"
+          }
+        },
+        "fastica_nonconvergence_observations": 0,
+        "mlp_iteration_limit_observations": 9
       }
     },
     {

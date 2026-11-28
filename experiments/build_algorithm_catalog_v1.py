@@ -88,6 +88,15 @@ PROTOCOL_ALGORITHM_IDS = {
     "KernelDensity": "DE-01",
     "MLPRegressor_autoencoder": "DL-06",
 }
+REAL_DATA_ALGORITHM_IDS = {
+    "KMeans": "CL-01",
+    "PCA": "DR-01",
+    "FastICA": "DR-02",
+    "IsolationForest": "AD-01",
+    "LocalOutlierFactor": "AD-02",
+    "KernelDensity": "DE-01",
+    "MLPRegressor_autoencoder": "DL-06",
+}
 
 
 def build_catalog() -> dict:
@@ -101,6 +110,12 @@ def build_catalog() -> dict:
     expected_pilot_methods = {row[-1] for row in METHODS if row[-1] is not None}
     assert expected_pilot_methods == pilot_methods
     assert len(expected_pilot_methods) == 9
+    real_manifest_path = ROOT / "docs/evidence/cross-family-real-v2/manifest.json"
+    real_manifest = json.loads(real_manifest_path.read_text())
+    real_payload = json.loads((ROOT / real_manifest["result_path"]).read_text())
+    real_methods = {row["method"] for row in real_payload["methods"]}
+    assert real_methods == set(REAL_DATA_ALGORITHM_IDS)
+    assert real_manifest["variant_observation_count"] == 252
     rows = []
     for (identifier, domain, family, name, reference, applicability, rationale,
          condition, pilot_name) in METHODS:
@@ -156,6 +171,43 @@ def build_catalog() -> dict:
             row["evidence_status"] = "synthetic_3_seed_pilot"
             row["reference_status"] = "executed_in_synthetic_pilot"
             row["reference_fidelity"] = "named_original_branch; synthetic pilot only"
+    real_manifest_sha = hashlib.sha256(real_manifest_path.read_bytes()).hexdigest()
+    for row in rows:
+        method = next((name for name, identifier in REAL_DATA_ALGORITHM_IDS.items()
+                       if identifier == row["algorithm_id"]), None)
+        if method is None:
+            continue
+        row["real_data_v2"] = {
+            "experiment_id": real_manifest["experiment_id"],
+            "method": method,
+            "status": "exploratory_two_dataset_pilot_executed",
+            "dataset_ids": sorted(real_payload["datasets"]),
+            "seed_count": real_manifest["seed_count"],
+            "variant_observation_count": 36,
+            "manifest_sha256": real_manifest_sha,
+            "adapter_source_sha256": real_manifest["adapter_source_sha256"],
+            "variant_applicability": {
+                item["variant"]: item["applicability"]
+                for item in next(record for record in real_payload["records"]
+                                 if record["method"] == method)["observations"]
+            },
+            "fastica_nonconvergence_observations": sum(
+                observation.get("metrics", {}).get("converged") is False
+                for record in real_payload["records"] if record["method"] == method
+                for observation in record["observations"]
+            ),
+            "mlp_iteration_limit_observations": sum(
+                observation.get("metrics", {}).get("hit_iteration_limit") is True
+                for record in real_payload["records"] if record["method"] == method
+                for observation in record["observations"]
+            ),
+        }
+        row["limitations"] = list(dict.fromkeys(row["limitations"] + [
+            "only two small datasets for the real-data pilot",
+            "three seeds; no hyperparameter search or confirmatory inference",
+            "generic pooled higher-order features or fixed density wrapper",
+            "FastICA non-convergence and MLP iteration limits are recorded per observation",
+        ]))
     ids = [r["algorithm_id"] for r in rows]
     assert len(rows) >= 45 and len(ids) == len(set(ids))
     assert all(r["variants"]["LM5"]["class"] in CLASSES for r in rows)
@@ -171,6 +223,8 @@ def build_catalog() -> dict:
         "domains": sorted({r["domain"] for r in rows}),
         "shared_protocol_source_revision": protocol_manifest["source_revision"],
         "shared_protocol_result_sha256": protocol_manifest["result_sha256"],
+        "real_data_protocol_source_revision": real_manifest["source_revision"],
+        "real_data_protocol_result_sha256": real_manifest["result_sha256"],
         "applicability_classes": sorted(CLASSES),
         "control_policy": {
             "MOM5_MOM10": "ordinary power-moment analogues; train-fitted, separately reported controls",
@@ -182,9 +236,13 @@ def build_catalog() -> dict:
             "planned_adapters": sum(r["adapter_status"] == "planned" for r in rows),
             "shared_protocol_adapters": sum("shared_protocol_v2" in r for r in rows),
             "shared_protocol_variant_observations": protocol_manifest["variant_observation_count"],
+            "real_data_protocol_adapters": len(REAL_DATA_ALGORITHM_IDS),
+            "real_data_protocol_datasets": real_manifest["dataset_count"],
+            "real_data_protocol_variant_observations": real_manifest["variant_observation_count"],
             "pilot_scope": "9 legacy methods in cross-family-lm-v1; 8 methods in shared-protocol v2; both synthetic and non-confirmatory",
             "shared_protocol_manifest_sha256": hashlib.sha256(protocol_manifest_path.read_bytes()).hexdigest(),
-            "not_claimed": ["broad reference reproduction", "external-domain validation", "publication-level results"],
+            "real_data_protocol_manifest_sha256": real_manifest_sha,
+            "not_claimed": ["broad reference reproduction", "general external-domain validation", "publication-level results"],
         },
         "algorithms": rows,
     }

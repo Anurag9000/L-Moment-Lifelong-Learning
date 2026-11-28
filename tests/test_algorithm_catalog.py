@@ -29,6 +29,10 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     protocol_only = [row for row in catalog["algorithms"]
                      if row["adapter_status"] == "synthetic_pilot_v2_protocol"]
     assert len(protocol_only) == 1
+    real = [row for row in catalog["algorithms"] if "real_data_v2" in row]
+    assert len(real) == 7
+    assert all(row["real_data_v2"]["variant_observation_count"] == 36 for row in real)
+    assert catalog["implementation_summary"]["real_data_protocol_variant_observations"] == 252
     for row in catalog["algorithms"]:
         for variant in ("LM5", "LM10", "MOM5", "MOM10", "NAIVE"):
             assert row["variants"][variant]["class"] in builder.CLASSES

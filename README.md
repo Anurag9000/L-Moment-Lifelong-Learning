@@ -73,6 +73,10 @@ catalogued MLPRegressor autoencoder. Fifty-one other catalog rows remain
 planned and do not imply implementation. Read the
 [legacy pilot report](docs/evidence/cross-family-lm-v1/REPORT.md) and the
 [shared-protocol report](docs/evidence/cross-family-lm-v4/REPORT.md).
+The seven-method real-data protocol v2 pilot adds Wine and official UCI
+Optdigits results with source-file receipts and per-run hashes; it remains
+exploratory, and convergence/iteration-limit flags are retained in its
+[report](docs/evidence/cross-family-real-v2/REPORT.md).
 New adapters can use the shared `lmoment_lifelong.benchmark_protocol` record
 contract for stable data/config hashes and variant activation metadata.
 

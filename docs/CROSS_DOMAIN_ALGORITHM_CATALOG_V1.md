@@ -33,6 +33,18 @@ adapter is implemented, pin the dependency and method version, record the
 reference configuration and split, and add a behavioral check against that
 reference implementation.
 
+The real-data protocol v2 adds a separate exploratory execution record for
+seven methods across UCI Wine and official UCI Optdigits, three seeds, and six
+variants (252 observations). It ran on CPU. The Digits training side uses 800
+target-independent rows from the official training partition and retains the
+official test partition. The adapter uses generic pooled higher-order features
+or a KDE bandwidth wrapper; it is not a canonical published L-moment
+adaptation. Nine FastICA observations did not converge and nine MLP fits hit
+their iteration limit; these flags remain in the run records. The earlier
+unbounded-feature v1 real-data run is retained but superseded. See
+[`docs/evidence/cross-family-real-v2/REPORT.md`](evidence/cross-family-real-v2/REPORT.md)
+and its raw result and manifest.
+
 ## Applicability contract
 
 Each method has an explicit LM5, LM10, MOM5, MOM10, and NAIVE classification.
