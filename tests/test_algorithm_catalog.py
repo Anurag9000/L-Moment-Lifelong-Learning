@@ -22,7 +22,7 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
              if row["pilot_experiment"] == builder.PILOT_EXPERIMENT]
     planned = [row for row in catalog["algorithms"] if row["adapter_status"] == "planned"]
     assert len(pilot) == 9
-    assert len(planned) == 43
+    assert len(planned) == 42
     assert all(row["evidence_status"] == "not_run" for row in planned)
     shared = [row for row in catalog["algorithms"] if "shared_protocol_v2" in row]
     assert len(shared) == 8
@@ -101,6 +101,11 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
                == "not_applicable_static_batch" for row in discovery)
     assert catalog["implementation_summary"][
         "clustering_discovery_reporting_variant_observations"] == 144
+    ward = next(row for row in catalog["algorithms"] if row["algorithm_id"] == "CL-04")
+    assert ward["adapter_status"] == "transductive_real_data_pilot_v1"
+    assert ward["agglomerative_realdata_v1"]["variant_observation_count"] == 36
+    assert ward["agglomerative_realdata_v1"]["prequential_status"] == "not_applicable_static_batch"
+    assert catalog["implementation_summary"]["agglomerative_realdata_variant_observations"] == 36
     normal_anomaly = [row for row in catalog["algorithms"]
                       if "normal_only_anomaly_v2" in row]
     assert {row["algorithm"] for row in normal_anomaly} == {
@@ -109,7 +114,7 @@ def test_cross_domain_catalog_is_noninflated_and_regenerable():
     assert catalog["implementation_summary"]["normal_only_anomaly_variant_observations"] == 144
     assert catalog["implementation_summary"]["dbscan_real_data_variant_observations"] == 36
     assert catalog["implementation_summary"]["dbscan_real_data_v2_variant_observations"] == 36
-    assert catalog["implementation_summary"]["planned_adapters"] == 43
+    assert catalog["implementation_summary"]["planned_adapters"] == 42
     for row in catalog["algorithms"]:
         for variant in ("LM5", "LM10", "MOM5", "MOM10", "NAIVE"):
             assert row["variants"][variant]["class"] in builder.CLASSES

@@ -56,6 +56,16 @@ leads its variants in both datasets in this small pilot. No tuning or
 confirmatory inference was performed. See
 [`docs/evidence/cross-family-real-v3/REPORT.md`](evidence/cross-family-real-v3/REPORT.md).
 
+The Ward agglomerative pilot adds 36 variant observations over Wine and the
+official Optdigits training partition, with three seeds and all six controls.
+Because Ward has no `predict` API, it clusters each full unlabeled sample and
+the evaluator scores those same rows after assignments are fixed. Coverage,
+full and covered mapped accuracy, ARI/NMI, activation, comparability, and
+explicit prequential N/A are reported. This is transductive exploratory
+evidence; the moment variants augment feature geometry and do not replace
+Ward's objective. See
+[`docs/evidence/agglomerative-real-v1/REPORT.md`](evidence/agglomerative-real-v1/REPORT.md).
+
 A separate, fresh four-method clustering report pass records the discovery
 metrics previously absent from the v1/v2/v3 clustering pilot records:
 coverage, full and covered mapped accuracy, ARI, NMI, activation, configuration

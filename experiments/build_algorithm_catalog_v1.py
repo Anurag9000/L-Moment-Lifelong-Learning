@@ -125,6 +125,12 @@ DBSCAN_REAL_DATA_ALGORITHM_ID = "CL-06"
 
 def build_catalog() -> dict:
     pilot_manifest = json.loads((ROOT / "docs/evidence/cross-family-lm-v1/manifest.json").read_text())
+    agglomerative_manifest_path = ROOT / "docs/evidence/agglomerative-real-v1/manifest.json"
+    agglomerative_manifest = json.loads(agglomerative_manifest_path.read_text())
+    agglomerative_payload = json.loads((ROOT / agglomerative_manifest["result_path"]).read_text())
+    assert agglomerative_manifest["experiment_id"] == "agglomerative_realdata_v1"
+    assert agglomerative_manifest["variant_observation_count"] == 36
+    assert {item["method"] for item in agglomerative_payload["methods"]} == {"AgglomerativeClustering_Ward"}
     protocol_manifest_path = ROOT / "docs/evidence/cross-family-lm-v4/manifest.json"
     protocol_manifest = json.loads(protocol_manifest_path.read_text())
     protocol_payload = json.loads((ROOT / protocol_manifest["result_path"]).read_text())
@@ -630,6 +636,32 @@ def build_catalog() -> dict:
             "configuration_comparable": True,
             "all_variant_cells_executed": True,
         }
+    agglomerative_row = next(row for row in rows if row["algorithm_id"] == "CL-04")
+    agglomerative_manifest_sha = hashlib.sha256(agglomerative_manifest_path.read_bytes()).hexdigest()
+    agglomerative_row["adapter_status"] = "transductive_real_data_pilot_v1"
+    agglomerative_row["reference_status"] = "named_sklearn_ward_reference_executed_on_two_real_datasets"
+    agglomerative_row["reference_fidelity"] = (
+        "sklearn Ward Euclidean agglomerative clustering; complete unlabeled clustering sample; "
+        "transductive batch evaluation"
+    )
+    agglomerative_row["evidence_status"] = "two_dataset_three_seed_transductive_exploratory_pilot"
+    agglomerative_row["variants"]["ORIGINAL"]["status"] = "pilot_executed"
+    agglomerative_row["agglomerative_realdata_v1"] = {
+        "experiment_id": agglomerative_manifest["experiment_id"],
+        "status": agglomerative_manifest["status"],
+        "dataset_ids": sorted(agglomerative_payload["datasets"]),
+        "seed_count": agglomerative_manifest["seed_count"],
+        "variant_observation_count": agglomerative_manifest["variant_observation_count"],
+        "manifest_sha256": agglomerative_manifest_sha,
+        "adapter_source_sha256": agglomerative_manifest["adapter_source_sha256"],
+        "evaluation_scope": "transductive batch clustering; same unlabeled rows clustered and scored",
+        "prequential_status": "not_applicable_static_batch",
+    }
+    agglomerative_row["limitations"] = list(dict.fromkeys(agglomerative_row["limitations"] + [
+        "Ward has no inductive predict operation; this pilot evaluates transductive clustering on the fitted sample",
+        "two datasets and three seeds; known cluster count supplied; no confirmatory inference",
+        "L-moment variants augment feature geometry rather than replace Ward's minimum-variance objective",
+    ]))
     anomaly_manifest_sha = hashlib.sha256(anomaly_manifest_path.read_bytes()).hexdigest()
     for method, identifier in NORMAL_ONLY_ANOMALY_IDS.items():
         row = next(item for item in rows if item["algorithm_id"] == identifier)
@@ -915,6 +947,8 @@ def build_catalog() -> dict:
         "real_data_v3_result_sha256": real_v3_manifest["result_sha256"],
         "clustering_discovery_reporting_source_revision": cluster_report_manifest["source_revision"],
         "clustering_discovery_reporting_result_sha256": cluster_report_manifest["result_sha256"],
+        "agglomerative_realdata_source_revision": agglomerative_manifest["source_revision"],
+        "agglomerative_realdata_result_sha256": agglomerative_manifest["result_sha256"],
         "normal_only_anomaly_source_revision": anomaly_manifest["source_revision"],
         "normal_only_anomaly_result_sha256": anomaly_manifest["result_sha256"],
         "kmedoids_pam_source_revision": pam_manifest["source_revision"],
@@ -957,6 +991,8 @@ def build_catalog() -> dict:
             "real_data_v3_variant_observations": real_v3_manifest["variant_observation_count"],
             "clustering_discovery_reporting_adapters": len(CLUSTER_REPORT_ALGORITHM_IDS),
             "clustering_discovery_reporting_variant_observations": cluster_report_manifest["variant_observation_count"],
+            "agglomerative_realdata_adapters": 1,
+            "agglomerative_realdata_variant_observations": agglomerative_manifest["variant_observation_count"],
             "normal_only_anomaly_adapters": len(NORMAL_ONLY_ANOMALY_IDS),
             "normal_only_anomaly_variant_observations": anomaly_manifest["variant_observation_count"],
             "kmedoids_pam_adapters": 1,
@@ -980,6 +1016,7 @@ def build_catalog() -> dict:
             "nab_real_series_manifest_sha256": nab_manifest_sha,
             "real_data_v3_manifest_sha256": real_v3_manifest_sha,
             "clustering_discovery_reporting_manifest_sha256": cluster_report_manifest_sha,
+            "agglomerative_realdata_manifest_sha256": agglomerative_manifest_sha,
             "normal_only_anomaly_manifest_sha256": anomaly_manifest_sha,
             "kmedoids_pam_manifest_sha256": pam_manifest_sha,
             "clara_manifest_sha256": clara_manifest_sha,

@@ -11,6 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_VARIANTS = {"ORIGINAL", "LM5", "LM10", "MOM5", "MOM10", "NAIVE"}
+DISCOVERY_METRICS = {
+    "coverage", "full_mapped_accuracy", "covered_mapped_accuracy",
+    "prequential_status", "configuration_comparable", "mechanism_active",
+}
 
 
 def summarize_by_dataset(payload: dict) -> list[dict]:
@@ -33,6 +37,14 @@ def summarize_by_dataset(payload: dict) -> list[dict]:
                 raise ValueError(f"Intervention did not activate: {run_id}")
             if not observation["metrics"]:
                 raise ValueError(f"No metrics recorded: {run_id}")
+            if record.get("family") in {
+                "classical_clustering", "hierarchical_clustering", "density_based_clustering",
+            }:
+                missing = DISCOVERY_METRICS - observation["metrics"].keys()
+                if missing:
+                    raise ValueError(
+                        f"Discovery report {run_id} missing mandatory fields: {sorted(missing)}"
+                    )
     grouped = defaultdict(list)
     for record in payload["records"]:
         for observation in record["observations"]:
@@ -99,6 +111,12 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
         )
     lines.append("")
     if (set(payload["datasets"]) == {"wine", "digits"}
+            and payload["experiment_id"] == "agglomerative_realdata_v1"):
+        lines.extend([
+            "Wine observations are sampled without replacement from all bundled UCI Wine rows using a target-independent seed-specific selection. Optdigits uses the official UCI training partition only; each seed selects rows without targets. For both datasets, StandardScaler is fitted on the complete unlabeled clustering sample. Labels are withheld from the Ward learner and used by the evaluator only after clustering.",
+            "",
+        ])
+    elif (set(payload["datasets"]) == {"wine", "digits"}
             and payload["experiment_id"] in {
                 "cross_family_real_data_protocol_v1",
                 "cross_family_real_data_protocol_v2",
@@ -194,10 +212,22 @@ def build_report(payload: dict, manifest: dict, rows: list[dict]) -> str:
     metric_names = {row["metric"] for row in rows}
     discovery_metrics = {"coverage", "full_mapped_accuracy", "covered_mapped_accuracy", "ari", "nmi"}
     if discovery_metrics <= metric_names:
+        transductive_batch = payload["experiment_id"] == "agglomerative_realdata_v1"
+        evaluation_wording = (
+            "Coverage and full mapped accuracy use every row in the transductive clustering sample. "
+            "Mapping is evaluation-set Hungarian assignment after cluster assignments are fixed; "
+            "it is an optimistic post-hoc score, not a learner signal. Prequential scoring is "
+            "not applicable to this static batch method."
+            if transductive_batch else
+            "Coverage and full mapped accuracy use every held-out example. Mapping is evaluation-set "
+            "Hungarian assignment after predictions are fixed; it is an optimistic post-hoc clustering "
+            "score, not a learner signal or causal stream map. Prequential scoring is explicitly not "
+            "applicable to these static batch methods."
+        )
         lines.extend([
             "## Discovery metric summary",
             "",
-            "Coverage and full mapped accuracy use every held-out example. Mapping is evaluation-set Hungarian assignment after predictions are fixed; it is an optimistic post-hoc clustering score, not a learner signal or causal stream map. Prequential scoring is explicitly not applicable to these static batch methods.",
+            evaluation_wording,
             "",
             "| Dataset | Method | Variant | Coverage | Full mapped accuracy | Covered mapped accuracy | ARI | NMI | Prequential | Config comparable | Mechanism active |",
             "|---|---|---|---:|---:|---:|---:|---:|---|---|---|",
